@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "products": [
+    {
+      "id": "hl-converge",
+      "name": "HL Converge",
+      "repository": "https://github.com/halil-pan/hl-converge",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
+    }
+  ]
+}

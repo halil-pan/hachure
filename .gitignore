@@ -1,0 +1,5 @@
+/local-products.json
+/plans/
+/work/
+node_modules/
+.DS_Store

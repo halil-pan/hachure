@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "changes": [
+    {
+      "op": "upsert-block",
+      "id": "feedback",
+      "content": "## 反馈\n\n问题和建议请提交到 [{{productName}} Issues]({{repository}}/issues)。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "brandVersion": "0.1.0",
+  "identity": {
+    "prefix": "HL",
+    "githubOwner": "halil-pan",
+    "productNamePattern": "HL <Product name>"
+  },
+  "confirmed": {
+    "reuseHlInProductNames": true,
+    "explainHlInitialsInPublicReadme": false,
+    "addSeriesPitchToPublicReadme": false
+  },
+  "visual": {
+    "colors": {
+      "status": "pending",
+      "primary": null,
+      "accent": null,
+      "backgroundLight": null,
+      "backgroundDark": null,
+      "textLight": null,
+      "textDark": null
+    },
+    "fonts": {
+      "status": "pending",
+      "body": null,
+      "heading": null,
+      "monospace": null
+    },
+    "logo": {
+      "status": "pending",
+      "asset": null
+    }
+  },
+  "defaults": {
+    "readme": "Concise, product-first, actionable installation and quick start; project-specific sections as needed.",
+    "website": "Use confirmed shared tokens where available; retain existing visual values while shared choices are pending."
+  },
+  "decisions": [
+    {
+      "date": "2026-11-17",
+      "version": "0.1.0",
+      "source": "User instruction in the HL Converge conversation",
+      "summary": "Reuse HL in product names, keep shared conventions in a separate skill, and remove HL meaning and series explanations from the product README."
+    },
+    {
+      "date": "2026-11-17",
+      "version": "0.1.0",
+      "source": "User reply: 待定",
+      "summary": "Fonts and brand colors remain pending; no visual values have been approved."
+    }
+  ]
+}
