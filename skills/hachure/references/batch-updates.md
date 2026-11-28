@@ -43,6 +43,8 @@ Exact replacements require the stated occurrence count. If the old text is absen
 
 ## Plan, apply, review
 
+The commands below run from the installed skill directory, which contains SKILL.md. When working in the full Hachure checkout, use the prefix `skills/hachure/` for the script and bundled recipe paths. Shared guideline and token changes are authored in the repository-root sources and regenerated before planning.
+
 ```sh
 node scripts/brand-sync.mjs plan --recipe /path/change.json \
   --project hl-converge --out /path/plan.json

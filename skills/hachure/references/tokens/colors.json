@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "status": "pending",
+  "values": {},
+  "pendingRoles": [
+    "primary",
+    "accent",
+    "backgroundLight",
+    "backgroundDark",
+    "textLight",
+    "textDark"
+  ]
+}

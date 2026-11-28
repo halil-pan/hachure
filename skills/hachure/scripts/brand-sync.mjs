@@ -12,8 +12,15 @@ const check = (value, code, message) => { if (!value) throw Object.assign(new Er
 const hash = text => createHash('sha256').update(text).digest('hex');
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const within = (root, file) => { const r = path.relative(root, file); return r !== '..' && !r.startsWith(`..${path.sep}`) && !path.isAbsolute(r); };
-const policyFiles = ['SKILL.md', 'references/brand.json', 'references/readme.md', 'references/website.md', 'references/batch-updates.md'];
-const policyHash = () => hash(policyFiles.map(f => `${f}\0${fs.readFileSync(path.join(skill, f), 'utf8')}`).join('\0'));
+function referenceFiles(directory = 'references') {
+  return fs.readdirSync(path.join(skill, directory), { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+    .flatMap(entry => {
+      const relative = `${directory}/${entry.name}`;
+      return entry.isDirectory() ? referenceFiles(relative) : entry.isFile() ? [relative] : [];
+    });
+}
+const policyHash = () => hash(['SKILL.md', ...referenceFiles()].map(f => `${f}\0${fs.readFileSync(path.join(skill, f), 'utf8')}`).join('\0'));
 const profile = () => json(path.join(skill, 'references/brand.json'));
 const catalog = () => json(path.join(skill, 'references/products.json')).products;
 

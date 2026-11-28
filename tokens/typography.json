@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "pending",
+  "values": {},
+  "pendingRoles": [
+    "body",
+    "heading",
+    "monospace"
+  ]
+}

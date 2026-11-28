@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const original = fileURLToPath(new URL('../',import.meta.url));
+const original = fileURLToPath(new URL('../skills/hachure/',import.meta.url));
 const git = (root,...args) => { const r=spawnSync('git',['-C',root,...args],{encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
 function fixture(t,count=2) {
   const parent=process.env.HL_BRAND_TEST_TMP ?? tmpdir(); fs.mkdirSync(parent,{recursive:true});
@@ -94,4 +94,25 @@ test('branch changes after planning do not silently redirect edits',t=>{
 test('another batch lock is preserved rather than forced open',t=>{
   const f=fixture(t,1); f.create([replace]); const lock=path.join(f.roots['product-1'],'.git','hl-brand.lock'); fs.mkdirSync(lock); fs.writeFileSync(path.join(lock,'owner.json'),JSON.stringify({token:'external'}));
   assert.equal(f.call(['apply',f.plan],2).error.code,'PRODUCT_LOCKED'); assert.ok(fs.existsSync(lock));
+});
+
+test('changed bundled tokens invalidate an existing plan',t=>{
+  const f=fixture(t,1); f.create([replace]);
+  const file=path.join(f.skill,'references/tokens/colors.json');
+  const tokens=JSON.parse(fs.readFileSync(file,'utf8')); tokens.pendingRoles.push('new-role');
+  fs.writeFileSync(file,JSON.stringify(tokens));
+  assert.equal(f.call(['apply',f.plan],2).error.code,'POLICY_CHANGED');
+  assert.ok(fs.readFileSync(f.files[0],'utf8').includes('Old common text.'));
+});
+
+test('a standalone installed skill can plan and apply with an external local mapping',t=>{
+  const f=fixture(t,1);
+  fs.rmSync(path.join(f.skill,'local-products.json'));
+  assert.equal(fs.existsSync(path.join(f.base,'brand.json')),false);
+  const rootsFile=path.join(f.base,'external-roots.json');
+  fs.writeFileSync(rootsFile,JSON.stringify(f.roots));
+  f.create([block],['--roots',rootsFile]);
+  assert.equal(f.call(['apply',f.plan]).data.changed,1);
+  assert.ok(fs.readFileSync(f.files[0],'utf8').includes(f.products[0].repository+'/issues'));
+  assert.equal(fs.existsSync(path.join(f.skill,'local-products.json')),false);
 });

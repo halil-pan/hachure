@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "brandVersion": "0.1.1",
+  "files": [
+    {
+      "source": "brand.json",
+      "path": "references/brand.json",
+      "sha256": "e70a7b8e5a695c9948c53bf35891a64a595ed5e1d0c6b4e5e7880583193148f1"
+    },
+    {
+      "source": "guidelines/applications/readme.md",
+      "path": "references/guidelines/applications/readme.md",
+      "sha256": "ba2bf221e11d22de2d48afb24cc954960eae11a4c8d4975bc555eef982fb664e"
+    },
+    {
+      "source": "guidelines/applications/website.md",
+      "path": "references/guidelines/applications/website.md",
+      "sha256": "45943a37eee54cb557c8a91be1a270eb0d0ab56a033d548504e49ea9046230cf"
+    },
+    {
+      "source": "guidelines/colors.md",
+      "path": "references/guidelines/colors.md",
+      "sha256": "d6a170c2828a26586d64e6ec68881785c3f19df5eca38e02429e594fa45f0d5b"
+    },
+    {
+      "source": "guidelines/imagery.md",
+      "path": "references/guidelines/imagery.md",
+      "sha256": "243272b7ee9ad25cfd249b6acc356b08372c8570d6fb7f78cb314b1d69ff30f0"
+    },
+    {
+      "source": "guidelines/logo.md",
+      "path": "references/guidelines/logo.md",
+      "sha256": "1253b814ddf04d2f0be8310846039924d934fad1088d9f23a9cb7aba8a52c6c9"
+    },
+    {
+      "source": "guidelines/overview.md",
+      "path": "references/guidelines/overview.md",
+      "sha256": "991abbe3f68f1f26fa8c0b6af3c2131995ee1a22249cd068531420b6572c3212"
+    },
+    {
+      "source": "guidelines/typography.md",
+      "path": "references/guidelines/typography.md",
+      "sha256": "e3be51a9b13e57ea16ef08d50eae4c7df09b4236881efbc3ec1302e8d940dd4d"
+    },
+    {
+      "source": "tokens/colors.json",
+      "path": "references/tokens/colors.json",
+      "sha256": "97d7e3e33113c6eb3c4b26ecf4b508462faf34cf3e0bc55c88febc223d4d7d0f"
+    },
+    {
+      "source": "tokens/layout.json",
+      "path": "references/tokens/layout.json",
+      "sha256": "50b0324fcce18a13e382577064289914cc3b3256ba81f0c7257d6d8b94e685a2"
+    },
+    {
+      "source": "tokens/README.md",
+      "path": "references/tokens/README.md",
+      "sha256": "1966caaed4d9fca92700da063422a07fd84f32a1ca293ff3ba1ebbf4c8f753de"
+    },
+    {
+      "source": "tokens/typography.json",
+      "path": "references/tokens/typography.json",
+      "sha256": "bdd87410cf261b083ba39feb5523885e32ca547f6b56d148694884bde9d61717"
+    },
+    {
+      "source": "LICENSE",
+      "path": "LICENSE",
+      "sha256": "95d07c35e9c0e7bcd33db236f1f996e40fd0a7e8ffa8f7d8736e0b3864d72699"
+    }
+  ]
+}

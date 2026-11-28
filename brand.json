@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "name": "Hachure",
   "brandVersion": "0.1.1",
   "identity": {
@@ -15,22 +15,19 @@
   "visual": {
     "colors": {
       "status": "pending",
-      "primary": null,
-      "accent": null,
-      "backgroundLight": null,
-      "backgroundDark": null,
-      "textLight": null,
-      "textDark": null
+      "source": "tokens/colors.json"
     },
     "fonts": {
       "status": "pending",
-      "body": null,
-      "heading": null,
-      "monospace": null
+      "source": "tokens/typography.json"
     },
     "logo": {
       "status": "pending",
-      "asset": null
+      "source": "assets/logos/"
+    },
+    "layout": {
+      "status": "pending",
+      "source": "tokens/layout.json"
     }
   },
   "defaults": {
@@ -55,6 +52,12 @@
       "version": "0.1.1",
       "source": "User selected Hachure and requested renaming the skill and GitHub repository",
       "summary": "Name the shared guidelines Hachure, expose the skill as hachure, and maintain its source at halil-pan/hachure. Existing HL product naming rules and pending visual choices remain unchanged."
+    },
+    {
+      "date": "2026-11-28",
+      "version": "0.1.1",
+      "source": "User approved the repository structure migration and requested placeholders and a completion plan; no commit until review",
+      "summary": "Separate canonical guidelines, tokens and visual assets from the website and installable skill. Preserve the approved brand rules and pending visual choices. This packaging migration does not increment the brand rules version."
     }
   ]
 }
