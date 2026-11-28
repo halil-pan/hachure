@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "brandVersion": "0.1.0",
+  "name": "Hachure",
+  "brandVersion": "0.1.1",
   "identity": {
     "prefix": "HL",
     "githubOwner": "halil-pan",
@@ -48,6 +49,12 @@
       "version": "0.1.0",
       "source": "User reply: 待定",
       "summary": "Fonts and brand colors remain pending; no visual values have been approved."
+    },
+    {
+      "date": "2026-11-28",
+      "version": "0.1.1",
+      "source": "User selected Hachure and requested renaming the skill and GitHub repository",
+      "summary": "Name the shared guidelines Hachure, expose the skill as hachure, and maintain its source at halil-pan/hachure. Existing HL product naming rules and pending visual choices remain unchanged."
     }
   ]
 }

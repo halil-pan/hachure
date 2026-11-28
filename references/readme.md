@@ -35,6 +35,8 @@ Use this product's issue tracker for questions and bugs.
 <!-- /hl-brand:block:feedback -->
 ```
 
+The `hl-brand:block` marker namespace is retained for compatibility with existing managed README content after the Hachure rename.
+
 Only the content between the markers is shared. Keep installation, product claims, test results, author attribution and license project-specific unless the user explicitly requests changing them.
 
 The helper's exact replacement mode is suitable for existing text without markers. Missing or ambiguous matches should be reviewed rather than guessed.

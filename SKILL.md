@@ -1,13 +1,13 @@
 ---
-name: hl-brand
-description: Maintain HL product branding, shared README conventions, website design tokens, and selected cross-product documentation updates. Use when defining HL brand rules, applying them to a new product, or migrating shared copy across registered products.
+name: hachure
+description: Maintain Hachure brand guidelines for HL products, including README conventions, website design tokens, and selected cross-product documentation updates. Use when defining HL brand rules, applying them to a new product, or migrating shared copy across registered products.
 ---
 
-# Maintain HL product conventions
+# Hachure
 
-This is a personal, cross-product skill. Keep its source independent of any single product repository. Resolve all paths from this SKILL.md directory, not the active project's working directory.
+Hachure is a personal, cross-product brand guidelines skill. Keep its source independent of any single product repository. Resolve all paths from this SKILL.md directory, not the active project's working directory.
 
-The maintained source is [halil-pan/hl-brand](https://github.com/halil-pan/hl-brand). For shared rule changes, work in its editable Git checkout (which may be this directory or the target of its symlink), rather than maintaining divergent installed copies. Ordinary product work can use the installed snapshot. See [README.md](README.md#持续维护规则链接同一份源码) when installing a shared source; local checkout mappings stay outside version control.
+The maintained source is [halil-pan/hachure](https://github.com/halil-pan/hachure). For shared rule changes, work in its editable Git checkout (which may be this directory or the target of its symlink), rather than maintaining divergent installed copies. Ordinary product work can use the installed snapshot. See [README.md](README.md#持续维护规则链接同一份源码) when installing a shared source; local checkout mappings stay outside version control.
 
 Read [references/brand.json](references/brand.json) first. It separates confirmed user decisions, provisional defaults and pending visual choices. Pending fonts or colors are not defaults to invent or silently apply.
 
