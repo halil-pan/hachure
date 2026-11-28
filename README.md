@@ -12,7 +12,7 @@ Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说
 - 阅读[规范概览](guidelines/overview.md)与[现有 README 规则](guidelines/applications/readme.md)。
 - 查看[视觉素材目录](assets/README.md)与[设计数值说明](tokens/README.md)。
 - 安装或维护 Skill：见[使用说明](docs/getting-started.md)。
-- 按[后续完善计划](docs/roadmap.md)逐步补齐内容。
+- 从 [GitHub 路线图总览](https://github.com/halil-pan/hachure/issues/1)逐项推进；阶段说明见[后续完善计划](docs/roadmap.md)。
 
 ## 目录
 
