@@ -8,6 +8,22 @@
       "readmes": ["README.md"],
       "website": null,
       "exceptions": []
+    },
+    {
+      "id": "hachure",
+      "name": "Hachure",
+      "repository": "https://github.com/halil-pan/hachure",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
+    },
+    {
+      "id": "hampe-font",
+      "name": "Hampe",
+      "repository": "https://github.com/halil-pan/hampe-font",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
     }
   ]
 }

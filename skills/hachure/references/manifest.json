@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "brandVersion": "0.1.1",
+  "brandVersion": "0.2.0",
   "files": [
     {
       "source": "brand.json",
       "path": "references/brand.json",
-      "sha256": "e70a7b8e5a695c9948c53bf35891a64a595ed5e1d0c6b4e5e7880583193148f1"
+      "sha256": "ef6d4370fda35e20067324dbcd3e6763c8442b86e5df8c7a04ca534fe63b76ad"
     },
     {
       "source": "guidelines/applications/readme.md",
       "path": "references/guidelines/applications/readme.md",
-      "sha256": "ba2bf221e11d22de2d48afb24cc954960eae11a4c8d4975bc555eef982fb664e"
+      "sha256": "c40e2f8a06ac608904c088b384a1d7b30cee0ad4c1fe81eec0a1a3052c081908"
     },
     {
       "source": "guidelines/applications/website.md",
@@ -35,7 +35,7 @@
     {
       "source": "guidelines/overview.md",
       "path": "references/guidelines/overview.md",
-      "sha256": "991abbe3f68f1f26fa8c0b6af3c2131995ee1a22249cd068531420b6572c3212"
+      "sha256": "cb9d4681f8db0bab250f64bf5b14bece17c78cfbd61e859588cbbb661a5bc4c4"
     },
     {
       "source": "guidelines/typography.md",

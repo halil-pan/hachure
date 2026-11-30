@@ -1,11 +1,17 @@
 # Hachure
 
-[![CI](https://github.com/halil-pan/hachure/actions/workflows/ci.yml/badge.svg)](https://github.com/halil-pan/hachure/actions/workflows/ci.yml)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<!-- hl-brand:block:halio-badges -->
+<a href="https://github.com/halil-pan#gh-light-mode-only"><img alt="HL: open source" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/light/signature.svg#gh-light-mode-only"></a>
+<a href="https://github.com/halil-pan#gh-dark-mode-only"><img alt="HL: open source" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/dark/signature.svg#gh-dark-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/actions/workflows/ci.yml?query=branch%3Amain#gh-light-mode-only"><img alt="build status" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/light/build.svg#gh-light-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/actions/workflows/ci.yml?query=branch%3Amain#gh-dark-mode-only"><img alt="build status" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/dark/build.svg#gh-dark-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/blob/main/LICENSE#gh-light-mode-only"><img alt="license: MIT" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/light/license.svg#gh-light-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/blob/main/LICENSE#gh-dark-mode-only"><img alt="license: MIT" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/dark/license.svg#gh-dark-mode-only"></a>
+<!-- /hl-brand:block:halio-badges -->
 
 Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说明，并通过网站与 Agent Skill 帮助人和 AI 使用同一套规则。
 
-当前规范版本为 **0.1.1**。已确认的内容包括产品命名和 README 规则；颜色、字体角色、Logo 与整体视觉风格仍待完善。独立网站目前只有目录和说明，尚未选定框架、实现页面或发布。
+当前规范版本为 **0.2.0**。已确认产品命名、README 规则和 Halio 纯文字潮线徽章样式；全局品牌色、字体角色、Logo 与整体视觉风格仍待完善。独立网站目前只有目录和说明，尚未选定框架、实现页面或发布。
 
 ## 从这里开始
 

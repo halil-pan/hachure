@@ -1,0 +1,6 @@
+<a href="https://github.com/halil-pan#gh-light-mode-only"><img alt="HL: open source" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/light/signature.svg#gh-light-mode-only"></a>
+<a href="https://github.com/halil-pan#gh-dark-mode-only"><img alt="HL: open source" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/dark/signature.svg#gh-dark-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/actions/workflows/ci.yml?query=branch%3Amain#gh-light-mode-only"><img alt="build status" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/light/build.svg#gh-light-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/actions/workflows/ci.yml?query=branch%3Amain#gh-dark-mode-only"><img alt="build status" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/dark/build.svg#gh-dark-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/blob/main/LICENSE#gh-light-mode-only"><img alt="license: MIT" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/light/license.svg#gh-light-mode-only"></a>
+<a href="https://github.com/halil-pan/hachure/blob/main/LICENSE#gh-dark-mode-only"><img alt="license: MIT" src="https://raw.githubusercontent.com/halil-pan/hachure/main/.badges/dark/license.svg#gh-dark-mode-only"></a>

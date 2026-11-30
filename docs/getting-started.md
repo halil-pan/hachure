@@ -47,7 +47,7 @@ npx --yes skills add halil-pan/hachure --skill hachure --agent codex --global --
 
 ## 登记产品及本机路径
 
-公开登记信息在 [products.json](../skills/hachure/references/products.json)，当前只登记 HL Converge。按本次需求选择产品；不扫描账户下的其他仓库。
+公开登记信息在 [products.json](../skills/hachure/references/products.json)，当前登记 HL Converge、Hachure 和 Hampe。按本次需求选择产品；不扫描账户下的其他仓库。登记不代表自动迁移，这次 Halio 徽章只应用到明确选定的 Hachure 与 Hampe README。
 
 在 `skills/hachure/local-products.json` 中保存本机路径，或通过 `--roots` 指定仓库外的映射。参考 [映射示例](../skills/hachure/assets/local-products.example.json)。该本机文件由 Git 忽略，不进入生成的 Skill 快照。
 

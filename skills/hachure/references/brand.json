@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "Hachure",
-  "brandVersion": "0.1.1",
+  "brandVersion": "0.2.0",
   "identity": {
     "prefix": "HL",
     "githubOwner": "halil-pan",
@@ -10,7 +10,8 @@
   "confirmed": {
     "reuseHlInProductNames": true,
     "explainHlInitialsInPublicReadme": false,
-    "addSeriesPitchToPublicReadme": false
+    "addSeriesPitchToPublicReadme": false,
+    "useHalioBadgesInPublicReadme": true
   },
   "visual": {
     "colors": {
@@ -31,7 +32,7 @@
     }
   },
   "defaults": {
-    "readme": "Concise, product-first, actionable installation and quick start; project-specific sections as needed.",
+    "readme": "Concise, product-first, actionable installation and quick start. Include Halio badges in the approved logo-free Wave style with automatic GitHub light/dark themes; select only actual project data sources.",
     "website": "Use confirmed shared tokens where available; retain existing visual values while shared choices are pending."
   },
   "decisions": [
@@ -58,6 +59,12 @@
       "version": "0.1.1",
       "source": "User approved the repository structure migration and requested placeholders and a completion plan; no commit until review",
       "summary": "Separate canonical guidelines, tokens and visual assets from the website and installable skill. Preserve the approved brand rules and pending visual choices. This packaging migration does not increment the brand rules version."
+    },
+    {
+      "date": "2026-11-30",
+      "version": "0.2.0",
+      "source": "User approved the logo-free Halio Wave badges and required Halio badges in shared README conventions, selecting Hachure and Hampe for adoption",
+      "summary": "Require Halio badges in public project READMEs. Preserve the text-only HL / open source signature, ocean-blue capsule style and automatic GitHub theme switching. Display CI and npm only when the project has those data sources, and preserve its actual license. This decision approves the README badge style, not the global brand palette, typography or logo."
     }
   ]
 }

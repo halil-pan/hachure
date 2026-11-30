@@ -1,5 +1,10 @@
 # {{productName}}
 
+<!-- hl-brand:block:halio-badges -->
+<!-- Insert the Halio markup generated for this repository before publishing. -->
+<!-- Use a text-only signature, applicable live data and the actual license. -->
+<!-- /hl-brand:block:halio-badges -->
+
 Describe what the product does in one or two concrete sentences.
 
 ## Installation
