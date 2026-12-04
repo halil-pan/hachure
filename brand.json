@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "Hachure",
-  "brandVersion": "0.5.0",
+  "brandVersion": "0.6.0",
   "identity": {
     "prefix": "HL",
     "githubOwner": "halil-pan",
@@ -22,6 +22,10 @@
     "fonts": {
       "status": "confirmed",
       "source": "tokens/typography.json"
+    },
+    "icons": {
+      "status": "confirmed",
+      "source": "guidelines/imagery.md"
     },
     "logo": {
       "status": "pending",
@@ -88,6 +92,12 @@
       "version": "0.5.0",
       "source": "Latest user selection: 采用完整建议（推荐）",
       "summary": "Adopt the clear, quiet, distinctive direction, blue-gray neutral scale and light/dark secondary-text and border roles, plus the reviewed system sans and monospace fallback chains. This is the complete recommended option; the pure-gray alternative is not adopted. Type scale, interaction/status colors, logo and layout remain pending."
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.6.0",
+      "source": "User confirmed the original Kubai Line icons and asked to document how to reuse and customize them",
+      "summary": "Use original Kubai Line outline icons for common interface actions and add only the assets needed. Store custom SVGs separately with their provenance and license. Use the official drawing skill locally when a new icon or repeatable export is needed."
     }
   ]
 }

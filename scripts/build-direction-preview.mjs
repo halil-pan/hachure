@@ -74,7 +74,8 @@ try {
   const proposalText = fs.readFileSync(path.join(root, 'docs/proposals/issue-2-foundations.json'), 'utf8');
   const decision = JSON.parse(proposalText);
   assert.equal(decision.status, 'accepted');
-  assert.equal(decision.adoptedBrandVersion, brand.brandVersion, 'Decision version must match the current brand');
+  const adoptedVersion = decision.adoptedBrandVersion;
+  assert.ok(brand.decisions.some(entry => entry.version === adoptedVersion), 'Adopted version must have a brand decision record');
   const archived = JSON.parse(fs.readFileSync(path.join(root, 'docs/proposals', decision.archive), 'utf8'));
   const selectedScale = Object.fromEntries(Object.entries(colors.scales.neutral).map(([tone, name]) => [tone, colors.values[name]]));
   const selectedThemes = Object.fromEntries(['light', 'dark'].map(theme => [theme, Object.fromEntries(['textMuted', 'border'].map(role => {
@@ -124,7 +125,7 @@ try {
   }
   const substitutions = {
     '@@FONT_FACES@@': faces,
-    '@@BRAND_VERSION@@': brand.brandVersion,
+    '@@BRAND_VERSION@@': adoptedVersion,
     '@@COLOR_DATA@@': json(colors),
     '@@FONT_NOTICES@@': json(notices),
     '@@APPROVED_DATA@@': json({ colors, typography }),
@@ -144,7 +145,7 @@ try {
     else fs.writeFileSync(file, rendered);
     console.log(`${values.check ? 'Checked' : 'Generated'} ${name}: ${Buffer.byteLength(rendered)} bytes, original fonts and licenses intact.`);
   }
-  const report = JSON.stringify({ status: proposal.status, brandVersion: brand.brandVersion, proposalSha256: digest(proposalText), pairs }, null, 2) + '\n';
+  const report = JSON.stringify({ status: proposal.status, brandVersion: adoptedVersion, proposalSha256: digest(proposalText), pairs }, null, 2) + '\n';
   const reportFile = path.join(root, 'docs/evidence/issue-2-accepted/contrast.json');
   if (values.check) assert.equal(fs.readFileSync(reportFile, 'utf8'), report, 'Proposal contrast evidence is stale');
   else { fs.mkdirSync(path.dirname(reportFile), { recursive: true }); fs.writeFileSync(reportFile, report); }

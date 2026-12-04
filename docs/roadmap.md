@@ -16,7 +16,7 @@
 
 Issue #2 的[视觉方向与字体决定](decisions/issue-2-direction.md)、[字体研究资料](research/issue-2-visual-direction.md)和[可交互比较页](previews/visual-direction.html)已整理。字体资料固定到 Hampe 公开预览版，A 方案已确认；比较页不代表独立网站已实现。
 
-字体回退与蓝灰中性色的[确认决定](decisions/issue-2-foundations.md)已写入正式 token，规范为 0.5.0；[比较页](previews/foundations.html)展示已采用项，原候选和 0.4.0 证据保留归档。
+字体回退与蓝灰中性色的[确认决定](decisions/issue-2-foundations.md)已在 0.5.0 写入正式 token。[比较页](previews/foundations.html)展示已采用项，原候选和 0.4.0 证据保留归档。0.6.0 增加 [Kubai Line 图标使用与定制规则](../guidelines/imagery.md)。
 
 ## 本轮目录调整
 
@@ -40,7 +40,7 @@ Issue #2 的[视觉方向与字体决定](decisions/issue-2-direction.md)、[字
 | 交互颜色、组件布局 | 悬停、焦点、禁用、反馈色、间距和圆角仍未定 | 保留待定角色，下一步用真实组件确认 |
 | 产品批量助手与登记 | 已有助手；登记 HL Converge、Hachure、Hampe | 按任务选择项目，不自动批量迁移 |
 | 字体资料与角色 | Hampe 0.1.0-preview.2 完整包获取、许可、CSS 与可编辑样张已接入；标题／正文 Sans、代码 Mono，回退已确认 | 完善排版规则，验证指定产品与其他平台 |
-| Logo、图标与插画 | 仅有分类说明，正式素材与使用规则尚未确定 | 可以继续使用纯文字，不以缺少 Logo 阻塞其他规范 |
+| Logo、图标与插画 | 首批六枚功能图标采用原版 Kubai Line，Logo 和插画处于刻线细化稿评审阶段 | 验证图标实际使用场景，审阅标识和插画 |
 | 独立网站 | 尚未实现 | 只建目录和说明 |
 | 素材下载、字体互动样张、在线色板 | 本地完整字体样张与上游完整包下载已接入；独立素材站与在线色板尚未实现 | 网站能力按 #5 验收 |
 
@@ -71,7 +71,7 @@ Issue #2 的[视觉方向与字体决定](decisions/issue-2-direction.md)、[字
 
 依赖：第一阶段中相应素材的方向或名称已经确认；可按类别分别推进。
 
-当前从已确认的 Hampe 字体开始：[素材说明](../assets/fonts/hampe/README.md)提供固定发布包、逐文件校验、四份原始许可和本地完整字体样张。大字体使用上游 Release 分发与本地忽略目录，不进入 Git／Skill；[本轮证据](evidence/issue-3-fonts/README.md)区分实际字节检查、macOS 打开与浏览器渲染。Logo、图标和插画尚未确认，阶段 #3 继续保持未完成。
+[Hampe 素材说明](../assets/fonts/hampe/README.md)提供固定发布包、逐文件校验、四份原始许可和本地完整字体样张。大字体使用上游 Release 分发与本地忽略目录，[验收证据](evidence/issue-3-fonts/README.md)记录字节检查、macOS 打开和浏览器渲染。首批图标从 [Kubai Line](../assets/icons/kubai-line/README.md) 直接取用。Logo 和插画继续评审，阶段 #3 保持开启。
 
 - 在 `assets/fonts/<正式名称>/` 接入字体文件、网页字体、样张和许可；有制作源文件时区分源文件与导出文件。
 - 接入正式 Logo 的矢量文件和必要变体，记录版本、适用背景及用法。

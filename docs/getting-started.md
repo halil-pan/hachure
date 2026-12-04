@@ -2,7 +2,7 @@
 
 ## 阅读规范与使用素材
 
-从[规范概览](../guidelines/overview.md)开始。基础主题色已采用 Halio 海蓝配色，明暗用途见[颜色规范](../guidelines/colors.md)；标题与正文采用 Hampe Sans，代码采用 Hampe Mono，见[字体规范](../guidelines/typography.md)。蓝灰中性色与系统字体回退链也已确认；交互状态颜色、排版数值和 Logo 等内容仍待完善。[素材目录](../assets/README.md)暂时没有可下载的完整视觉文件，独立网站尚未实现。
+从[规范概览](../guidelines/overview.md)开始。基础主题色采用 Halio 海蓝配色，明暗用途见[颜色规范](../guidelines/colors.md)。标题与正文采用 Hampe Sans，代码采用 Hampe Mono，见[字体规范](../guidelines/typography.md)。功能图标优先使用 Kubai Line 原版，详见[图标使用与定制规范](../guidelines/imagery.md)。[素材目录](../assets/README.md)提供字体获取方式和首批图标文件。交互状态颜色、排版数值和 Logo 等内容仍待完善，独立网站尚未实现。
 
 ## 从本地源码使用
 

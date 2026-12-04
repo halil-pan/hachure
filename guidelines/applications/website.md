@@ -6,6 +6,8 @@ The base light/dark palette is confirmed in `brand.json`, using the Halio ocean-
 
 The color guideline defines button/text, background/text and subtle-container pairings. In particular, the dark theme uses dark text on the light-blue primary fill. The family and fallback decisions do not approve specimen sizes, and Halio badge geometry is not the default website component geometry. Apply shared choices only to products selected for the task.
 
+Use Kubai Line outline icons for common interface actions. Select the icons the product needs and let inline SVGs follow the control color through `currentColor`. The icon guideline covers custom shapes, source records and distribution. [Icon usage and customization](../imagery.md)
+
 ## When a product has a website
 
 1. Confirm its real website repository and entry point with the user or existing project source.

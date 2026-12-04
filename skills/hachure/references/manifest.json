@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "brandVersion": "0.5.0",
+  "brandVersion": "0.6.0",
   "files": [
     {
       "source": "brand.json",
       "path": "references/brand.json",
-      "sha256": "82acd0aede380171d0cd8fda5dc7eabb0734430e835d1ac228cec56d3b93cba8"
+      "sha256": "2b34e0fe5fc5b9aa6ffcef1acabcc285981f1da45a1293698473b1a9c9655353"
     },
     {
       "source": "guidelines/applications/readme.md",
@@ -15,7 +15,7 @@
     {
       "source": "guidelines/applications/website.md",
       "path": "references/guidelines/applications/website.md",
-      "sha256": "b08d904f33c37d2f08b458a210718174d138c80fad3a90bc975ec1e3437c93da"
+      "sha256": "a17cd0e39cbc09abadb04a58417760587e3ca6362164a465b79b0d96ed58fa24"
     },
     {
       "source": "guidelines/colors.md",
@@ -25,12 +25,12 @@
     {
       "source": "guidelines/direction.md",
       "path": "references/guidelines/direction.md",
-      "sha256": "a7c6e1fd7edb387fb9537f0d08b25152a9ef02c193d3472cd42fbafbfe482ec5"
+      "sha256": "64e0e43d22a58f37e90fafa270376d28868b5fd6c994e52b21aaccd7d7e88421"
     },
     {
       "source": "guidelines/imagery.md",
       "path": "references/guidelines/imagery.md",
-      "sha256": "243272b7ee9ad25cfd249b6acc356b08372c8570d6fb7f78cb314b1d69ff30f0"
+      "sha256": "60d68c7a7ce6d6fc023098556dc2625b1309798fb11d30aefe18ec057c4a0112"
     },
     {
       "source": "guidelines/logo.md",
@@ -40,7 +40,7 @@
     {
       "source": "guidelines/overview.md",
       "path": "references/guidelines/overview.md",
-      "sha256": "b912696c884ab007909d597afeab6b989913b4bc5cfb8229fdb064be80c05aa4"
+      "sha256": "dd12a920ccc5044fadb5af2c46b7c7692bc13115307df7f5fa2a9ba5ba6d4700"
     },
     {
       "source": "guidelines/typography.md",
