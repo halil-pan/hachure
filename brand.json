@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "Hachure",
-  "brandVersion": "0.7.0",
+  "brandVersion": "0.8.0",
   "identity": {
     "prefix": "HL",
     "githubOwner": "halil-pan",
@@ -36,7 +36,7 @@
       "source": "guidelines/imagery.md"
     },
     "layout": {
-      "status": "pending",
+      "status": "confirmed",
       "source": "tokens/layout.json"
     },
     "direction": {
@@ -46,7 +46,7 @@
   },
   "defaults": {
     "readme": "Concise, product-first, actionable installation and quick start. Include Halio badges in the approved logo-free Wave style with automatic GitHub light/dark themes; select only actual project data sources.",
-    "website": "Use the clear, quiet, distinctive direction; resolve the Halio ocean-blue theme, blue-gray neutrals, Hampe families and approved system fallback chains from canonical guidelines and tokens. Type scale, layout and interaction/status roles remain pending."
+    "website": "Use the clear, quiet, distinctive direction. Resolve semantic light/dark colors, Hampe type styles and shared spacing, radius, control sizes and focus dimensions from the canonical tokens. Set breakpoints from page content."
   },
   "decisions": [
     {
@@ -108,6 +108,12 @@
       "version": "0.7.0",
       "source": "User approved the second-round Cutlines logo and Workbench illustrations and requested canonical assets and guidelines",
       "summary": "Adopt the Cutlines logo, Hampe Sans Bold outlined wordmark, small mark, and light and dark favicons. Adopt the wide and compact Workbench illustrations in both themes. Record logo sizing, clear space, background selection and illustration use."
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.8.0",
+      "source": "User approved the Issue #4 specimen after the select arrow adjustment and requested the guidelines be finalized",
+      "summary": "Adopt the reviewed interactive and feedback colors, Hampe type scale, spacing, radii, control size, and focus dimensions. Publish the token exchange as DTCG 2025.10 light and dark files and generate shared CSS from the same source. Record the Hampe testing tool’s page-specific settings and keep shadows, motion and breakpoints product-specific."
     }
   ]
 }

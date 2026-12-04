@@ -13,7 +13,7 @@ The profile's `visual.*.source` paths name repository-root sources. This install
 
 ## Maintain shared rules
 
-Use the maintained Git checkout for shared changes. The authoritative sources are its root `brand.json`, `guidelines/` and `tokens/`; the copies in this skill's references are generated. In that checkout, follow `docs/contributing.md`, update the source, then run `npm run build:skill` and `npm run check`. An installed snapshot supports applying its bundled version; obtain the editable source to change shared rules.
+Use the maintained Git checkout for shared changes. The authoritative sources are its root `brand.json`, `guidelines/` and `tokens/`; the copies in this skill's references are generated. In that checkout, follow `docs/contributing.md`. Regenerate token exports with `npm run build:tokens` when token values change, then run `npm run build:skill` and `npm run check`. An installed snapshot supports applying its bundled version; obtain the editable source to change shared rules.
 
 Record explicit user decisions and relevant product exceptions. Increment `brandVersion` when shared rules change; packaging-only changes keep that rules version. Preserve `pending` choices until the user confirms them. An existing personal font or an exploratory name is not automatically an approved brand font.
 

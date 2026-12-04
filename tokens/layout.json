@@ -1,11 +1,36 @@
 {
   "schemaVersion": 1,
-  "status": "pending",
-  "values": {},
+  "status": "confirmed",
+  "source": {
+    "kind": "userDecision",
+    "date": "2026-12-04",
+    "issue": "https://github.com/halil-pan/hachure/issues/4"
+  },
+  "values": {
+    "spacing": {
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "6": "1.5rem",
+      "8": "2rem",
+      "12": "3rem"
+    },
+    "radius": {
+      "control": "0.5rem",
+      "panel": "0.75rem"
+    },
+    "target": {
+      "control-min": "2.75rem"
+    },
+    "focus": {
+      "width": "2px",
+      "offset": "2px"
+    }
+  },
   "pendingRoles": [
-    "spacing",
-    "radius",
     "shadows",
-    "breakpoints"
+    "breakpoints",
+    "motion"
   ]
 }

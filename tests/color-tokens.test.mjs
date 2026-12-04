@@ -12,7 +12,9 @@ function fixture(t) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const name of ['brand.json', 'tokens']) fs.cpSync(path.join(source, name), path.join(root, name), { recursive: true });
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
-  fs.copyFileSync(path.join(source, 'scripts/check-content.mjs'), path.join(root, 'scripts/check-content.mjs'));
+  for (const name of ['check-content.mjs', 'contrast.mjs']) {
+    fs.copyFileSync(path.join(source, 'scripts', name), path.join(root, 'scripts', name));
+  }
   fs.mkdirSync(path.join(root, 'skills/hachure'), { recursive: true });
   fs.writeFileSync(path.join(root, 'skills/hachure/SKILL.md'), '---\nname: hachure\ndescription: Test color validation.\n---\n');
   return {
@@ -28,7 +30,7 @@ function fixture(t) {
 test('base theme passes, but white text on the light-blue dark-theme button is rejected', t => {
   const f = fixture(t), initial = f.run();
   assert.equal(initial.status, 0, initial.stderr);
-  f.change(colors => { colors.values[colors.themes.dark.onPrimary] = '#FFFFFF'; });
+  f.change(colors => { colors.themes.dark.onPrimary = 'backgroundLight'; });
   const invalid = f.run();
   assert.equal(invalid.status, 1);
   assert.match(invalid.stderr, /dark onPrimary\/primary contrast/);

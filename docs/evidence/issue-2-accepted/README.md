@@ -4,7 +4,7 @@
 
 ## 产物与来源
 
-[0.5.0 比较页](../../previews/foundations.html)：337,662 字节，SHA-256 为 `fa43d407e89b092a22f6edc3529c6bef20fffb431fdee35ba5a07e29d6c5d052`。蓝灰和回退链直接从正式 token 读取；纯灰仅保留历史比较，原 0.4.0 提案和 HTML 保留归档。
+[当时验收的 0.5.0 比较页](https://github.com/halil-pan/hachure/blob/d3f85b46b2118bd3159b10bfe3f8c8f9fa50d1f5/docs/previews/foundations.html)为 337,662 字节，SHA-256 为 `fa43d407e89b092a22f6edc3529c6bef20fffb431fdee35ba5a07e29d6c5d052`。[当前比较页](../../previews/foundations.html)直接读取正式 token，纯灰保留作历史比较。
 
 六款内嵌官方预览子集和原始许可的 SHA-256 继续校验。比较页不是完整字体包、安装包或已部署网站，本轮未下载或安装完整字体 ZIP。
 

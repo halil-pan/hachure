@@ -11,12 +11,13 @@
 
 Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说明，并通过网站与 Agent Skill 帮助人和 AI 使用同一套规则。
 
-当前规范版本为 **0.7.0**。已确认“清晰、安静，有个人辨识度”的方向、Halio 海蓝主题与蓝灰中性色、Hampe 字体、Kubai Line 功能图标、刻线 Logo 和「规范工作台」插画，以及产品命名与 README 规则。交互反馈色、排版数值和布局继续完善，独立网站处于规划阶段。
+当前规范版本为 **0.8.0**。在 Halio 海蓝主题、Hampe 字体、Kubai Line 功能图标、刻线 Logo 和「规范工作台」插画的基础上，确认交互与反馈色、排版层级和网页布局数值。独立网站进入下一阶段。
 
 ## 从这里开始
 
 - 阅读[规范概览](guidelines/overview.md)与[现有 README 规则](guidelines/applications/readme.md)。
 - 查看[已确认的主题色与用法](guidelines/colors.md)，具体色值和明暗用途映射见[颜色 token](tokens/colors.json)。
+- 使用[字体与排版](guidelines/typography.md)、[布局与控件](guidelines/layout.md)和 [DTCG／CSS 导出](tokens/README.md#设计工具与网页)。[Hampe 规范应用样张](assets/fonts/hampe/specimen-issue-4.html)展示它们在同一页面上的用法。
 - 查看已完成 #2 的[视觉方向与字体角色决定](docs/decisions/issue-2-direction.md)，打开[明暗主题字体比较页](docs/previews/visual-direction.html)；A 方案已确认。
 - 查看已确认的[中性色与字体回退决定](docs/decisions/issue-2-foundations.md)，可在[比较页](docs/previews/foundations.html)切换明暗与系统回退；蓝灰完整推荐方案已采用。
 - 查看[视觉素材目录](assets/README.md)与[设计数值说明](tokens/README.md)。
@@ -39,7 +40,7 @@ Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说
 | `docs/` | 使用、贡献、发布说明及完善计划 |
 | `scripts/` / `tests/` | 生成 Skill、检查内容一致性及行为测试 |
 
-网站以后直接使用规范与数值源文件；Skill 由脚本生成一份随包携带的规范快照。更改共享内容后运行 `npm run build:skill`，生成文件不单独手工修改。
+网站可直接读取规范源或使用导出文件，Skill 随包携带生成快照。修改数值后先运行 `npm run build:tokens`，再运行 `npm run build:skill`。
 
 ## 使用 Skill
 
@@ -58,6 +59,7 @@ Skill 附带 README 批量更新助手，运行需要 **Node.js 20+、Git 2.35+*
 内容构建仅使用 Node.js 内置模块，无需安装 npm 依赖；字体获取与导入行为测试另需 Python 3.10+ 标准库：
 
 ```sh
+npm run build:tokens
 npm run build:skill
 npm run check
 npm test

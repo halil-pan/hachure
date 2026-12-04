@@ -18,7 +18,7 @@
 1. 检查 Git 状态，保留已有改动；确定本次内容是已确认规则、提案还是待办。
 2. 修改对应来源。规范内容变化时递增 `brandVersion` 并记录决定；只有目录和打包变化时保留规则版本。
 3. 新增或确认视觉值时同步维护 `brand.json` 的状态和对应 token 文件。待定时 `values` 保持为空。
-4. 运行 `npm run build:skill`、`npm run check` 和 `npm test`，审阅源文件与生成内容的差异。
+4. 修改 token 后运行 `npm run build:tokens`，再运行 `npm run build:skill`、`npm run check` 和 `npm test`，审阅源文件与生成内容的差异。
 5. 按当前任务授权决定是否提交、推送或发布。更新规范不自动修改已登记产品。
 6. 每次推进后，在对应 GitHub Issue 更新勾选状态或补充进展评论；按下面的格式记录证据。尚未获得实际证据的验收项保持未勾选，部分完成的复合任务也不直接整项勾选。
 

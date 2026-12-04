@@ -6,7 +6,9 @@
     "release": "v0.1.0-preview.2",
     "revision": "6d3c3e652f5710c9914884aa6aaa56a22d14efd5",
     "decisionDate": "2026-12-04",
-    "fallbackDecisionDate": "2026-12-04"
+    "fallbackDecisionDate": "2026-12-04",
+    "scaleDecisionDate": "2026-12-04",
+    "scaleIssue": "https://github.com/halil-pan/hachure/issues/4"
   },
   "values": {
     "body": "Hampe Sans",
@@ -39,13 +41,47 @@
         "Liberation Mono",
         "monospace"
       ]
+    },
+    "letterSpacing": "0px",
+    "paragraphSpacing": "4",
+    "styles": {
+      "display": {
+        "family": "heading",
+        "fontSize": "2.5rem",
+        "fontWeight": 700,
+        "lineHeight": 1.2
+      },
+      "page-title": {
+        "family": "heading",
+        "fontSize": "2rem",
+        "fontWeight": 700,
+        "lineHeight": 1.25
+      },
+      "section-title": {
+        "family": "heading",
+        "fontSize": "1.5rem",
+        "fontWeight": 700,
+        "lineHeight": 1.35
+      },
+      "body": {
+        "family": "body",
+        "fontSize": "1rem",
+        "fontWeight": 400,
+        "lineHeight": 1.65
+      },
+      "label": {
+        "family": "body",
+        "fontSize": "0.875rem",
+        "fontWeight": 500,
+        "lineHeight": 1.5
+      },
+      "code": {
+        "family": "monospace",
+        "fontSize": "0.875rem",
+        "fontWeight": 400,
+        "lineHeight": 1.6
+      }
     }
   },
-  "pendingRoles": [
-    "fontSize",
-    "fontWeight",
-    "lineHeight",
-    "letterSpacing",
-    "paragraphSpacing"
-  ]
+  "pendingRoles": []
 }

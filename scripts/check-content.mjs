@@ -3,23 +3,26 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contrast, luminance } from './contrast.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const readJson = relative => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 const errors = [];
 const checkedContrasts = [];
-const checkedBorders = [];
+const checkedNonText = [];
 const check = (name, run) => { try { run(); } catch (error) { errors.push(`${name}: ${error.message}`); } };
-
-function luminance(hex) {
-  const rgb = hex.slice(1).match(/../g).map(pair => parseInt(pair, 16) / 255)
-    .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
-  return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
-}
-function contrast(foreground, background) {
-  const a = luminance(foreground), b = luminance(background);
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}
+const surfaces = ['background', 'subtle'];
+const primaryStates = ['primary', 'primaryHover', 'primaryActive'];
+const textPairs = [
+  ['foreground', 'background'], ['onSubtle', 'subtle'],
+  ...surfaces.map(surface => ['textMuted', surface]),
+  ...primaryStates.flatMap(state => [['onPrimary', state], ...surfaces.map(surface => [state, surface])]),
+  ['disabledText', 'disabledFill'],
+  ...['success', 'warning', 'error'].map(status => [status, `${status}Fill`]),
+];
+const nonTextPairs = ['border', 'focusRing'].flatMap(role => surfaces.map(surface => [role, surface]));
+const checkedRoles = new Set([...textPairs, ...nonTextPairs].flat());
+const length = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem)$/;
 
 check('brand.json', () => {
   const brand = readJson('brand.json');
@@ -49,18 +52,19 @@ check('Color theme roles and contrast', () => {
   for (const theme of ['light', 'dark']) {
     const roles = colors.themes?.[theme];
     assert.ok(roles && typeof roles === 'object', `Missing color theme: ${theme}`);
-    for (const role of ['primary', 'onPrimary', 'background', 'foreground', 'subtle', 'onSubtle', 'textMuted', 'border']) {
-      assert.ok(typeof roles[role] === 'string' && Object.hasOwn(colors.values, roles[role]), `Unknown color token for ${theme}.${role}`);
+    for (const role of checkedRoles) assert.ok(Object.hasOwn(roles, role), `Unknown color token for ${theme}.${role}`);
+    for (const [role, name] of Object.entries(roles)) {
+      assert.ok(typeof name === 'string' && Object.hasOwn(colors.values, name), `Unknown color token for ${theme}.${role}`);
     }
-    for (const [foreground, background] of [['foreground', 'background'], ['onSubtle', 'subtle'], ['onPrimary', 'primary'], ['primary', 'background'], ['textMuted', 'background'], ['textMuted', 'subtle']]) {
+    for (const [foreground, background] of textPairs) {
       const ratio = contrast(colors.values[roles[foreground]], colors.values[roles[background]]);
       assert.ok(ratio >= 4.5, `${theme} ${foreground}/${background} contrast is ${ratio.toFixed(3)}:1; requires 4.5:1 without rounding`);
       checkedContrasts.push(ratio);
     }
-    for (const surface of ['background', 'subtle']) {
-      const ratio = contrast(colors.values[roles.border], colors.values[roles[surface]]);
-      assert.ok(ratio >= 3, `${theme} border/${surface} requires 3:1 without rounding`);
-      checkedBorders.push(ratio);
+    for (const [foreground, background] of nonTextPairs) {
+      const ratio = contrast(colors.values[roles[foreground]], colors.values[roles[background]]);
+      assert.ok(ratio >= 3, `${theme} ${foreground}/${background} requires 3:1 without rounding`);
+      checkedNonText.push(ratio);
     }
   }
   let previous = Infinity;
@@ -72,10 +76,11 @@ check('Color theme roles and contrast', () => {
   }
 });
 
-check('Font family roles', () => {
+check('Typography and layout', () => {
   const typography = readJson('tokens/typography.json');
-  if (typography.status !== 'confirmed') return;
-  for (const role of ['body', 'heading', 'monospace']) {
+  const layout = readJson('tokens/layout.json');
+  const families = ['body', 'heading', 'monospace'];
+  for (const role of families) {
     const family = typography.values[role];
     assert.ok(typeof family === 'string' && family.trim().length > 0, `Missing font family: ${role}`);
     const fallbacks = typography.values.fallbacks[role];
@@ -83,6 +88,20 @@ check('Font family roles', () => {
     assert.equal(new Set(fallbacks).size, fallbacks.length, `Repeated fallback: ${role}`);
     assert.ok(!fallbacks.includes(family), `Fallback chain must exclude the leading family: ${role}`);
     assert.equal(fallbacks.at(-1), role === 'monospace' ? 'monospace' : 'sans-serif');
+  }
+  assert.match(typography.values.letterSpacing, length);
+  assert.ok(Object.hasOwn(layout.values.spacing, typography.values.paragraphSpacing), 'Paragraph spacing must use the shared scale');
+  for (const name of ['display', 'page-title', 'section-title', 'body', 'label', 'code']) {
+    const style = typography.values.styles[name];
+    assert.ok(style && families.includes(style.family), `Unknown font family for ${name}`);
+    assert.match(style.fontSize, length);
+    assert.ok(Number.parseFloat(style.fontSize) > 0, `Invalid font size for ${name}`);
+    assert.ok([400, 500, 700].includes(style.fontWeight), `Unpublished Hampe weight for ${name}`);
+    assert.ok(Number.isFinite(style.lineHeight) && style.lineHeight > 0, `Invalid line height for ${name}`);
+  }
+  for (const category of ['spacing', 'radius', 'target', 'focus']) {
+    assert.ok(Object.keys(layout.values[category]).length > 0, `Missing layout values for ${category}`);
+    for (const value of Object.values(layout.values[category])) assert.match(value, length);
   }
 });
 
@@ -117,5 +136,5 @@ if (errors.length) {
 } else {
   console.log(`Content metadata and ${links} local Markdown links checked.`);
   if (checkedContrasts.length) console.log(`${checkedContrasts.length} text color pairs meet 4.5:1; minimum ${Math.min(...checkedContrasts).toFixed(2)}:1.`);
-  if (checkedBorders.length) console.log(`${checkedBorders.length} border color pairs meet 3:1; minimum ${Math.min(...checkedBorders).toFixed(2)}:1. Font fallback chains validated.`);
+  if (checkedNonText.length) console.log(`${checkedNonText.length} border and focus pairs meet 3:1; minimum ${Math.min(...checkedNonText).toFixed(2)}:1. Typography and layout tokens validated.`);
 }

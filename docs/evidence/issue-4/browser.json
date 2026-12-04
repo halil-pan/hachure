@@ -1,0 +1,450 @@
+{
+  "brandVersion": "0.8.0",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "platform": "MacIntel",
+    "fontFaces": [
+      {
+        "family": "Hampe Mono",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Hampe Mono",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Hampe Mono",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Hampe Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Hampe Sans",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Hampe Sans",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ]
+  },
+  "themes": [
+    {
+      "theme": "light",
+      "width": 1713,
+      "scrollWidth": 1713,
+      "bodyFont": "\"Hampe Sans\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "bodyColor": "rgb(7, 89, 133)",
+      "bodyBackground": "rgb(255, 255, 255)",
+      "heading": "40px",
+      "selects": [
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 395.796875
+        },
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 395.796875
+        }
+      ],
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "primaryForeground": "rgb(255, 255, 255)",
+      "primaryBackground": "rgb(3, 105, 161)",
+      "statusColor": "rgb(22, 101, 52)",
+      "statusBackground": "rgb(240, 253, 244)",
+      "logo": {
+        "src": "../../logos/cutlines/lockup-light.svg",
+        "width": 123,
+        "height": 32,
+        "padding": 8
+      },
+      "icon": {
+        "color": "rgb(255, 255, 255)",
+        "width": 20
+      },
+      "focus": {
+        "primary": true,
+        "visible": true,
+        "width": "2px",
+        "offset": "2px",
+        "color": "rgb(3, 105, 161)"
+      },
+      "hover": "rgb(7, 89, 133)"
+    },
+    {
+      "theme": "dark",
+      "width": 1713,
+      "scrollWidth": 1713,
+      "bodyFont": "\"Hampe Sans\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "bodyColor": "rgb(201, 237, 255)",
+      "bodyBackground": "rgb(11, 22, 36)",
+      "heading": "40px",
+      "selects": [
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 395.796875
+        },
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 395.796875
+        }
+      ],
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "primaryForeground": "rgb(8, 47, 73)",
+      "primaryBackground": "rgb(56, 189, 248)",
+      "statusColor": "rgb(134, 239, 172)",
+      "statusBackground": "rgb(22, 51, 39)",
+      "logo": {
+        "src": "../../logos/cutlines/lockup-dark.svg",
+        "width": 123,
+        "height": 32,
+        "padding": 8
+      },
+      "icon": {
+        "color": "rgb(8, 47, 73)",
+        "width": 20
+      },
+      "focus": {
+        "primary": true,
+        "visible": true,
+        "width": "2px",
+        "offset": "2px",
+        "color": "rgb(56, 189, 248)"
+      },
+      "hover": "rgb(125, 211, 252)"
+    }
+  ],
+  "features": {
+    "headingFonts": [
+      {
+        "familyName": "Hampe Sans",
+        "postScriptName": "HampeSans-Bold",
+        "isCustomFont": true,
+        "glyphCount": 11
+      }
+    ],
+    "codeFonts": [
+      {
+        "familyName": "Hampe Mono",
+        "postScriptName": "HampeMono-Regular",
+        "isCustomFont": true,
+        "glyphCount": 87
+      }
+    ],
+    "editedFonts": [
+      {
+        "familyName": "Hampe Mono",
+        "postScriptName": "HampeMono-Bold",
+        "isCustomFont": true,
+        "glyphCount": 22
+      }
+    ],
+    "editable": true,
+    "family": "monospace",
+    "weight": 700,
+    "sizeRange": [
+      14,
+      40
+    ],
+    "ligatures": "none",
+    "license": {
+      "bytes": 5985,
+      "sha256": "30c18e5b421df9fbd9b948c3e92f7793f3e5366172ee7e836be55d25e4fed067"
+    },
+    "failedFontFallback": {
+      "message": "完整字体未就绪，请在仓库运行 npm run fetch:fonts 后刷新。当前可能显示系统回退字体。",
+      "color": "rgb(133, 77, 14)",
+      "background": "rgb(255, 247, 237)",
+      "actualFonts": [
+        {
+          "familyName": "PingFang SC",
+          "postScriptName": "PingFangSC-Regular",
+          "isCustomFont": false,
+          "glyphCount": 5
+        },
+        {
+          "familyName": ".SF NS",
+          "postScriptName": ".SFNS-Regular_wdth_opsz160000_GRAD_wght",
+          "isCustomFont": false,
+          "glyphCount": 17
+        }
+      ]
+    },
+    "regularSpecimen": true,
+    "systemTheme": {
+      "explicitLight": "#0369A1",
+      "implicitDark": "#38BDF8",
+      "lightAfterOverride": "#0369A1"
+    }
+  },
+  "narrow": [
+    {
+      "theme": "dark",
+      "width": 390,
+      "scrollWidth": 390,
+      "bodyFont": "\"Hampe Sans\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "bodyColor": "rgb(201, 237, 255)",
+      "bodyBackground": "rgb(11, 22, 36)",
+      "heading": "32px",
+      "selects": [
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 500.1953125
+        },
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 500.1953125
+        }
+      ],
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "primaryForeground": "rgb(8, 47, 73)",
+      "primaryBackground": "rgb(56, 189, 248)",
+      "statusColor": "rgb(134, 239, 172)",
+      "statusBackground": "rgb(22, 51, 39)",
+      "logo": {
+        "src": "../../logos/cutlines/lockup-dark.svg",
+        "width": 123,
+        "height": 32,
+        "padding": 8
+      },
+      "icon": {
+        "color": "rgb(8, 47, 73)",
+        "width": 20
+      }
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "scrollWidth": 320,
+      "bodyFont": "\"Hampe Sans\", system-ui, -apple-system, \"system-ui\", \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "bodyColor": "rgb(7, 89, 133)",
+      "bodyBackground": "rgb(255, 255, 255)",
+      "heading": "32px",
+      "selects": [
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 625.59375
+        },
+        {
+          "inset": "12px",
+          "padding": "28px",
+          "top": 681.59375
+        }
+      ],
+      "targets": [
+        58,
+        44,
+        44,
+        44,
+        44
+      ],
+      "primaryForeground": "rgb(255, 255, 255)",
+      "primaryBackground": "rgb(3, 105, 161)",
+      "statusColor": "rgb(22, 101, 52)",
+      "statusBackground": "rgb(240, 253, 244)",
+      "logo": {
+        "src": "../../logos/cutlines/lockup-light.svg",
+        "width": 123,
+        "height": 32,
+        "padding": 8
+      },
+      "icon": {
+        "color": "rgb(255, 255, 255)",
+        "width": 20
+      }
+    }
+  ],
+  "imagery": [
+    {
+      "width": 1200,
+      "scrollWidth": 1200,
+      "visibleIllustration": [
+        {
+          "file": "workbench-wide-light.svg",
+          "loaded": true
+        },
+        {
+          "file": "workbench-compact-light.svg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "visibleIllustration": [
+        {
+          "file": "workbench-wide-dark.svg",
+          "loaded": true
+        },
+        {
+          "file": "workbench-compact-dark.svg",
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "selectDecoration": {
+    "layouts": [
+      {
+        "theme": "light",
+        "width": 1200,
+        "documentWidth": 1200,
+        "selects": [
+          {
+            "id": "family",
+            "inset": "12px",
+            "arrowColor": "rgb(75, 98, 119)",
+            "top": 395.796875,
+            "width": 128.5,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          },
+          {
+            "id": "weight",
+            "inset": "12px",
+            "arrowColor": "rgb(75, 98, 119)",
+            "top": 395.796875,
+            "width": 132,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          }
+        ]
+      },
+      {
+        "theme": "dark",
+        "width": 1200,
+        "documentWidth": 1200,
+        "selects": [
+          {
+            "id": "family",
+            "inset": "12px",
+            "arrowColor": "rgb(169, 187, 203)",
+            "top": 395.796875,
+            "width": 128.5,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          },
+          {
+            "id": "weight",
+            "inset": "12px",
+            "arrowColor": "rgb(169, 187, 203)",
+            "top": 395.796875,
+            "width": 132,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          }
+        ]
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "documentWidth": 390,
+        "selects": [
+          {
+            "id": "family",
+            "inset": "12px",
+            "arrowColor": "rgb(169, 187, 203)",
+            "top": 500.1953125,
+            "width": 128.5,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          },
+          {
+            "id": "weight",
+            "inset": "12px",
+            "arrowColor": "rgb(169, 187, 203)",
+            "top": 500.1953125,
+            "width": 132,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          }
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "documentWidth": 320,
+        "selects": [
+          {
+            "id": "family",
+            "inset": "12px",
+            "arrowColor": "rgb(75, 98, 119)",
+            "top": 625.59375,
+            "width": 128.5,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          },
+          {
+            "id": "weight",
+            "inset": "12px",
+            "arrowColor": "rgb(75, 98, 119)",
+            "top": 681.59375,
+            "width": 132,
+            "height": 44,
+            "appearance": "none",
+            "endPadding": "28px",
+            "decoration": "\"\"",
+            "canClickArrow": true
+          }
+        ]
+      }
+    ],
+    "keyboard": true,
+    "forcedColorsUsesNativeArrow": true
+  }
+}

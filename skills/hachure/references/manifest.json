@@ -1,61 +1,81 @@
 {
   "schemaVersion": 1,
-  "brandVersion": "0.7.0",
+  "brandVersion": "0.8.0",
   "files": [
     {
       "source": "brand.json",
       "path": "references/brand.json",
-      "sha256": "2ae793e46430f194793e0bc4263cc32bb63a6f49772e09c6a8a96cfcdac57506"
+      "sha256": "448ea370e8fb7fbe47a57476205fa5950ac4b89258f77658882b75f2cbcc1efd"
     },
     {
       "source": "guidelines/applications/readme.md",
       "path": "references/guidelines/applications/readme.md",
-      "sha256": "05f0bc1fe2769eedee55a6e84fff479ab004c758a42dc70a82f3864babf4ee2e"
+      "sha256": "2518b595075638aa1163e950ae27f1e2dfb39a0fffc5fb0f625b70b545d78a44"
     },
     {
       "source": "guidelines/applications/website.md",
       "path": "references/guidelines/applications/website.md",
-      "sha256": "a81cf1853b9435282ed1f039cacbaa970a8a483c267559497a12ef01a9db0153"
+      "sha256": "0fa5117063049abbad9c4bfbfcefae88ee5a88cfa225905e4c18f2b435e1576c"
     },
     {
       "source": "guidelines/colors.md",
       "path": "references/guidelines/colors.md",
-      "sha256": "565cbc027972db29bb20282d32a45cc459d1b56091a5a3d7726784fc78f4432a"
+      "sha256": "c5f1af6716a4321cc3af057c04493cfbae4b7f00888b49c87484d90498ce33f7"
     },
     {
       "source": "guidelines/direction.md",
       "path": "references/guidelines/direction.md",
-      "sha256": "ad06f2c44c1ee8153153f2073baf0dee74a34a64640cb5d9cd921bd24f7c5180"
+      "sha256": "1505080e947595cbeb3e42e13f93275846d015abfb6031e2c3546bba92ae9610"
     },
     {
       "source": "guidelines/imagery.md",
       "path": "references/guidelines/imagery.md",
-      "sha256": "38ec8a164c521540706fdf50dbadc7c19435013163e2ae33cbec7d9a9e29ddc5"
+      "sha256": "2368139f1f0d44469c96c464aa9170b8c4d484bf75e0a2e1e2c38fb717bddeb7"
+    },
+    {
+      "source": "guidelines/layout.md",
+      "path": "references/guidelines/layout.md",
+      "sha256": "79dccc9e99a1d5a37d57568118224407b71004c48d5fe088033db57cb8348a3f"
     },
     {
       "source": "guidelines/logo.md",
       "path": "references/guidelines/logo.md",
-      "sha256": "cdbbbd5dc93b867d0c5ec74a594a393214a7eeca2d1bdcc86da8b45803439130"
+      "sha256": "3453fefd980cf23848ef70f20fcd0829200bb74552dfc2bccb34e05ad1f51cdd"
     },
     {
       "source": "guidelines/overview.md",
       "path": "references/guidelines/overview.md",
-      "sha256": "1e23682a33434fccc6b7a741d5f1f6cd7018d984482e2b53c69dafe9e86f4e0a"
+      "sha256": "d373fffa818f5d28e2ce78129e4ad5e25fb7cffd4966ce1507e31dc72ff16a9a"
     },
     {
       "source": "guidelines/typography.md",
       "path": "references/guidelines/typography.md",
-      "sha256": "2dee2e5793ceaf5d8e3218a44120872ba03b66afdbd110d182d96b71b7cc66e5"
+      "sha256": "a3bb660bc9e7af0945ed7c50ddf8b1df2d3f800f848cb8964a227da0a1f63d51"
     },
     {
       "source": "tokens/colors.json",
       "path": "references/tokens/colors.json",
-      "sha256": "47fc48ba06d9bcd0bfb08e5c69452ca0ba6d2dc3a1c9a923f1dfe0632cfa0210"
+      "sha256": "4d36615fc8e4305d95d127ac22ae1b48f7330c499b55545b63f38a5df145f741"
+    },
+    {
+      "source": "tokens/exports/dark.tokens.json",
+      "path": "references/tokens/exports/dark.tokens.json",
+      "sha256": "3258945a1052e9c3ba929b243787a51a38d7aed92b34a0d340c6da22564d9060"
+    },
+    {
+      "source": "tokens/exports/hachure.css",
+      "path": "references/tokens/exports/hachure.css",
+      "sha256": "04ef4b90b9b62e8aea54fe0fff0843a461d3b60306936e218fa6e62a9339c37b"
+    },
+    {
+      "source": "tokens/exports/light.tokens.json",
+      "path": "references/tokens/exports/light.tokens.json",
+      "sha256": "8f790fa5dc97ec1d18ffbef5d7b0ec184d517f3857bcf7b389baafa656713fb0"
     },
     {
       "source": "tokens/layout.json",
       "path": "references/tokens/layout.json",
-      "sha256": "50b0324fcce18a13e382577064289914cc3b3256ba81f0c7257d6d8b94e685a2"
+      "sha256": "3d825e3c79f5407d8ea3f36b2ff4b594faa0ff86d069e162f19acff9b8910743"
     },
     {
       "source": "tokens/logo.json",
@@ -65,12 +85,12 @@
     {
       "source": "tokens/README.md",
       "path": "references/tokens/README.md",
-      "sha256": "ae76a378951de1b9c6ffff4b32e596946f1f3d05456d3b20b4466d7cc32273b1"
+      "sha256": "ea0eb5431c74fc43fb7e36b06bc12a2f3f7d09fd49259be55025b566152da51b"
     },
     {
       "source": "tokens/typography.json",
       "path": "references/tokens/typography.json",
-      "sha256": "a26f2759e743554b62e68b29813d4dc58bbf79019665d189c6a0529e7fe4ac01"
+      "sha256": "11ad86f6a894bbf90baa6a0f8743a0ae7c536faa349769ecbd41baaa758f085d"
     },
     {
       "source": "LICENSE",

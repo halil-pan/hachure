@@ -1,8 +1,6 @@
 # 字体与排版
 
-状态：品牌字体角色已确认采用 A 方案；完整排版数值仍待完善。
-
-数值来源：[tokens/typography.json](../tokens/typography.json)。`values` 保存已确认的家族分工与回退链，`pendingRoles` 保留字号、字重用法、行高和间距。
+标题和正文采用 Hampe Sans，代码采用 Hampe Mono。[字体 token](../tokens/typography.json)保存家族、回退链和 0.8.0 确认的排版数值。
 
 ## 已确认的角色
 
@@ -12,7 +10,18 @@
 - 正文读取 `values.body`：**Hampe Sans**。
 - 代码与等宽文本读取 `values.monospace`：**Hampe Mono**。
 
-0.4.0 确认字体家族分工，0.5.0 确认系统回退顺序。样张中的 14–22 px、400 / 500 / 700、行高和容器形状仍是评审参数，不直接成为正式排版规则。不把预览子集用于任意新增中文。
+## 排版样式
+
+| 样式 | 用途 | 字体 |
+| --- | --- | --- |
+| `display` | 大幅页头标题 | Hampe Sans Bold |
+| `page-title` | 常规页面标题和窄屏页头 | Hampe Sans Bold |
+| `section-title` | 内容区小节标题 | Hampe Sans Bold |
+| `body` | 中英混排正文与长说明 | Hampe Sans Regular |
+| `label` | 表单标签、按钮和短说明 | Hampe Sans Medium |
+| `code` | 命令、代码块和行内等宽文本 | Hampe Mono Regular |
+
+字号、字重和行高读取 `values.styles`。混排使用 `values.letterSpacing`，段落间距读取 `values.paragraphSpacing` 指向的布局间距档位。网页可用 `font: var(--hachure-type-body)` 应用正文样式，再用 `--hachure-type-tracking` 和 `--hachure-type-paragraph-gap` 应用字距与段落间距。使用完整字体检查中文、英文、数字、标点和代码共同排版时的可读性。[网页导出](../tokens/README.md#设计工具与网页)
 
 ## 已确认的回退顺序
 
@@ -28,7 +37,7 @@
 2026-12-04 核实的公开版本为 [Hampe v0.1.0-preview.2](https://github.com/halil-pan/hampe-font/releases/tag/v0.1.0-preview.2)，属于预发布版本，固定源码 commit 为 `6d3c3e652f5710c9914884aa6aaa56a22d14efd5`。
 
 - 正式家族名：**Hampe Sans** 和 **Hampe Mono**。每套都有 Regular 400、Medium 500、Bold 700，提供 TTF 与完整 WOFF2。
-- 发布 QA 记录每款 Sans 覆盖 33,195 个 Unicode 字符、Mono 覆盖 33,223 个；数量不等于全部字符或语言覆盖。Hachure 采用上面的已确认角色，具体字重用法仍待确定。
+- 发布 QA 记录每款 Sans 覆盖 33,195 个 Unicode 字符、Mono 覆盖 33,223 个。应用时以实际内容验证缺字回退。
 - 完整文件来自 [Hampe-0.1.0-preview.2.zip](https://github.com/halil-pan/hampe-font/releases/download/v0.1.0-preview.2/Hampe-0.1.0-preview.2.zip)，包内为 `hampe-fonts/dist/ttf/` 与 `hampe-fonts/dist/woff2/`。文件名为 `HampeSans-` 或 `HampeMono-` 加 `Regular`、`Medium`、`Bold`；网页格式扩展名为 `.woff2`。
 - 字体采用 [SIL OFL 1.1](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/OFL.txt)。分发时保留版权、OFL、[上游声明](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/UPSTREAM-NOTICES.txt)与相关许可，不套用 Hachure 仓库代码的 MIT 许可。
 - 发布版没有斜体或可变字体；Windows、Linux 和常用编辑器内的体验仍待实机验收。不要把本地未发布版本的字形、字重或功能登记为该公开版事实。
@@ -36,12 +45,6 @@
 来源：[发布版说明](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/README.md)与[发布 QA](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/QA.md)。固定样张可复用官方预览中的六款内嵌子集；它们仅包含原样张文字和 ASCII，不能代替完整字体用于任意中文输入。验证渲染时检查实际使用字体和缺字回退。
 
 源码仓库的 `docs/decisions/issue-2-direction.md` 记录 A 方案的确认，`docs/previews/visual-direction.html` 保留 A / B 对照，B 仅作历史比较参考。这些材料不随 Skill 打包；Skill 从本页与字体 token 读取已确认角色。
-
-## 后续需要补充
-
-- 中文、英文、数字和标点的覆盖范围与混排表现。
-- 字重、字号、行高、字距和段落间距。
-- Windows、Linux、物理移动设备与实际产品内的字体体验。
 
 ## 完整素材接入
 

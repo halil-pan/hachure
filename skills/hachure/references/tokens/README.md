@@ -2,15 +2,20 @@
 
 # 设计数值
 
-本目录维护颜色、字体、标识与布局数值。基础颜色采用 Halio 海蓝主题；标题与正文采用 Hampe Sans，代码采用 Hampe Mono。排版数值与布局仍待完善。
+本目录维护颜色、字体、标识与布局数值。
 
 | 文件 | 内容 |
 | --- | --- |
-| [colors.json](colors.json) | 已确认的海蓝基础主题、蓝灰中性色、明暗文字与边界；`themes` 提供用途映射，`scales.neutral` 提供色阶映射 |
-| [typography.json](typography.json) | 已确认的正文、标题及代码字体家族和 `values.fallbacks` 回退链；字号、字重用法、行高和间距仍待完善 |
+| [colors.json](colors.json) | 海蓝主题、蓝灰中性色、明暗交互与反馈角色；`themes` 负责用途映射，`scales.neutral` 负责色阶映射 |
+| [typography.json](typography.json) | 字体家族和回退链、标题／正文／代码样式，以及字距和段落间距 |
 | [logo.json](logo.json) | 刻线 Logo 的网页最小显示尺寸和外部留白比例，含小尺寸符号与 favicon |
-| [layout.json](layout.json) | 间距、圆角等布局数值的预留位置 |
+| [layout.json](layout.json) | 间距、圆角、控件点击尺寸和键盘焦点尺寸 |
 
-当前文件使用简单的项目内部格式：`status` 标明确认状态，`values` 仅保存已确认值，`pendingRoles` 记录待完善项。颜色文件的 `themes` 把明暗主题中的用途映射到 `values` 的名称；读取时先选主题，再解析对应值。`confirmed` 文件仍可有未确认的角色，不能用已确认的基础色随意填满它们。空对象不等于零值或产品默认值。当前 JSON 尚未声明符合 DTCG 格式；正式接入设计数值工具时，再确认交换格式与导出方式。
+源文件使用 Hachure 的内部格式。`status` 标明确认状态，`values` 仅保存已确认值，`pendingRoles` 记录待完善项。颜色文件的 `themes` 把明暗主题中的用途映射到 `values` 的名称。先选主题，再解析对应值。存在待定角色时沿用产品当前的可用值。
 
-修改时同步更新 `brand.json` 中对应的确认状态和决策记录，再运行 `npm run build:skill`。网站以后直接读取这里的源文件；Skill 使用生成的快照。
+## 设计工具与网页
+
+- 设计工具可取[浅色包](exports/light.tokens.json)或[深色包](exports/dark.tokens.json)。每个文件可独立读取，包含 sRGB 色板、主题语义别名、字体家族与排版组合、布局尺寸、Logo 尺寸与比例。导入时检查工具支持的类型和别名。[DTCG 2025.10](https://www.designtokens.org/tr/2025.10/)
+- 网页加载 [hachure.css](exports/hachure.css)。`--hachure-color-*` 为明暗颜色，`--hachure-font-*` 为字体族，`--hachure-type-*` 为排版，间距、圆角、点击区和焦点分别使用 `--hachure-spacing-*`、`--hachure-radius-*`、`--hachure-target-*` 和 `--hachure-focus-*`。Logo 尺寸与比例使用 `--hachure-logo-*`。根元素设置 `data-theme="light"` 或 `data-theme="dark"` 可以覆盖系统主题。字体文件由产品通过 `@font-face` 加载。
+
+修改源文件时同步更新 `brand.json` 的相应状态和决策记录，再运行 `npm run build:tokens` 与 `npm run build:skill`。网页导出和 Skill 快照均由源文件生成。

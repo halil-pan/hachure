@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hampe · Hachure 字体样张</title>
-<link rel="stylesheet" href="web.css">
+<link rel="stylesheet" href="web.css">{{REVIEW_TOKENS}}
 <style>
   * { box-sizing: border-box; }
   :root { color-scheme: light; }
@@ -33,21 +33,21 @@
   summary { cursor: pointer; }
   footer { border-top: 1px solid var(--border); padding-top: 24px; font-size: 14px; }
   @media(max-width: 560px) { main { padding: 28px 18px; } header { flex-direction: column; } .panel { padding: 20px; } }
-</style>
+</style>{{REVIEW_STYLE}}
 <main>
-  <header>
+{{REVIEW_ENTRY}}  <header>
     <div><span class="eyebrow">Hachure / type specimen</span><h1>Hampe，清晰表达。</h1><p class="muted">Sans 用于标题与正文，Mono 用于代码。完整预览版 <span id="version"></span></p></div>
     <button id="theme" type="button" aria-pressed="false">切换深色</button>
   </header>
   <nav aria-label="字体资源">
-    <a href="https://github.com/halil-pan/hampe-font/releases/download/v0.1.0-preview.2/Hampe-0.1.0-preview.2.zip">下载完整发布包（含许可，约 99 MB）</a>
+    <a{{REVIEW_ACTION}} href="https://github.com/halil-pan/hampe-font/releases/download/v0.1.0-preview.2/Hampe-0.1.0-preview.2.zip">{{REVIEW_ICON}}下载完整发布包（含许可，约 99 MB）</a>
     <a href="OFL.txt" download>下载 OFL 许可</a><a href="README.md">使用说明</a>
   </nav>
   <p id="status" role="status">正在加载六款完整字体（约 40 MB）…</p>
   <noscript><p>启用 JavaScript 后可以切换样张。字体说明与下载链接可直接使用。</p></noscript>
   <div class="controls" aria-label="样张控制">
-    <label>家族 <select id="family"><option value="body">Hampe Sans</option><option value="monospace">Hampe Mono</option></select></label>
-    <label>字重 <select id="weight"><option value="400">Regular · 400</option><option value="500">Medium · 500</option><option value="700">Bold · 700</option></select></label>
+    <label>家族 {{REVIEW_SELECT_OPEN}}<select id="family"><option value="body">Hampe Sans</option><option value="monospace">Hampe Mono</option></select>{{REVIEW_SELECT_CLOSE}}</label>
+    <label>字重 {{REVIEW_SELECT_OPEN}}<select id="weight"><option value="400">Regular · 400</option><option value="500">Medium · 500</option><option value="700">Bold · 700</option></select>{{REVIEW_SELECT_CLOSE}}</label>
     <label>字号 <input id="size" type="range" min="14" max="40" value="22"><output id="size-value" for="size">22 px</output></label>
     <label><input id="ligatures" type="checkbox" checked>代码连字</label>
   </div>

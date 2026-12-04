@@ -25,7 +25,7 @@ Use Halio's GitHub theme markup, including `#gh-light-mode-only` and `#gh-dark-m
 
 Use a managed `hl-brand:block:halio-badges` block for updates. Remove replaced CI or license badges so the same information is not repeated. Keep the row small and preserve the product introduction, installation commands, license wording and validation claims.
 
-The Halio palette also defines Hachure's confirmed shared light/dark theme. Shared font families are Hampe Sans for headings/body and Hampe Mono for code; see the color and typography guidelines and their token roles. Type scale, the personal logo and general component geometry remain pending.
+The Halio palette also defines Hachure's shared light/dark theme. Use Hampe Sans for headings and body, and Hampe Mono for code where the format supports font selection. For web layouts, use the confirmed type styles, logo rules and component dimensions. [Colors](../colors.md) · [Typography](../typography.md) · [Logo](../logo.md) · [Layout](../layout.md)
 
 ## Initial defaults
 

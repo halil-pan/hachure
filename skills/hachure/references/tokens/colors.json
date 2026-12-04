@@ -31,7 +31,21 @@
     "neutral700": "#344D62",
     "neutral800": "#213A4E",
     "neutral900": "#122B3D",
-    "neutral950": "#0B1C2B"
+    "neutral950": "#0B1C2B",
+    "primaryHoverDark": "#7DD3FC",
+    "primaryActiveDark": "#BAE6FD",
+    "successLight": "#166534",
+    "successBackgroundLight": "#F0FDF4",
+    "warningLight": "#854D0E",
+    "warningBackgroundLight": "#FFF7ED",
+    "errorLight": "#991B1B",
+    "errorBackgroundLight": "#FEF2F2",
+    "successDark": "#86EFAC",
+    "successBackgroundDark": "#163327",
+    "warningDark": "#FDE68A",
+    "warningBackgroundDark": "#382A16",
+    "errorDark": "#FECACA",
+    "errorBackgroundDark": "#3A2028"
   },
   "themes": {
     "light": {
@@ -42,7 +56,18 @@
       "subtle": "subtleLight",
       "onSubtle": "textLight",
       "textMuted": "neutral600",
-      "border": "neutral500"
+      "border": "neutral500",
+      "primaryHover": "textLight",
+      "primaryActive": "onPrimaryDark",
+      "focusRing": "primary",
+      "disabledText": "neutral600",
+      "disabledFill": "neutral100",
+      "success": "successLight",
+      "successFill": "successBackgroundLight",
+      "warning": "warningLight",
+      "warningFill": "warningBackgroundLight",
+      "error": "errorLight",
+      "errorFill": "errorBackgroundLight"
     },
     "dark": {
       "primary": "accent",
@@ -52,18 +77,21 @@
       "subtle": "subtleDark",
       "onSubtle": "textDark",
       "textMuted": "neutral300",
-      "border": "neutral400"
+      "border": "neutral400",
+      "primaryHover": "primaryHoverDark",
+      "primaryActive": "primaryActiveDark",
+      "focusRing": "accent",
+      "disabledText": "neutral300",
+      "disabledFill": "neutral800",
+      "success": "successDark",
+      "successFill": "successBackgroundDark",
+      "warning": "warningDark",
+      "warningFill": "warningBackgroundDark",
+      "error": "errorDark",
+      "errorFill": "errorBackgroundDark"
     }
   },
-  "pendingRoles": [
-    "hover",
-    "active",
-    "focus",
-    "disabled",
-    "success",
-    "warning",
-    "error"
-  ],
+  "pendingRoles": [],
   "additionalSources": [
     {
       "kind": "userDecision",
@@ -74,6 +102,24 @@
         "border"
       ],
       "selection": "Blue-gray option in the Issue #2 comparison"
+    },
+    {
+      "kind": "userDecision",
+      "date": "2026-12-04",
+      "issue": "https://github.com/halil-pan/hachure/issues/4",
+      "roles": [
+        "primaryHover",
+        "primaryActive",
+        "focusRing",
+        "disabledText",
+        "disabledFill",
+        "success",
+        "successFill",
+        "warning",
+        "warningFill",
+        "error",
+        "errorFill"
+      ]
     }
   ],
   "scales": {
