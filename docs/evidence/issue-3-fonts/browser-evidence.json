@@ -1,0 +1,265 @@
+{
+  "recordedAt": "2026-12-04T12:58:10.034Z",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "platform": "MacIntel",
+    "fonts": [
+      {
+        "family": "Hampe Mono",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Hampe Mono",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hampe Mono",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hampe Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Hampe Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hampe Sans",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "status": "六款完整字体已加载，可切换家族与字重。"
+  },
+  "fontEvidence": [
+    {
+      "family": "body",
+      "weight": "400",
+      "nodes": [
+        {
+          "selector": "#sample",
+          "fonts": [
+            {
+              "familyName": "Hampe Sans",
+              "postScriptName": "HampeSans-Regular",
+              "isCustomFont": true,
+              "glyphCount": 94
+            }
+          ]
+        },
+        {
+          "selector": "#code",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono",
+              "postScriptName": "HampeMono-Regular",
+              "isCustomFont": true,
+              "glyphCount": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "body",
+      "weight": "500",
+      "nodes": [
+        {
+          "selector": "#sample",
+          "fonts": [
+            {
+              "familyName": "Hampe Sans Medium",
+              "postScriptName": "HampeSans-Medium",
+              "isCustomFont": true,
+              "glyphCount": 94
+            }
+          ]
+        },
+        {
+          "selector": "#code",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono Medium",
+              "postScriptName": "HampeMono-Medium",
+              "isCustomFont": true,
+              "glyphCount": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "body",
+      "weight": "700",
+      "nodes": [
+        {
+          "selector": "#sample",
+          "fonts": [
+            {
+              "familyName": "Hampe Sans",
+              "postScriptName": "HampeSans-Bold",
+              "isCustomFont": true,
+              "glyphCount": 94
+            }
+          ]
+        },
+        {
+          "selector": "#code",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono",
+              "postScriptName": "HampeMono-Bold",
+              "isCustomFont": true,
+              "glyphCount": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "monospace",
+      "weight": "400",
+      "nodes": [
+        {
+          "selector": "#sample",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono",
+              "postScriptName": "HampeMono-Regular",
+              "isCustomFont": true,
+              "glyphCount": 94
+            }
+          ]
+        },
+        {
+          "selector": "#code",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono",
+              "postScriptName": "HampeMono-Regular",
+              "isCustomFont": true,
+              "glyphCount": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "monospace",
+      "weight": "500",
+      "nodes": [
+        {
+          "selector": "#sample",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono Medium",
+              "postScriptName": "HampeMono-Medium",
+              "isCustomFont": true,
+              "glyphCount": 94
+            }
+          ]
+        },
+        {
+          "selector": "#code",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono Medium",
+              "postScriptName": "HampeMono-Medium",
+              "isCustomFont": true,
+              "glyphCount": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family": "monospace",
+      "weight": "700",
+      "nodes": [
+        {
+          "selector": "#sample",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono",
+              "postScriptName": "HampeMono-Bold",
+              "isCustomFont": true,
+              "glyphCount": 94
+            }
+          ]
+        },
+        {
+          "selector": "#code",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono",
+              "postScriptName": "HampeMono-Bold",
+              "isCustomFont": true,
+              "glyphCount": 87
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "theme": true,
+    "family": true,
+    "weights": [
+      400,
+      500,
+      700
+    ],
+    "editableText": true,
+    "sizeRange": [
+      14,
+      40
+    ],
+    "ligaturesOff": "none",
+    "licenseDownload": {
+      "bytes": 5985,
+      "sha256": "30c18e5b421df9fbd9b948c3e92f7793f3e5366172ee7e836be55d25e4fed067"
+    }
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  "physicalDevices": false,
+  "archiveDownload": {
+    "url": "https://github.com/halil-pan/hampe-font/releases/download/v0.1.0-preview.2/Hampe-0.1.0-preview.2.zip",
+    "suggestedFilename": "Hampe-0.1.0-preview.2.zip",
+    "bytes": 99097057,
+    "sha256": "52e2d278c0b266bf8c80da90575b97584ad11c61d36e667fb1fa7279e9926105"
+  },
+  "missingFonts": {
+    "method": "Block exports/woff2 requests and disable cache, then reload",
+    "status": "完整字体未就绪，请在仓库运行 npm run fetch:fonts 后刷新。当前可能显示系统回退字体。",
+    "loaded": "false",
+    "recovered": true
+  },
+  "screenshots": {
+    "desktop-light.png": {
+      "width": 1725,
+      "height": 1061
+    },
+    "desktop-dark.png": {
+      "width": 1725,
+      "height": 1061
+    },
+    "mobile-dark.png": {
+      "width": 390,
+      "height": 1508
+    },
+    "missing-fonts.png": {
+      "width": 1725,
+      "height": 1094
+    }
+  }
+}

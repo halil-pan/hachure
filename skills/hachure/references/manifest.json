@@ -40,12 +40,12 @@
     {
       "source": "guidelines/overview.md",
       "path": "references/guidelines/overview.md",
-      "sha256": "0555e795badfc47f69ba3f2c3700662bac81f1f6bffbb3da04b36c115b002e87"
+      "sha256": "b912696c884ab007909d597afeab6b989913b4bc5cfb8229fdb064be80c05aa4"
     },
     {
       "source": "guidelines/typography.md",
       "path": "references/guidelines/typography.md",
-      "sha256": "a307cf62480e2f07ded1c927e65bd9c9576d927a11ab2e8b25a7094a3e270f0c"
+      "sha256": "2dee2e5793ceaf5d8e3218a44120872ba03b66afdbd110d182d96b71b7cc66e5"
     },
     {
       "source": "tokens/colors.json",

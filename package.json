@@ -12,7 +12,10 @@
     "build:preview": "node scripts/build-direction-preview.mjs",
     "check:preview": "node scripts/build-direction-preview.mjs --check",
     "check:skill": "node scripts/build-skill.mjs --check",
-    "check": "node scripts/check-content.mjs && node scripts/build-skill.mjs --check && node scripts/build-direction-preview.mjs --check && node --check skills/hachure/scripts/brand-sync.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "build:fonts": "node scripts/build-font-specimen.mjs",
+    "fetch:fonts": "python3 scripts/fetch-fonts.py",
+    "check:fonts": "python3 scripts/fetch-fonts.py --check",
+    "check": "node scripts/check-content.mjs && node scripts/build-skill.mjs --check && node scripts/build-direction-preview.mjs --check && node scripts/build-font-specimen.mjs --check && node --check skills/hachure/scripts/brand-sync.mjs",
+    "test": "node --test tests/*.test.mjs && python3 -B -m unittest discover -s tests -p '*_test.py'"
   }
 }

@@ -1,0 +1,12 @@
+
+> hachure@0.5.0 check
+> node scripts/check-content.mjs && node scripts/build-skill.mjs --check && node scripts/build-direction-preview.mjs --check && node scripts/build-font-specimen.mjs --check && node --check skills/hachure/scripts/brand-sync.mjs
+
+Content metadata and 159 local Markdown links checked.
+12 text color pairs meet 4.5:1; minimum 5.76:1.
+4 border color pairs meet 3:1; minimum 4.11:1. Font fallback chains validated.
+Skill snapshot matches its sources (15 files).
+Checked visual-direction: 338447 bytes, original fonts and licenses intact.
+Checked foundations: 337662 bytes, original fonts and licenses intact.
+16 comparison pairs meet their thresholds; adopted roles and fallback chains resolve from canonical tokens.
+Hampe manifest, 4 original notices and generated CSS/specimen verified offline; full binaries verified separately with npm run check:fonts.

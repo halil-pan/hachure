@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hampe · Hachure 字体样张</title>
+<link rel="stylesheet" href="web.css">
+<style>
+  * { box-sizing: border-box; }
+  :root { color-scheme: light; }
+  [data-theme=dark] { color-scheme: dark; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font: 16px/1.7 system-ui, sans-serif; }
+  main { max-width: 1080px; margin: auto; padding: 48px 28px; }
+  header { display: flex; justify-content: space-between; gap: 24px; align-items: start; }
+  h1 { font: 700 clamp(36px, 7vw, 60px)/1.15 var(--hachure-font-heading); margin: 8px 0 18px; letter-spacing: -.02em; }
+  h2 { margin: 0 0 12px; font-size: 20px; }
+  p { margin: 8px 0 16px; }
+  a { color: var(--primary); text-underline-offset: 4px; }
+  .eyebrow { font-size: 13px; color: var(--primary); letter-spacing: .12em; text-transform: uppercase; }
+  .muted { color: var(--textMuted); }
+  nav { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 24px 0; }
+  button, select, textarea, input { font: inherit; }
+  button, select { padding: 8px 14px; background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: 8px; }
+  button { cursor: pointer; white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 0; border-block: 1px solid var(--border); margin-bottom: 28px; }
+  label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .panel { border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin: 24px 0; }
+  #sample { font: 400 22px/1.8 var(--hachure-font-body); overflow-wrap: anywhere; white-space: pre-wrap; font-synthesis: none; }
+  pre { margin-bottom: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: 24px; background: var(--subtle); border-radius: 10px; }
+  code { font: 400 18px/1.7 var(--hachure-font-monospace); font-synthesis: none; }
+  textarea { width: 100%; min-height: 120px; resize: vertical; padding: 16px; color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: 10px; }
+  details { margin-top: 24px; }
+  summary { cursor: pointer; }
+  footer { border-top: 1px solid var(--border); padding-top: 24px; font-size: 14px; }
+  @media(max-width: 560px) { main { padding: 28px 18px; } header { flex-direction: column; } .panel { padding: 20px; } }
+</style>
+<main>
+  <header>
+    <div><span class="eyebrow">Hachure / type specimen</span><h1>Hampe，清晰表达。</h1><p class="muted">Sans 用于标题与正文，Mono 用于代码。完整预览版 <span id="version"></span></p></div>
+    <button id="theme" type="button" aria-pressed="false">切换深色</button>
+  </header>
+  <nav aria-label="字体资源">
+    <a href="https://github.com/halil-pan/hampe-font/releases/download/v0.1.0-preview.2/Hampe-0.1.0-preview.2.zip">下载完整发布包（含许可，约 99 MB）</a>
+    <a href="OFL.txt" download>下载 OFL 许可</a><a href="README.md">使用说明</a>
+  </nav>
+  <p id="status" role="status">正在加载六款完整字体（约 40 MB）…</p>
+  <noscript><p>启用 JavaScript 后可以切换样张。字体说明与下载链接可直接使用。</p></noscript>
+  <div class="controls" aria-label="样张控制">
+    <label>家族 <select id="family"><option value="body">Hampe Sans</option><option value="monospace">Hampe Mono</option></select></label>
+    <label>字重 <select id="weight"><option value="400">Regular · 400</option><option value="500">Medium · 500</option><option value="700">Bold · 700</option></select></label>
+    <label>字号 <input id="size" type="range" min="14" max="40" value="22"><output id="size-value" for="size">22 px</output></label>
+    <label><input id="ligatures" type="checkbox" checked>代码连字</label>
+  </div>
+  <section class="panel" aria-labelledby="sample-heading">
+    <h2 id="sample-heading">中英混排 · 自由输入</h2>
+    <p id="sample"></p>
+    <pre><code id="code">const greeting = "你好，Hampe";
+const ready = count !== 0 &amp;&amp; count &gt;= 12;
+// -&gt; =&gt; === != &lt;= &gt;= 0O 1lI</code></pre>
+    <details><summary>编辑样张文字</summary><label for="text">任意输入；缺字可能逐字回退到系统字体</label><textarea id="text">把注意力留给内容，用文字记录灵感。
+清晰表达，轻松阅读。Clear type. Focused work.
+字体素材与许可 · Hachure 2026 · 0123456789
+¥1,280.50 / 99.8% · 全角：，。！？（）「」；半角: ,.!?()</textarea></details>
+  </section>
+  <footer>
+    <p>本页使用官方完整 WOFF2。可用字重为 400 / 500 / 700，无斜体或可变字体；字号与行高仅为样张参数。中文缺字和 Emoji 可能回退，不代表 Hampe 覆盖。</p>
+    <p>字体原样使用，许可为 SIL OFL 1.1。<a href="OFL.txt">OFL</a> · <a href="UPSTREAM-NOTICES.txt">上游声明</a> · <a href="licenses/Goeist-OFL.txt">Goeist 许可</a> · <a href="licenses/WenYuan-LICENSE.md">文渊圆体许可</a></p>
+  </footer>
+</main>
+<script id="specimen-config" type="application/json">{{CONFIG}}</script>
+<script>
+  const config = JSON.parse(document.querySelector('#specimen-config').textContent);
+  const $ = id => document.getElementById(id);
+  const setTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    for (const [role, value] of Object.entries(config.themes[theme])) document.documentElement.style.setProperty(`--${role}`, value);
+    $('theme').textContent = theme === 'dark' ? '切换浅色' : '切换深色';
+    $('theme').setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  setTheme('light');
+  $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  const update = () => {
+    $('sample').textContent = $('text').value;
+    $('sample').style.fontFamily = `var(--hachure-font-${$('family').value})`;
+    $('sample').style.fontSize = `${$('size').value}px`;
+    $('size-value').textContent = `${$('size').value} px`;
+    for (const node of [$('sample'), $('code')]) {
+      node.style.fontWeight = $('weight').value;
+      node.style.fontVariantLigatures = $('ligatures').checked ? 'normal' : 'none';
+    }
+  };
+  for (const id of ['family', 'weight', 'size', 'text', 'ligatures']) $(id).addEventListener('input', update);
+  update();
+  $('version').textContent = config.version;
+  Promise.all(config.fonts.map(font => document.fonts.load(`${font.weight} 20px "${font.family}"`, '字体 Hampe 0123')))
+    .then(faces => {
+      if (faces.some(list => !list.length)) throw new Error('Missing font faces');
+      $('status').textContent = '六款完整字体已加载，可切换家族与字重。';
+      $('status').dataset.loaded = 'true';
+    })
+    .catch(() => { $('status').textContent = '完整字体未就绪，请在仓库运行 npm run fetch:fonts 后刷新。当前可能显示系统回退字体。'; $('status').dataset.loaded = 'false'; });
+</script>
+</html>

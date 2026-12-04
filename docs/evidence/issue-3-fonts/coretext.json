@@ -1,0 +1,54 @@
+{
+  "globalInstallation" : false,
+  "platform" : "Version 27.2.1 (Build 26B131)",
+  "ttfOpened" : [
+    {
+      "family" : "Hampe Mono",
+      "file" : "HampeMono-Bold.ttf",
+      "glyphsChecked" : 24,
+      "missingGlyphs" : 0,
+      "postScriptName" : "HampeMono-Bold",
+      "registration" : "process only, unregistered after check"
+    },
+    {
+      "family" : "Hampe Mono",
+      "file" : "HampeMono-Medium.ttf",
+      "glyphsChecked" : 24,
+      "missingGlyphs" : 0,
+      "postScriptName" : "HampeMono-Medium",
+      "registration" : "process only, unregistered after check"
+    },
+    {
+      "family" : "Hampe Mono",
+      "file" : "HampeMono-Regular.ttf",
+      "glyphsChecked" : 24,
+      "missingGlyphs" : 0,
+      "postScriptName" : "HampeMono-Regular",
+      "registration" : "process only, unregistered after check"
+    },
+    {
+      "family" : "Hampe Sans",
+      "file" : "HampeSans-Bold.ttf",
+      "glyphsChecked" : 24,
+      "missingGlyphs" : 0,
+      "postScriptName" : "HampeSans-Bold",
+      "registration" : "process only, unregistered after check"
+    },
+    {
+      "family" : "Hampe Sans",
+      "file" : "HampeSans-Medium.ttf",
+      "glyphsChecked" : 24,
+      "missingGlyphs" : 0,
+      "postScriptName" : "HampeSans-Medium",
+      "registration" : "process only, unregistered after check"
+    },
+    {
+      "family" : "Hampe Sans",
+      "file" : "HampeSans-Regular.ttf",
+      "glyphsChecked" : 24,
+      "missingGlyphs" : 0,
+      "postScriptName" : "HampeSans-Regular",
+      "registration" : "process only, unregistered after check"
+    }
+  ]
+}

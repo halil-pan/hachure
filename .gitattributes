@@ -1,0 +1,4 @@
+# Preserve the exact upstream notice bytes, including existing whitespace.
+assets/fonts/hampe/OFL.txt -text -whitespace
+assets/fonts/hampe/UPSTREAM-NOTICES.txt -text -whitespace
+assets/fonts/hampe/licenses/* -text -whitespace

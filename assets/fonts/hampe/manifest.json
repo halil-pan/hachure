@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-preview.2",
+  "status": "prerelease",
+  "source": {
+    "repository": "https://github.com/halil-pan/hampe-font",
+    "revision": "6d3c3e652f5710c9914884aa6aaa56a22d14efd5",
+    "release": "https://github.com/halil-pan/hampe-font/releases/tag/v0.1.0-preview.2",
+    "url": "https://github.com/halil-pan/hampe-font/releases/download/v0.1.0-preview.2/Hampe-0.1.0-preview.2.zip",
+    "bytes": 99097057,
+    "sha256": "52e2d278c0b266bf8c80da90575b97584ad11c61d36e667fb1fa7279e9926105"
+  },
+  "storage": {
+    "distribution": "upstream-release",
+    "exports": "exports",
+    "binariesTracked": false,
+    "sourceFiles": "upstream-repository-at-revision",
+    "modifications": "None; original TTF/WOFF2 bytes. Hachure CSS and specimen are integration files."
+  },
+  "license": "OFL-1.1",
+  "notices": [
+    {
+      "file": "OFL.txt",
+      "archivePath": "hampe-fonts/OFL.txt",
+      "bytes": 5985,
+      "sha256": "30c18e5b421df9fbd9b948c3e92f7793f3e5366172ee7e836be55d25e4fed067"
+    },
+    {
+      "file": "UPSTREAM-NOTICES.txt",
+      "archivePath": "hampe-fonts/UPSTREAM-NOTICES.txt",
+      "bytes": 1680,
+      "sha256": "82d96adfe7bd1ab27332984cac9c3e92235e07c26dadc59ef525268af164c2c3"
+    },
+    {
+      "file": "licenses/Goeist-OFL.txt",
+      "archivePath": "hampe-fonts/licenses/Goeist-OFL.txt",
+      "bytes": 4625,
+      "sha256": "ce22fc5663bffb4bf4dd1ef8463059ca19ff7ab68ea855fa23049da651c5cc2d"
+    },
+    {
+      "file": "licenses/WenYuan-LICENSE.md",
+      "archivePath": "hampe-fonts/licenses/WenYuan-LICENSE.md",
+      "bytes": 5399,
+      "sha256": "c149e69d2e578e94e3fb8dd96e0f687757fbd00a63603d0a8979ec49237cf8be"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "ttf/HampeMono-Regular.ttf",
+      "archivePath": "hampe-fonts/dist/ttf/HampeMono-Regular.ttf",
+      "format": "ttf",
+      "family": "Hampe Mono",
+      "style": "Regular",
+      "weight": 400,
+      "characters": 33223,
+      "bytes": 18079852,
+      "sha256": "4faa4c9f2b9bc4b9faf780f631ab361f3477bbdcd214cdcd57bc3317bb86145f"
+    },
+    {
+      "file": "woff2/HampeMono-Regular.woff2",
+      "archivePath": "hampe-fonts/dist/woff2/HampeMono-Regular.woff2",
+      "format": "woff2",
+      "family": "Hampe Mono",
+      "style": "Regular",
+      "weight": 400,
+      "characters": 33223,
+      "bytes": 6709328,
+      "sha256": "8b8c2bf43bef487ff6c4d01db07fb4dbd94434e85cb7b10d5805fdf1454cbd7d"
+    },
+    {
+      "file": "ttf/HampeMono-Medium.ttf",
+      "archivePath": "hampe-fonts/dist/ttf/HampeMono-Medium.ttf",
+      "format": "ttf",
+      "family": "Hampe Mono",
+      "style": "Medium",
+      "weight": 500,
+      "characters": 33223,
+      "bytes": 17963288,
+      "sha256": "ffc58507471b4cf375245508d480ce891d4520031307b390cd45b373003390e8"
+    },
+    {
+      "file": "woff2/HampeMono-Medium.woff2",
+      "archivePath": "hampe-fonts/dist/woff2/HampeMono-Medium.woff2",
+      "format": "woff2",
+      "family": "Hampe Mono",
+      "style": "Medium",
+      "weight": 500,
+      "characters": 33223,
+      "bytes": 6889460,
+      "sha256": "07733150dad8f01427850799989e6aa71a4cd49f7528194622b3ce3dc4ab8854"
+    },
+    {
+      "file": "ttf/HampeMono-Bold.ttf",
+      "archivePath": "hampe-fonts/dist/ttf/HampeMono-Bold.ttf",
+      "format": "ttf",
+      "family": "Hampe Mono",
+      "style": "Bold",
+      "weight": 700,
+      "characters": 33223,
+      "bytes": 17694660,
+      "sha256": "9ff9abf24ada0e83eccf3ff5cba4d99b9b4278bf3a670067eeb6c070d40bbd4b"
+    },
+    {
+      "file": "woff2/HampeMono-Bold.woff2",
+      "archivePath": "hampe-fonts/dist/woff2/HampeMono-Bold.woff2",
+      "format": "woff2",
+      "family": "Hampe Mono",
+      "style": "Bold",
+      "weight": 700,
+      "characters": 33223,
+      "bytes": 6792464,
+      "sha256": "d6cb8e63dd0f3d2c1183a77cbf8637c3c66a119969d70a7f0e4fd02f7d29f896"
+    },
+    {
+      "file": "ttf/HampeSans-Regular.ttf",
+      "archivePath": "hampe-fonts/dist/ttf/HampeSans-Regular.ttf",
+      "format": "ttf",
+      "family": "Hampe Sans",
+      "style": "Regular",
+      "weight": 400,
+      "characters": 33195,
+      "bytes": 18371980,
+      "sha256": "3bdb0de5956ba31b75ef87c30f27b544c052c72ff58163ca0fdcf060b119103d"
+    },
+    {
+      "file": "woff2/HampeSans-Regular.woff2",
+      "archivePath": "hampe-fonts/dist/woff2/HampeSans-Regular.woff2",
+      "format": "woff2",
+      "family": "Hampe Sans",
+      "style": "Regular",
+      "weight": 400,
+      "characters": 33195,
+      "bytes": 6205976,
+      "sha256": "69dda1b2885bca22bcf9a77ae0e7b4faf312d264498fb24b2f591ac07bced82f"
+    },
+    {
+      "file": "ttf/HampeSans-Medium.ttf",
+      "archivePath": "hampe-fonts/dist/ttf/HampeSans-Medium.ttf",
+      "format": "ttf",
+      "family": "Hampe Sans",
+      "style": "Medium",
+      "weight": 500,
+      "characters": 33195,
+      "bytes": 18271492,
+      "sha256": "19ab38d2ca984f30b2eae81e0b58fd48d9e5efeb14fe716f9be799fee121f1f3"
+    },
+    {
+      "file": "woff2/HampeSans-Medium.woff2",
+      "archivePath": "hampe-fonts/dist/woff2/HampeSans-Medium.woff2",
+      "format": "woff2",
+      "family": "Hampe Sans",
+      "style": "Medium",
+      "weight": 500,
+      "characters": 33195,
+      "bytes": 6523296,
+      "sha256": "239746654768a47773220a98f97f7a0338afbb9f635512bed17cdc96ce49f80b"
+    },
+    {
+      "file": "ttf/HampeSans-Bold.ttf",
+      "archivePath": "hampe-fonts/dist/ttf/HampeSans-Bold.ttf",
+      "format": "ttf",
+      "family": "Hampe Sans",
+      "style": "Bold",
+      "weight": 700,
+      "characters": 33195,
+      "bytes": 18016104,
+      "sha256": "04f0c0ab114a0428fc5fc312101fde44611b5b3a75eb9d83203250e48ef7e6df"
+    },
+    {
+      "file": "woff2/HampeSans-Bold.woff2",
+      "archivePath": "hampe-fonts/dist/woff2/HampeSans-Bold.woff2",
+      "format": "woff2",
+      "family": "Hampe Sans",
+      "style": "Bold",
+      "weight": 700,
+      "characters": 33195,
+      "bytes": 6418924,
+      "sha256": "02a46e1c35525c12b3019d0310462d5e37ee1ab00b2a7afb3c0db2fd216a53d5"
+    }
+  ]
+}

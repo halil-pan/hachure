@@ -17,9 +17,10 @@ Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说
 
 - 阅读[规范概览](guidelines/overview.md)与[现有 README 规则](guidelines/applications/readme.md)。
 - 查看[已确认的主题色与用法](guidelines/colors.md)，具体色值和明暗用途映射见[颜色 token](tokens/colors.json)。
-- 推进 #2：阅读[视觉方向与字体角色决定](docs/decisions/issue-2-direction.md)，打开[明暗主题字体比较页](docs/previews/visual-direction.html)；A 方案已确认。
+- 查看已完成 #2 的[视觉方向与字体角色决定](docs/decisions/issue-2-direction.md)，打开[明暗主题字体比较页](docs/previews/visual-direction.html)；A 方案已确认。
 - 查看已确认的[中性色与字体回退决定](docs/decisions/issue-2-foundations.md)，可在[比较页](docs/previews/foundations.html)切换明暗与系统回退；蓝灰完整推荐方案已采用。
 - 查看[视觉素材目录](assets/README.md)与[设计数值说明](tokens/README.md)。
+- 从 #3 的 [Hampe 素材说明](assets/fonts/hampe/README.md)取得完整字体、网页 CSS、可编辑样张与原始许可。
 - 安装或维护 Skill：见[使用说明](docs/getting-started.md)。
 - 从 [GitHub 路线图总览](https://github.com/halil-pan/hachure/issues/1)逐项推进；阶段说明见[后续完善计划](docs/roadmap.md)。
 
@@ -52,7 +53,7 @@ Skill 附带 README 批量更新助手，运行需要 **Node.js 20+、Git 2.35+*
 
 ## 本地维护与检查
 
-这些脚本仅使用 Node.js 内置模块，无需安装 npm 依赖：
+内容构建仅使用 Node.js 内置模块，无需安装 npm 依赖；字体获取与导入行为测试另需 Python 3.10+ 标准库：
 
 ```sh
 npm run build:skill
@@ -66,4 +67,4 @@ npm test
 
 [MIT](LICENSE) · [halil-pan](https://github.com/halil-pan)
 
-后续接入的字体或第三方素材随文件保留各自的许可说明。
+Hampe 字体按 SIL OFL 1.1 分发，保留[原始许可与上游声明](assets/fonts/hampe/README.md)。其他素材接入时保留各自许可。
