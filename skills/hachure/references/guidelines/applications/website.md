@@ -4,7 +4,9 @@
 
 ## Current decision state
 
-Brand colors and font families are pending in `brand.json`; their values are maintained in `tokens/colors.json` and `tokens/typography.json` at the repository root. No canonical logo asset is available. Do not promote an example color, system fallback or temporary design experiment to an approved brand choice.
+The base light/dark palette is confirmed in `brand.json`, using the Halio ocean-blue colors. Read the semantic mappings in `tokens/colors.json` under `themes`, then resolve their values. Font family roles are also confirmed in `tokens/typography.json`: `values.heading` and `values.body` use Hampe Sans; `values.monospace` uses Hampe Mono. Blue-gray neutrals, secondary text and borders are resolved through color token roles. Append each role's approved `values.fallbacks` list to its font family. Color interaction/status roles, type scale and layout still have pending entries; retain the product's current choices for those roles. No canonical logo asset is available.
+
+The color guideline defines button/text, background/text and subtle-container pairings. In particular, the dark theme uses dark text on the light-blue primary fill. The family and fallback decisions do not approve specimen sizes, and Halio badge geometry is not the default website component geometry. Apply shared choices only to products selected for the task.
 
 ## When a product has a website
 

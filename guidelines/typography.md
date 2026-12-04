@@ -1,15 +1,47 @@
 # 字体与排版
 
-状态：待完善，品牌字体角色尚未确认。
+状态：品牌字体角色已确认采用 A 方案；完整排版数值仍待完善。
 
-数值来源：[tokens/typography.json](../tokens/typography.json)。已有自行开发的字体待接入；名称、文件、覆盖范围、许可及使用角色尚未登记。
+数值来源：[tokens/typography.json](../tokens/typography.json)。`values` 保存已确认的家族分工与回退链，`pendingRoles` 保留字号、字重用法、行高和间距。
+
+## 已确认的角色
+
+2026-12-04 用户选择 A 方案，规范版本升至 **0.4.0**：
+
+- 标题读取 `values.heading`：**Hampe Sans**。
+- 正文读取 `values.body`：**Hampe Sans**。
+- 代码与等宽文本读取 `values.monospace`：**Hampe Mono**。
+
+0.4.0 确认字体家族分工，0.5.0 确认系统回退顺序。样张中的 14–22 px、400 / 500 / 700、行高和容器形状仍是评审参数，不直接成为正式排版规则。不把预览子集用于任意新增中文。
+
+## 已确认的回退顺序
+
+先读取角色的家族名，再追加 `values.fallbacks` 中同一角色的数组，保持数组顺序；最后的通用家族不加引号，多词字体名称应加引号。
+
+- 标题／正文：Hampe 对应家族 → `system-ui` → `-apple-system` → `BlinkMacSystemFont` → Segoe UI → PingFang SC → Microsoft YaHei → `sans-serif`。
+- 代码：Hampe Mono → `ui-monospace` → SFMono-Regular → Menlo → Consolas → Liberation Mono → `monospace`。
+
+这是字体查找顺序，不保证各平台都安装所有列出的字体。系统通用家族由浏览器与系统解析；缺字可能逐字回退。代码中文回退不保证保持 Hampe Mono 的等宽比例。本机已记录正常、强制系统回退和子集缺字的实际字体，Windows、Linux 和物理设备仍需独立验证。
+
+## 已登记的自研字体
+
+2026-12-04 核实的公开版本为 [Hampe v0.1.0-preview.2](https://github.com/halil-pan/hampe-font/releases/tag/v0.1.0-preview.2)，属于预发布版本，固定源码 commit 为 `6d3c3e652f5710c9914884aa6aaa56a22d14efd5`。
+
+- 正式家族名：**Hampe Sans** 和 **Hampe Mono**。每套都有 Regular 400、Medium 500、Bold 700，提供 TTF 与完整 WOFF2。
+- 发布 QA 记录每款 Sans 覆盖 33,195 个 Unicode 字符、Mono 覆盖 33,223 个；数量不等于全部字符或语言覆盖。Hachure 采用上面的已确认角色，具体字重用法仍待确定。
+- 完整文件来自 [Hampe-0.1.0-preview.2.zip](https://github.com/halil-pan/hampe-font/releases/download/v0.1.0-preview.2/Hampe-0.1.0-preview.2.zip)，包内为 `hampe-fonts/dist/ttf/` 与 `hampe-fonts/dist/woff2/`。文件名为 `HampeSans-` 或 `HampeMono-` 加 `Regular`、`Medium`、`Bold`；网页格式扩展名为 `.woff2`。
+- 字体采用 [SIL OFL 1.1](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/OFL.txt)。分发时保留版权、OFL、[上游声明](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/UPSTREAM-NOTICES.txt)与相关许可，不套用 Hachure 仓库代码的 MIT 许可。
+- 发布版没有斜体或可变字体；Windows、Linux 和常用编辑器内的体验仍待实机验收。不要把本地未发布版本的字形、字重或功能登记为该公开版事实。
+
+来源：[发布版说明](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/README.md)与[发布 QA](https://github.com/halil-pan/hampe-font/blob/6d3c3e652f5710c9914884aa6aaa56a22d14efd5/QA.md)。固定样张可复用官方预览中的六款内嵌子集；它们仅包含原样张文字和 ASCII，不能代替完整字体用于任意中文输入。验证渲染时检查实际使用字体和缺字回退。
+
+源码仓库的 `docs/decisions/issue-2-direction.md` 记录 A 方案的确认，`docs/previews/visual-direction.html` 保留 A / B 对照，B 仅作历史比较参考。这些材料不随 Skill 打包；Skill 从本页与字体 token 读取已确认角色。
 
 ## 后续需要补充
 
-- 正文、标题、代码各自使用的字体和回退顺序。
 - 中文、英文、数字和标点的覆盖范围与混排表现。
 - 字重、字号、行高、字距和段落间距。
 - 网页字体与可安装字体的文件、版本和使用说明。
 - 同一内容下的正文、标题、代码及明暗主题样张。
 
-字体文件接入根目录 `assets/fonts/`。在用户确认使用角色之前，保留产品现有字体。
+完整字体文件接入根目录 `assets/fonts/`。更新共享规则不自动迁移产品；在指定产品应用时按角色取值，并验证实际字体、加载与回退。

@@ -22,6 +22,7 @@ Record explicit user decisions and relevant product exceptions. Increment `brand
 - For README work, read [references/guidelines/applications/readme.md](references/guidelines/applications/readme.md). Use [assets/README.template.md](assets/README.template.md) as an adaptable starting point.
 - Public project READMEs require the approved, logo-free Halio Wave badges and automatic GitHub themes. Use an available `halio-badges` Skill or the maintained generator linked in the README guideline. Select CI, npm and license badges from the actual project; use static exports when only signature and license apply.
 - For a website, read [references/guidelines/applications/website.md](references/guidelines/applications/website.md). Reuse approved values and retain the product's current choices where the shared profile is pending. Verify the actual website when editing it.
+- Resolve confirmed colors through the `themes` map in the color token file. A confirmed base palette may still have `pendingRoles`; preserve product values for those unresolved roles.
 - For visual choices, consult the relevant page in [references/guidelines](references/guidelines/overview.md) and its token file. A placeholder states missing work; it does not define a usable visual rule.
 - Register only selected products in [references/products.json](references/products.json). Store machine-specific checkout paths in `local-products.json` beside this file, or use an external `--roots` mapping. Keep that data local.
 

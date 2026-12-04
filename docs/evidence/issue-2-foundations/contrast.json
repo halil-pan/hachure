@@ -1,0 +1,167 @@
+{
+  "status": "proposed",
+  "brandVersion": "0.4.0",
+  "proposalSha256": "655fef94b55200b4a1a9ce4cac4fdf732751ca5a3c3c1a04eac3468e91cc2c34",
+  "pairs": [
+    {
+      "palette": "blueGray",
+      "theme": "light",
+      "role": "textMuted",
+      "surface": "background",
+      "foreground": "#4B6277",
+      "background": "#FFFFFF",
+      "ratio": 6.3393814733859495,
+      "minimum": 4.5
+    },
+    {
+      "palette": "blueGray",
+      "theme": "light",
+      "role": "textMuted",
+      "surface": "subtle",
+      "foreground": "#4B6277",
+      "background": "#E9F6FF",
+      "ratio": 5.763111923793311,
+      "minimum": 4.5
+    },
+    {
+      "palette": "blueGray",
+      "theme": "light",
+      "role": "border",
+      "surface": "background",
+      "foreground": "#61798F",
+      "background": "#FFFFFF",
+      "ratio": 4.525998332391683,
+      "minimum": 3
+    },
+    {
+      "palette": "blueGray",
+      "theme": "light",
+      "role": "border",
+      "surface": "subtle",
+      "foreground": "#61798F",
+      "background": "#E9F6FF",
+      "ratio": 4.114570966580973,
+      "minimum": 3
+    },
+    {
+      "palette": "blueGray",
+      "theme": "dark",
+      "role": "textMuted",
+      "surface": "background",
+      "foreground": "#A9BBCB",
+      "background": "#0B1624",
+      "ratio": 9.23151641627613,
+      "minimum": 4.5
+    },
+    {
+      "palette": "blueGray",
+      "theme": "dark",
+      "role": "textMuted",
+      "surface": "subtle",
+      "foreground": "#A9BBCB",
+      "background": "#142E42",
+      "ratio": 7.108729065406349,
+      "minimum": 4.5
+    },
+    {
+      "palette": "blueGray",
+      "theme": "dark",
+      "role": "border",
+      "surface": "background",
+      "foreground": "#7C94A9",
+      "background": "#0B1624",
+      "ratio": 5.773994937248792,
+      "minimum": 3
+    },
+    {
+      "palette": "blueGray",
+      "theme": "dark",
+      "role": "border",
+      "surface": "subtle",
+      "foreground": "#7C94A9",
+      "background": "#142E42",
+      "ratio": 4.446264707016241,
+      "minimum": 3
+    },
+    {
+      "palette": "gray",
+      "theme": "light",
+      "role": "textMuted",
+      "surface": "background",
+      "foreground": "#555555",
+      "background": "#FFFFFF",
+      "ratio": 7.455177810447525,
+      "minimum": 4.5
+    },
+    {
+      "palette": "gray",
+      "theme": "light",
+      "role": "textMuted",
+      "surface": "subtle",
+      "foreground": "#555555",
+      "background": "#E9F6FF",
+      "ratio": 6.777478893448139,
+      "minimum": 4.5
+    },
+    {
+      "palette": "gray",
+      "theme": "light",
+      "role": "border",
+      "surface": "background",
+      "foreground": "#777777",
+      "background": "#FFFFFF",
+      "ratio": 4.478089453577214,
+      "minimum": 3
+    },
+    {
+      "palette": "gray",
+      "theme": "light",
+      "role": "border",
+      "surface": "subtle",
+      "foreground": "#777777",
+      "background": "#E9F6FF",
+      "ratio": 4.07101715428708,
+      "minimum": 3
+    },
+    {
+      "palette": "gray",
+      "theme": "dark",
+      "role": "textMuted",
+      "surface": "background",
+      "foreground": "#BBBBBB",
+      "background": "#0B1624",
+      "ratio": 9.47506380480711,
+      "minimum": 4.5
+    },
+    {
+      "palette": "gray",
+      "theme": "dark",
+      "role": "textMuted",
+      "surface": "subtle",
+      "foreground": "#BBBBBB",
+      "background": "#142E42",
+      "ratio": 7.296272727962322,
+      "minimum": 4.5
+    },
+    {
+      "palette": "gray",
+      "theme": "dark",
+      "role": "border",
+      "surface": "background",
+      "foreground": "#999999",
+      "background": "#0B1624",
+      "ratio": 6.384702092077467,
+      "minimum": 3
+    },
+    {
+      "palette": "gray",
+      "theme": "dark",
+      "role": "border",
+      "surface": "subtle",
+      "foreground": "#999999",
+      "background": "#142E42",
+      "ratio": 4.91653974160622,
+      "minimum": 3
+    }
+  ]
+}

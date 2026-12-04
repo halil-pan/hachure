@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "basedOnBrandVersion": "0.4.0",
+  "recommendedPalette": "blueGray",
+  "fallbacks": {
+    "body": ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+    "heading": ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+    "monospace": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"]
+  },
+  "palettes": {
+    "blueGray": {
+      "label": "蓝灰（建议）",
+      "scale": {"50":"#F4F8FB","100":"#E7EEF4","200":"#CBD8E3","300":"#A9BBCB","400":"#7C94A9","500":"#61798F","600":"#4B6277","700":"#344D62","800":"#213A4E","900":"#122B3D","950":"#0B1C2B"},
+      "themes": {
+        "light": {"textMuted":"600","border":"500"},
+        "dark": {"textMuted":"300","border":"400"}
+      }
+    },
+    "gray": {
+      "label": "纯灰（比较）",
+      "scale": {"50":"#F8F8F8","100":"#EEEEEE","200":"#DDDDDD","300":"#BBBBBB","400":"#999999","500":"#777777","600":"#555555","700":"#3C3C3C","800":"#292929","900":"#1B1B1B","950":"#111111"},
+      "themes": {
+        "light": {"textMuted":"600","border":"500"},
+        "dark": {"textMuted":"300","border":"400"}
+      }
+    }
+  }
+}

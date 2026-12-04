@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hachure · 中性色与字体回退评审</title>
+<style id="hampe-font-faces">@@FONT_FACES@@</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--background,#fff);color:var(--foreground,#1b2936);font:15px/1.65 var(--font-sans,system-ui),sans-serif}main{max-width:1100px;margin:auto;padding:28px 24px}.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted-foreground,#526170)}h1{font-size:28px;line-height:1.35;margin:10px 0}header p{margin:0 0 22px;max-width:780px}.pill{display:inline-block;background:var(--secondary,#edf1f5);color:var(--secondary-foreground,#243747);padding:2px 8px;border-radius:4px;font-size:12px}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-block:1px solid var(--border,#dce3e9);padding:14px 0;margin-bottom:22px}button{font:inherit;padding:8px 12px;border:1px solid var(--border,#aab7c2);border-radius:5px;background:var(--background,#fff);color:var(--foreground,#1b2936);cursor:pointer}button:hover{background:var(--accent,#e5f1f8);color:var(--accent-foreground,#17212b)}:focus-visible{outline:2px solid var(--ring,#0369a1);outline-offset:3px}.hint{font-size:12px;color:var(--muted-foreground,#526170)}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:var(--h-background);color:var(--h-foreground);padding:22px;min-width:0;border-radius:5px;color-scheme:light}.panel[data-theme=dark]{color-scheme:dark}.panel-label{font-size:13px;margin-bottom:24px;display:flex;justify-content:space-between;gap:8px}.panel-label b{font-size:16px}.sample-title{font-family:var(--heading-stack);font-size:27px;line-height:1.4;font-weight:700;margin:0 0 8px;font-synthesis:none}.sample-text{font-family:var(--body-stack);font-size:18px;line-height:1.8;font-synthesis:none;margin:16px 0}.muted{color:var(--h-muted)}.divider{height:1px;background:var(--h-border);margin:20px 0}.example-input{border:1px solid var(--h-border);padding:10px 12px;font-family:var(--body-stack);font-size:16px}.example-link{color:var(--h-primary);text-decoration:underline;text-underline-offset:3px}.code{font-family:var(--mono-stack);font-size:16px;line-height:1.8;font-synthesis:none;background:var(--h-subtle);color:var(--h-onSubtle);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-feature-settings:"liga" 1,"calt" 1}.code code{font:inherit}.missing{font-family:var(--body-stack);font-size:22px}.ratios{font:12px/1.8 system-ui,sans-serif;color:var(--h-muted);margin-top:18px}.scale{display:flex;margin-top:20px}.tone{height:26px;flex:1;min-width:0}.scale-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--h-muted)}.stack-section{margin-top:26px}.stack-section h2{font-size:17px;margin:0 0 8px}.stack{background:var(--muted,#f5f7f9);color:var(--foreground,#1b2936);font:12px/1.8 var(--font-mono,monospace);padding:12px 14px;overflow-wrap:anywhere}.details{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}.details h2{font-size:16px;margin:0 0 6px}.details p{margin:0 0 12px}a{color:var(--primary,#0369a1);text-underline-offset:3px}details{margin-top:20px;border-top:1px solid var(--border,#dce3e9);padding-top:14px}summary{cursor:pointer;font-size:13px}.license{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}.footer{font-size:12px;color:var(--muted-foreground,#526170);margin:18px 0 0}
+@media(max-width:720px){main{padding:22px 16px}h1{font-size:24px}.comparison,.details{grid-template-columns:1fr}.panel{padding:20px 16px}.sample-title{font-size:25px}.controls button{font-size:13px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">HACHURE / ISSUE #2 / 基础配色与字体回退</div><h1>给海蓝留出层次，让字体失效时也能读。</h1><p><span class="pill">已采用完整推荐 · @@BRAND_VERSION@@</span>两栏保持已确认的海蓝主色、背景与正文色，蓝灰与系统回退链已采用，纯灰仅作历史比较。字体角色继续采用 A。</p></header>
+<div class="controls" aria-label="评审设置"><button id="theme" type="button" aria-pressed="false">切换夜间</button><button id="fallback" type="button" aria-pressed="false">模拟未加载 Hampe</button><span id="font-status" role="status" class="hint">字体载入中…</span></div>
+<div class="comparison" id="comparison"></div>
+<section class="stack-section"><h2>候选回退顺序</h2><p>浏览器先尝试 Hampe；缺字或字体不可用时继续寻找系统字体。下面的回退顺序已写入正式字体 token。</p><div class="stack" id="stack"></div></section>
+<div class="details"><section><h2>已采用带一点海蓝的蓝灰</h2><p>蓝灰延续现有海蓝主题，说明文字和边框能与正文区分，又不会引入另一种强调色。纯灰作为颜色倾向更少的对照。</p><p>中性色阶是素材范围；不能把任意相邻灰阶都当成可读文字组合。上方分别显示说明文字和边界对背景的实际对比度。</p></section><section><h2>回退是可读性保障</h2><p>“模拟未加载”会主动移除字体链首位的 Hampe，便于看系统回退；它不代表真实网络故障测试。代码中文的回退字形不保证保持 Hampe 的等宽比例。</p><p>“龘𠮷”用于观察官方预览子集缺字后的回退。本页使用固定样张子集，不能当成完整字体覆盖证明。</p></section></div>
+<p class="footer">正文按 4.5:1、用来识别控件的边界按 3:1 检查；检查通过不代表整页无障碍验收。字号、间距与容器形状只是评审参数。</p>
+<details><summary>来源、版权与许可</summary><p><a href="https://www.w3.org/TR/css-fonts-4/#generic-font-families">W3C CSS 字体通用家族</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">文字对比度</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">非文字对比度</a>。六款字体原样复用 Hampe 0.1.0-preview.2 官方样张，保留 SIL OFL 1.1，页面代码沿用 Hachure MIT。</p><pre class="license" id="license"></pre></details>
+</main>
+<script id="approved-data" type="application/json">@@APPROVED_DATA@@</script>
+<script id="proposal-data" type="application/json">@@PROPOSAL_DATA@@</script>
+<script id="font-notices" type="application/json">@@FONT_NOTICES@@</script>
+<script>
+(() => {
+ const approved=JSON.parse(document.getElementById('approved-data').textContent);
+ const proposal=JSON.parse(document.getElementById('proposal-data').textContent);
+ const notices=JSON.parse(document.getElementById('font-notices').textContent);
+ document.getElementById('license').textContent=notices.ofl+'\n\n'+notices.upstream;
+ const generic=new Set(['system-ui','-apple-system','ui-monospace','sans-serif','monospace']);
+ const format=list=>list.map(face=>generic.has(face)?face:JSON.stringify(face)).join(', ');
+ let theme='light',fallback=false;
+ function luminance(hex){const channels=hex.slice(1).match(/../g).map(c=>parseInt(c,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;}
+ function contrast(a,b){a=luminance(a);b=luminance(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05);}
+ function render(){
+  const root=document.getElementById('comparison'); root.replaceChildren();
+  const roles=approved.colors.themes[theme];
+  const background=approved.colors.values[roles.background];
+  for(const [key,palette] of Object.entries(proposal.palettes)){
+   const panel=document.createElement('section');panel.className='panel';panel.dataset.theme=theme;panel.dataset.palette=key;
+   panel.setAttribute('aria-label',palette.label);
+   for(const [role,name]of Object.entries(roles))panel.style.setProperty('--h-'+role,approved.colors.values[name]);
+   const muted=palette.scale[palette.themes[theme].textMuted],border=palette.scale[palette.themes[theme].border];
+   panel.style.setProperty('--h-muted',muted);panel.style.setProperty('--h-border',border);
+   for(const [role,css]of [['body','body'],['heading','heading'],['monospace','mono']])panel.style.setProperty('--'+css+'-stack',format([...(fallback?[]:[approved.typography.values[role]]),...proposal.fallbacks[role]]));
+   panel.innerHTML='<div class="panel-label"><b></b><span>'+(theme==='light'?'日间':'夜间')+' · '+(key===proposal.selectedPalette?'已采用':'未采用')+'</span></div><h2 class="sample-title">清晰表达，轻松阅读。</h2><p class="sample-text">Clear type. Focused work.</p><p class="sample-text">用 Markdown 写下想法。</p><p class="muted">说明文字 · Secondary text</p><div class="divider"></div><div class="example-input">记录一点灵感</div><p class="example-link">链接与主要操作仍用海蓝</p><pre class="code"><code>const name = "你好，Hampe";\nconst ready = name.length === 8;\n// != === -&gt; &lt;= &gt;= 0O 1lI</code></pre><p>子集缺字观察：<span class="missing">龘𠮷</span></p><div class="ratios"></div><div class="scale"></div><div class="scale-labels"><span>50 · 浅</span><span>950 · 深</span></div>';
+   panel.querySelector('.panel-label b').textContent=palette.label;
+   const textRatio=contrast(muted,background),subtleRatio=contrast(muted,approved.colors.values[roles.subtle]),borderRatio=contrast(border,background);
+   panel.querySelector('.ratios').textContent='说明文字 '+textRatio.toFixed(2)+':1 · 浅色容器上 '+subtleRatio.toFixed(2)+':1 · 边界 '+borderRatio.toFixed(2)+':1';
+   for(const [tone,hex]of Object.entries(palette.scale)){const chip=document.createElement('span');chip.className='tone';chip.style.background=hex;chip.title=tone+' '+hex;panel.querySelector('.scale').append(chip);}
+   root.append(panel);
+  }
+  document.getElementById('stack').textContent='标题／正文：'+format([approved.typography.values.body,...proposal.fallbacks.body])+'\n代码：'+format([approved.typography.values.monospace,...proposal.fallbacks.monospace]);
+  document.getElementById('stack').style.whiteSpace='pre-wrap';
+  document.getElementById('theme').textContent=theme==='light'?'切换夜间':'切换日间';document.getElementById('theme').setAttribute('aria-pressed',String(theme==='dark'));
+  document.getElementById('fallback').textContent=fallback?'恢复 Hampe':'模拟未加载 Hampe';document.getElementById('fallback').setAttribute('aria-pressed',String(fallback));
+  document.documentElement.dataset.fontMode=fallback?'fallback':'hampe';
+ }
+ document.getElementById('theme').addEventListener('click',()=>{theme=theme==='light'?'dark':'light';render();});
+ document.getElementById('fallback').addEventListener('click',()=>{fallback=!fallback;render();});
+ render();
+ Promise.all(['Hampe Sans','Hampe Mono'].flatMap(face=>[400,500,700].map(weight=>document.fonts.load(weight+' 18px "'+face+'"','清晰表达，轻松阅读。你好，Hampe').then(fonts=>{if(!fonts.length)throw Error('Font load failed');})))).then(()=>{document.getElementById('font-status').textContent='六款公开字体已载入';document.documentElement.dataset.fonts='loaded';}).catch(()=>{document.getElementById('font-status').textContent='字体载入失败，当前使用系统回退';document.documentElement.dataset.fonts='failed';});
+})();
+</script></body></html>

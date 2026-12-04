@@ -11,11 +11,14 @@
 
 Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说明，并通过网站与 Agent Skill 帮助人和 AI 使用同一套规则。
 
-当前规范版本为 **0.2.0**。已确认产品命名、README 规则和 Halio 纯文字潮线徽章样式；全局品牌色、字体角色、Logo 与整体视觉风格仍待完善。独立网站目前只有目录和说明，尚未选定框架、实现页面或发布。
+当前规范版本为 **0.5.0**。已确认“清晰、安静，有个人辨识度”的方向、Halio 海蓝主题与蓝灰中性色、Hampe 字体分工和系统回退链，以及产品命名与 README 规则。交互反馈色、排版数值、Logo 和布局仍待完善。独立网站目前只有目录和说明，尚未选定框架、实现页面或发布。
 
 ## 从这里开始
 
 - 阅读[规范概览](guidelines/overview.md)与[现有 README 规则](guidelines/applications/readme.md)。
+- 查看[已确认的主题色与用法](guidelines/colors.md)，具体色值和明暗用途映射见[颜色 token](tokens/colors.json)。
+- 推进 #2：阅读[视觉方向与字体角色决定](docs/decisions/issue-2-direction.md)，打开[明暗主题字体比较页](docs/previews/visual-direction.html)；A 方案已确认。
+- 查看已确认的[中性色与字体回退决定](docs/decisions/issue-2-foundations.md)，可在[比较页](docs/previews/foundations.html)切换明暗与系统回退；蓝灰完整推荐方案已采用。
 - 查看[视觉素材目录](assets/README.md)与[设计数值说明](tokens/README.md)。
 - 安装或维护 Skill：见[使用说明](docs/getting-started.md)。
 - 从 [GitHub 路线图总览](https://github.com/halil-pan/hachure/issues/1)逐项推进；阶段说明见[后续完善计划](docs/roadmap.md)。

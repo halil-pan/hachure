@@ -1,0 +1,8 @@
+
+> hachure@0.4.0 check
+> node scripts/check-content.mjs && node scripts/build-skill.mjs --check && node scripts/build-direction-preview.mjs --check && node --check skills/hachure/scripts/brand-sync.mjs
+
+Content metadata and 88 local Markdown links checked.
+8 text color pairs meet 4.5:1; minimum 5.93:1.
+Skill snapshot matches its sources (14 files).
+Preview matches its template, current color tokens, six released fonts and original licenses (offline check).

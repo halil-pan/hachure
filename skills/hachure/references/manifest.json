@@ -1,26 +1,31 @@
 {
   "schemaVersion": 1,
-  "brandVersion": "0.2.0",
+  "brandVersion": "0.5.0",
   "files": [
     {
       "source": "brand.json",
       "path": "references/brand.json",
-      "sha256": "ef6d4370fda35e20067324dbcd3e6763c8442b86e5df8c7a04ca534fe63b76ad"
+      "sha256": "82acd0aede380171d0cd8fda5dc7eabb0734430e835d1ac228cec56d3b93cba8"
     },
     {
       "source": "guidelines/applications/readme.md",
       "path": "references/guidelines/applications/readme.md",
-      "sha256": "c40e2f8a06ac608904c088b384a1d7b30cee0ad4c1fe81eec0a1a3052c081908"
+      "sha256": "05f0bc1fe2769eedee55a6e84fff479ab004c758a42dc70a82f3864babf4ee2e"
     },
     {
       "source": "guidelines/applications/website.md",
       "path": "references/guidelines/applications/website.md",
-      "sha256": "45943a37eee54cb557c8a91be1a270eb0d0ab56a033d548504e49ea9046230cf"
+      "sha256": "b08d904f33c37d2f08b458a210718174d138c80fad3a90bc975ec1e3437c93da"
     },
     {
       "source": "guidelines/colors.md",
       "path": "references/guidelines/colors.md",
-      "sha256": "d6a170c2828a26586d64e6ec68881785c3f19df5eca38e02429e594fa45f0d5b"
+      "sha256": "565cbc027972db29bb20282d32a45cc459d1b56091a5a3d7726784fc78f4432a"
+    },
+    {
+      "source": "guidelines/direction.md",
+      "path": "references/guidelines/direction.md",
+      "sha256": "a7c6e1fd7edb387fb9537f0d08b25152a9ef02c193d3472cd42fbafbfe482ec5"
     },
     {
       "source": "guidelines/imagery.md",
@@ -35,17 +40,17 @@
     {
       "source": "guidelines/overview.md",
       "path": "references/guidelines/overview.md",
-      "sha256": "cb9d4681f8db0bab250f64bf5b14bece17c78cfbd61e859588cbbb661a5bc4c4"
+      "sha256": "0555e795badfc47f69ba3f2c3700662bac81f1f6bffbb3da04b36c115b002e87"
     },
     {
       "source": "guidelines/typography.md",
       "path": "references/guidelines/typography.md",
-      "sha256": "e3be51a9b13e57ea16ef08d50eae4c7df09b4236881efbc3ec1302e8d940dd4d"
+      "sha256": "a307cf62480e2f07ded1c927e65bd9c9576d927a11ab2e8b25a7094a3e270f0c"
     },
     {
       "source": "tokens/colors.json",
       "path": "references/tokens/colors.json",
-      "sha256": "97d7e3e33113c6eb3c4b26ecf4b508462faf34cf3e0bc55c88febc223d4d7d0f"
+      "sha256": "47fc48ba06d9bcd0bfb08e5c69452ca0ba6d2dc3a1c9a923f1dfe0632cfa0210"
     },
     {
       "source": "tokens/layout.json",
@@ -55,12 +60,12 @@
     {
       "source": "tokens/README.md",
       "path": "references/tokens/README.md",
-      "sha256": "1966caaed4d9fca92700da063422a07fd84f32a1ca293ff3ba1ebbf4c8f753de"
+      "sha256": "7d7e255d43e454d82f93a48b8508f108b3ea31a7f1524a6162c19dec3136eb7c"
     },
     {
       "source": "tokens/typography.json",
       "path": "references/tokens/typography.json",
-      "sha256": "bdd87410cf261b083ba39feb5523885e32ca547f6b56d148694884bde9d61717"
+      "sha256": "a26f2759e743554b62e68b29813d4dc58bbf79019665d189c6a0529e7fe4ac01"
     },
     {
       "source": "LICENSE",

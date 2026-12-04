@@ -1,13 +1,94 @@
 {
   "schemaVersion": 1,
-  "status": "pending",
-  "values": {},
+  "status": "confirmed",
+  "source": {
+    "repository": "https://github.com/halil-pan/halio-badges",
+    "files": [
+      "src/core.mjs",
+      "web/style.css"
+    ],
+    "decisionDate": "2026-11-30",
+    "revision": "ec90eb8150a3937b3367d6da418b2ffa3e2aa4ed"
+  },
+  "values": {
+    "primary": "#0369A1",
+    "accent": "#38BDF8",
+    "backgroundLight": "#FFFFFF",
+    "backgroundDark": "#0B1624",
+    "textLight": "#075985",
+    "textDark": "#C9EDFF",
+    "subtleLight": "#E9F6FF",
+    "subtleDark": "#142E42",
+    "onPrimaryLight": "#FFFFFF",
+    "onPrimaryDark": "#082F49",
+    "neutral50": "#F4F8FB",
+    "neutral100": "#E7EEF4",
+    "neutral200": "#CBD8E3",
+    "neutral300": "#A9BBCB",
+    "neutral400": "#7C94A9",
+    "neutral500": "#61798F",
+    "neutral600": "#4B6277",
+    "neutral700": "#344D62",
+    "neutral800": "#213A4E",
+    "neutral900": "#122B3D",
+    "neutral950": "#0B1C2B"
+  },
+  "themes": {
+    "light": {
+      "primary": "primary",
+      "onPrimary": "onPrimaryLight",
+      "background": "backgroundLight",
+      "foreground": "textLight",
+      "subtle": "subtleLight",
+      "onSubtle": "textLight",
+      "textMuted": "neutral600",
+      "border": "neutral500"
+    },
+    "dark": {
+      "primary": "accent",
+      "onPrimary": "onPrimaryDark",
+      "background": "backgroundDark",
+      "foreground": "textDark",
+      "subtle": "subtleDark",
+      "onSubtle": "textDark",
+      "textMuted": "neutral300",
+      "border": "neutral400"
+    }
+  },
   "pendingRoles": [
-    "primary",
-    "accent",
-    "backgroundLight",
-    "backgroundDark",
-    "textLight",
-    "textDark"
-  ]
+    "hover",
+    "active",
+    "focus",
+    "disabled",
+    "success",
+    "warning",
+    "error"
+  ],
+  "additionalSources": [
+    {
+      "kind": "userDecision",
+      "date": "2026-12-04",
+      "roles": [
+        "neutralScale",
+        "textMuted",
+        "border"
+      ],
+      "selection": "Blue-gray option in the Issue #2 comparison"
+    }
+  ],
+  "scales": {
+    "neutral": {
+      "50": "neutral50",
+      "100": "neutral100",
+      "200": "neutral200",
+      "300": "neutral300",
+      "400": "neutral400",
+      "500": "neutral500",
+      "600": "neutral600",
+      "700": "neutral700",
+      "800": "neutral800",
+      "900": "neutral900",
+      "950": "neutral950"
+    }
+  }
 }

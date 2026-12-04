@@ -1,0 +1,31 @@
+
+> hachure@0.5.0 test
+> node --test tests/*.test.mjs
+
+✔ planning is read-only, applying a selected multi-product batch is repeatable and never commits (1419.904834ms)
+✔ exact replacements preserve product-specific paragraphs (466.00275ms)
+✔ one stale README blocks all writes in the batch (525.82775ms)
+✔ changed policy invalidates an existing plan (301.127625ms)
+✔ ambiguous replacement counts refuse the plan without modifying files (220.823375ms)
+✔ malformed managed blocks are retained and reported (224.516416ms)
+✔ existing managed blocks update in place without removing outside content (484.01425ms)
+✔ no project selection never means all projects (229.458125ms)
+✔ local repository identity must match the registered product (191.035584ms)
+✔ registered traversal paths still cannot write outside a repository (215.794333ms)
+✔ symlink README targets are not replaced (216.363958ms)
+✔ branch changes after planning do not silently redirect edits (387.221417ms)
+✔ another batch lock is preserved rather than forced open (405.289166ms)
+✔ changed bundled tokens invalidate an existing plan (457.875292ms)
+✔ a standalone installed skill can plan and apply with an external local mapping (776.962416ms)
+✔ checking stale sources is read-only; rebuilding preserves private and authored files (404.360083ms)
+✔ removing a canonical guideline removes only its generated snapshot (395.750375ms)
+✔ base theme passes, but white text on the light-blue dark-theme button is rejected (193.693083ms)
+✔ a semantic theme role cannot reference an absent color token (97.956667ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6624.817167

@@ -1,10 +1,51 @@
 {
   "schemaVersion": 1,
-  "status": "pending",
-  "values": {},
+  "status": "confirmed",
+  "source": {
+    "repository": "https://github.com/halil-pan/hampe-font",
+    "release": "v0.1.0-preview.2",
+    "revision": "6d3c3e652f5710c9914884aa6aaa56a22d14efd5",
+    "decisionDate": "2026-12-04",
+    "fallbackDecisionDate": "2026-12-04"
+  },
+  "values": {
+    "body": "Hampe Sans",
+    "heading": "Hampe Sans",
+    "monospace": "Hampe Mono",
+    "fallbacks": {
+      "body": [
+        "system-ui",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "PingFang SC",
+        "Microsoft YaHei",
+        "sans-serif"
+      ],
+      "heading": [
+        "system-ui",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "PingFang SC",
+        "Microsoft YaHei",
+        "sans-serif"
+      ],
+      "monospace": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
+      ]
+    }
+  },
   "pendingRoles": [
-    "body",
-    "heading",
-    "monospace"
+    "fontSize",
+    "fontWeight",
+    "lineHeight",
+    "letterSpacing",
+    "paragraphSpacing"
   ]
 }

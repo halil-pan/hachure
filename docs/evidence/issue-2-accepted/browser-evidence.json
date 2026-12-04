@@ -1,0 +1,159 @@
+{
+  "recordedAt": "2026-12-04T12:46:12.950Z",
+  "brandVersion": "0.5.0",
+  "selectedPalette": "blueGray",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "platform": "MacIntel"
+  },
+  "artifact": {
+    "file": "docs/previews/foundations.html",
+    "bytes": 337662,
+    "sha256": "fa43d407e89b092a22f6edc3529c6bef20fffb431fdee35ba5a07e29d6c5d052"
+  },
+  "fontEvidence": [
+    {
+      "mode": "Hampe",
+      "nodes": [
+        {
+          "selector": "[data-palette=\"blueGray\"] .sample-title",
+          "fonts": [
+            {
+              "familyName": "Hampe Sans",
+              "postScriptName": "HampeSans-Bold",
+              "isCustomFont": true,
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "selector": "[data-palette=\"blueGray\"] .sample-text",
+          "fonts": [
+            {
+              "familyName": "Hampe Sans",
+              "postScriptName": "HampeSans-Regular",
+              "isCustomFont": true,
+              "glyphCount": 25
+            }
+          ]
+        },
+        {
+          "selector": "[data-palette=\"blueGray\"] .code code",
+          "fonts": [
+            {
+              "familyName": "Hampe Mono",
+              "postScriptName": "HampeMono-Regular",
+              "isCustomFont": true,
+              "glyphCount": 73
+            }
+          ]
+        },
+        {
+          "selector": "[data-palette=\"blueGray\"] .missing",
+          "fonts": [
+            {
+              "familyName": "PingFang SC",
+              "postScriptName": "PingFangSC-Regular",
+              "isCustomFont": false,
+              "glyphCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "system fallback simulation",
+      "nodes": [
+        {
+          "selector": "[data-palette=\"blueGray\"] .sample-title",
+          "fonts": [
+            {
+              "familyName": "PingFang SC",
+              "postScriptName": "PingFangSC-Semibold",
+              "isCustomFont": false,
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "selector": "[data-palette=\"blueGray\"] .sample-text",
+          "fonts": [
+            {
+              "familyName": ".SF NS",
+              "postScriptName": ".SFNS-Regular_wdth_opsz120000_GRAD_wght",
+              "isCustomFont": false,
+              "glyphCount": 25
+            }
+          ]
+        },
+        {
+          "selector": "[data-palette=\"blueGray\"] .code code",
+          "fonts": [
+            {
+              "familyName": "PingFang SC",
+              "postScriptName": "PingFangSC-Regular",
+              "isCustomFont": false,
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Menlo",
+              "postScriptName": "Menlo-Regular",
+              "isCustomFont": false,
+              "glyphCount": 78
+            }
+          ]
+        },
+        {
+          "selector": "[data-palette=\"blueGray\"] .missing",
+          "fonts": [
+            {
+              "familyName": "PingFang SC",
+              "postScriptName": "PingFangSC-Regular",
+              "isCustomFont": false,
+              "glyphCount": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-light.png",
+      "width": 1280,
+      "height": 1000,
+      "bytes": 115542,
+      "sha256": "5b1a71a6d0e2845ccff10d81316ae8f046f1a5b9acfd88ffd15a8f8f213f0214"
+    },
+    {
+      "file": "desktop-dark.png",
+      "width": 1280,
+      "height": 1000,
+      "bytes": 117544,
+      "sha256": "2607f10a8c9b0eb4d94a062fc7166a223e3a0fe5be533eb3299396f74e407e10"
+    },
+    {
+      "file": "desktop-fallback.png",
+      "width": 1280,
+      "height": 1000,
+      "bytes": 115014,
+      "sha256": "6e70f5a05969ce2ecd0d94f646836f091184b22ba29200ebdeb518711185b831"
+    },
+    {
+      "file": "mobile-dark.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 79835,
+      "sha256": "dea4ed17a5f6d43bc4175ccaeea988f8299f938ae9802f1f07ba32de044d67cd"
+    }
+  ],
+  "checks": {
+    "mobileHorizontalOverflow": false,
+    "themeAndFallbackToggle": true
+  },
+  "limitations": [
+    "macOS Chromium only; mobile viewport is simulated",
+    "Fallback forced by removing Hampe from CSS, not an injected network failure",
+    "No full font ZIP installation, Windows/Linux or physical-device acceptance"
+  ]
+}

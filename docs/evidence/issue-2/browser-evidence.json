@@ -1,0 +1,87 @@
+{
+  "recordedAt": "2026-12-04T08:47:38.250Z",
+  "brandVersion": "0.4.0",
+  "artifact": "docs/previews/visual-direction.html",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "platform": "MacIntel"
+  },
+  "requestedViewports": [
+    {
+      "width": 1280,
+      "height": 1000,
+      "kind": "desktop viewport"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "kind": "phone size simulation; no physical phone"
+    }
+  ],
+  "fontEvidence": [
+    {
+      "selector": "#a-heading",
+      "fonts": [
+        {
+          "familyName": "Hampe Sans",
+          "postScriptName": "HampeSans-Bold",
+          "isCustomFont": true,
+          "glyphCount": 10
+        }
+      ]
+    },
+    {
+      "selector": "#a-body > p:nth-of-type(2)",
+      "fonts": [
+        {
+          "familyName": "Hampe Sans",
+          "postScriptName": "HampeSans-Regular",
+          "isCustomFont": true,
+          "glyphCount": 9
+        }
+      ]
+    },
+    {
+      "selector": "#a-code code",
+      "fonts": [
+        {
+          "familyName": "Hampe Mono",
+          "postScriptName": "HampeMono-Regular",
+          "isCustomFont": true,
+          "glyphCount": 73
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-light.png",
+      "width": 1280,
+      "height": 1000,
+      "bytes": 137353,
+      "sha256": "5c343d73571fbb8568af55158345878930330028b70b6b2c5a58f913bf46ad33"
+    },
+    {
+      "file": "desktop-dark.png",
+      "width": 1280,
+      "height": 1000,
+      "bytes": 139196,
+      "sha256": "4d3d1b3a98a048054feaf23ac6f7a97994706dd5756ac061e9a668459024b858"
+    },
+    {
+      "file": "mobile-dark.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 79155,
+      "sha256": "a2229386f26a9481e73d41d6390b736843d98c559c74f18b749a5cc677ffc530"
+    }
+  ],
+  "limitations": [
+    "No physical phone or tablet evidence",
+    "No Windows or Linux acceptance",
+    "Full font ZIP not downloaded or installed in this work",
+    "No website deployment or product migration"
+  ],
+  "artifactBytes": 337136,
+  "artifactSha256": "85e9b894a6b6d0076dac7b5db9f907ce5feecae07a0b0a8438630d9dd05e4bbd"
+}

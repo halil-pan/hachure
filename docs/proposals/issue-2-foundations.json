@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "accepted",
+  "basedOnBrandVersion": "0.4.0",
+  "adoptedBrandVersion": "0.5.0",
+  "selectedPalette": "blueGray",
+  "decisionDate": "2026-12-04",
+  "source": "Latest user selection: 采用完整建议（推荐）",
+  "archive": "archive/issue-2-foundations-0.4.0.json"
+}
