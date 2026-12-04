@@ -26,7 +26,7 @@ check('brand.json', () => {
   assert.equal(brand.schemaVersion, 2);
   assert.equal(brand.name, 'Hachure');
   assert.match(brand.brandVersion, /^\d+\.\d+\.\d+$/);
-  for (const [role, file] of [['colors', 'colors'], ['fonts', 'typography'], ['layout', 'layout']]) {
+  for (const [role, file] of [['colors', 'colors'], ['fonts', 'typography'], ['layout', 'layout'], ['logo', 'logo']]) {
     const source = `tokens/${file}.json`;
     assert.equal(brand.visual[role].source, source);
     const tokens = readJson(source);

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "Hachure",
-  "brandVersion": "0.6.0",
+  "brandVersion": "0.7.0",
   "identity": {
     "prefix": "HL",
     "githubOwner": "halil-pan",
@@ -28,8 +28,12 @@
       "source": "guidelines/imagery.md"
     },
     "logo": {
-      "status": "pending",
-      "source": "assets/logos/"
+      "status": "confirmed",
+      "source": "tokens/logo.json"
+    },
+    "illustrations": {
+      "status": "confirmed",
+      "source": "guidelines/imagery.md"
     },
     "layout": {
       "status": "pending",
@@ -98,6 +102,12 @@
       "version": "0.6.0",
       "source": "User confirmed the original Kubai Line icons and asked to document how to reuse and customize them",
       "summary": "Use original Kubai Line outline icons for common interface actions and add only the assets needed. Store custom SVGs separately with their provenance and license. Use the official drawing skill locally when a new icon or repeatable export is needed."
+    },
+    {
+      "date": "2026-12-04",
+      "version": "0.7.0",
+      "source": "User approved the second-round Cutlines logo and Workbench illustrations and requested canonical assets and guidelines",
+      "summary": "Adopt the Cutlines logo, Hampe Sans Bold outlined wordmark, small mark, and light and dark favicons. Adopt the wide and compact Workbench illustrations in both themes. Record logo sizing, clear space, background selection and illustration use."
     }
   ]
 }

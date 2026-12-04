@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "source": {
+    "decisionDate": "2026-12-04",
+    "guideline": "guidelines/logo.md",
+    "assets": "assets/logos/cutlines/"
+  },
+  "values": {
+    "lockupMinWidthPx": 96,
+    "markMinSizePx": 32,
+    "smallMarkMinSizePx": 16,
+    "faviconMinSizePx": 16,
+    "clearSpaceRatio": 0.25
+  },
+  "pendingRoles": []
+}

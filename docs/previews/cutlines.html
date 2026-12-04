@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刻线 · 正式 Logo 与插画</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/logos/cutlines/favicon-light.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="../../assets/logos/cutlines/favicon-dark.svg" media="(prefers-color-scheme: dark)">
+<style>
+.brand-surface[data-theme="light"]{--hachure-background:#FFFFFF;--hachure-foreground:#075985;--hachure-primary:#0369A1;--hachure-subtle:#E9F6FF;--hachure-textMuted:#4B6277;--hachure-border:#61798F;--hachure-onPrimary:#FFFFFF;color-scheme:light}
+.brand-surface[data-theme="dark"]{--hachure-background:#0B1624;--hachure-foreground:#C9EDFF;--hachure-primary:#38BDF8;--hachure-subtle:#142E42;--hachure-textMuted:#A9BBCB;--hachure-border:#7C94A9;--hachure-onPrimary:#082F49;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#172732);font:14px/1.55 var(--font-sans,system-ui,sans-serif)}
+main{max-width:1112px;padding:30px clamp(14px,4vw,36px) 32px;margin:auto}
+.top{display:flex;gap:13px;align-items:end;justify-content:space-between;margin:0 0 19px}
+.top h1{font-size:clamp(29px,4.8vw,48px);line-height:1.08;letter-spacing:-.045em;margin:0 0 7px}
+.sub{margin:0;color:var(--muted-foreground,#4b6277)}
+.theme-control{display:flex;gap:2px;flex:none;border:1px solid var(--border,#cbd8e3);border-radius:9px;padding:3px}
+button{background:transparent;color:var(--foreground,#172732);border:0;font:inherit;border-radius:6px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--accent,#e7eef4);color:var(--accent-foreground,#075985);font-weight:650}
+button:focus-visible{outline:2px solid var(--ring,#0369a1);outline-offset:3px}
+.brand-surface{color:var(--hachure-foreground);background:var(--hachure-background);border:1px solid color-mix(in srgb,var(--hachure-border) 37%,var(--hachure-background));border-radius:14px;overflow:hidden}
+[data-theme="light"] .theme-dark,[data-theme="dark"] .theme-light{display:none!important}
+.site-bar{display:flex;justify-content:space-between;align-items:center;padding:11px 20px;gap:16px;border-bottom:1px solid color-mix(in srgb,var(--hachure-border) 33%,var(--hachure-background))}
+.site-bar img{width:121px;height:auto;display:block}
+.site-bar ul{padding:0;margin:0;display:flex;gap:18px;list-style:none;font-size:13px;color:var(--hachure-textMuted)}
+.site-bar li:first-child{color:var(--hachure-primary);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.16fr);min-height:246px}
+.lockup{padding:24px clamp(18px,5vw,58px);display:grid;align-content:center;gap:11px;min-width:0}
+.lockup img{display:block;width:100%;max-width:327px;height:auto}
+.lockup p{margin:0;color:var(--hachure-textMuted);font-size:13px}
+.illustration{background:var(--hachure-subtle);padding:7px 13px;display:grid;place-items:center;margin:0}
+.illustration img{display:block;width:100%;max-width:610px;height:auto}
+.samples{margin-top:23px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px}
+h2{font-size:17px;font-weight:720;margin:0 0 9px}
+ .mark-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;padding:9px 4px;color:var(--hachure-primary)}
+.mark-cell{margin:0;display:grid;justify-items:center;gap:3px;font-size:12px}
+.mark-cell figcaption{color:var(--hachure-textMuted)}
+.mark-cell span,.mark-cell svg{display:block;width:var(--mark-size);height:var(--mark-size)}
+.clearspace{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:9px;padding:11px;text-align:center}
+.clearspace-box{border:1px dashed var(--hachure-border);padding:calc(32px * 0.25);flex:none}
+.clearspace-frame{outline:1px solid var(--hachure-border);height:32px;display:grid;align-items:center}
+.clearspace-frame img{height:32px;width:auto;display:block}
+.clearspace p{margin:0;color:var(--hachure-textMuted);font-size:12px}
+.fixed-variants{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:9px;border:1px solid var(--border,#cbd8e3);overflow:hidden;border-radius:9px;background:var(--border,#cbd8e3)}
+.fixed-variants figure{display:grid;place-items:center;min-height:53px;padding:7px;margin:0;color:#4b6277;background:#fff}
+.fixed-variants figure+figure{background:#0b1624;color:#a9bbcb}
+.fixed-variants img{width:min(85%,128px);height:auto;display:block}
+.fixed-variants figcaption{font-size:11px}
+.compact{display:flex;align-items:center;justify-content:center;background:var(--hachure-subtle);min-height:198px;padding:4px 14px}
+.compact img{display:block;width:100%;max-width:330px;height:auto}
+.favicons{display:flex;align-items:end;justify-content:space-around;gap:8px;padding:8px 7px;margin-top:9px}
+.favicons h3{font-size:12px;font-weight:650;margin:0;align-self:center;color:var(--hachure-foreground)}
+.tile{display:grid;justify-items:center;gap:2px;margin:0;color:var(--hachure-textMuted);font-size:10px}
+.tile img{width:var(--tile-size);height:var(--tile-size);display:block}
+@media(max-width:735px){.samples{grid-template-columns:1fr;gap:16px}.hero{min-height:0}.compact img{max-width:305px}}
+@media(max-width:510px){.top{align-items:center}.top p{font-size:12px}button{padding:4px 7px}.site-bar{padding:10px 13px}.site-bar img{width:96px}.site-bar ul{gap:9px;font-size:12px}.hero{grid-template-columns:1fr}.lockup{padding:20px}.lockup img{max-width:250px;width:90%}.illustration{padding:4px 7px}.mark-board{padding-inline:5px}.clearspace{gap:9px}.compact{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><h1>刻线</h1><p class="sub">Hachure 0.7.0 · 正式 Logo 与插画</p></div>
+    <div class="theme-control" role="group" aria-label="素材预览颜色主题">
+      <button type="button" data-set-theme="light" aria-pressed="true">浅色</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <section class="brand-surface" data-theme="light" aria-label="宽幅插画与网站标识示意">
+    <div class="site-bar">
+      <img src="../../assets/logos/cutlines/lockup-light.svg" alt="Hachure" class="theme-light">
+<img src="../../assets/logos/cutlines/lockup-dark.svg" alt="Hachure" class="theme-dark">
+      <ul aria-label="网站导航示意"><li>规范</li><li>素材</li><li>字体</li></ul>
+    </div>
+    <div class="hero">
+      <div class="lockup"><img src="../../assets/logos/cutlines/lockup-light.svg" alt="Hachure 横排标识" class="theme-light">
+<img src="../../assets/logos/cutlines/lockup-dark.svg" alt="Hachure 横排标识" class="theme-dark"><p>斜切 H · Hampe Sans Bold</p></div>
+      <figure class="illustration"><img src="../../assets/illustrations/workbench/workbench-wide-light.svg" alt="排线衬托规范页、字样卡和刻度尺" class="theme-light">
+<img src="../../assets/illustrations/workbench/workbench-wide-dark.svg" alt="排线衬托规范页、字样卡和刻度尺" class="theme-dark"></figure>
+    </div>
+  </section>
+  <div class="samples">
+    <section aria-labelledby="comparison-title">
+      <h2 id="comparison-title">标识尺寸与留白</h2>
+      <div class="brand-surface mark-board" data-theme="light" aria-label="刻线标识的实际像素尺寸"><figure class="mark-cell" data-size="16"><span style="--mark-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56" role="img" aria-label="Hachure 刻线小尺寸符号">
+<path fill="currentColor" transform="matrix(1 0 -.268 1 8.576 0)" d="M15 8H27V21.5H13.5V9.5Q13.5 8 15 8Z M38.5 8H49Q50.5 8 50.5 9.5V33.5Q50.5 37 47 37H27V54.5Q27 56 25.5 56H15Q13.5 56 13.5 54.5V30.5Q13.5 27 17 27H37V9.5Q37 8 38.5 8Z M37 42.5H50.5V54.5Q50.5 56 49 56H37Z"/>
+</svg></span><figcaption>16 px</figcaption></figure><figure class="mark-cell" data-size="24"><span style="--mark-size:24px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56" role="img" aria-label="Hachure 刻线小尺寸符号">
+<path fill="currentColor" transform="matrix(1 0 -.268 1 8.576 0)" d="M15 8H27V21.5H13.5V9.5Q13.5 8 15 8Z M38.5 8H49Q50.5 8 50.5 9.5V33.5Q50.5 37 47 37H27V54.5Q27 56 25.5 56H15Q13.5 56 13.5 54.5V30.5Q13.5 27 17 27H37V9.5Q37 8 38.5 8Z M37 42.5H50.5V54.5Q50.5 56 49 56H37Z"/>
+</svg></span><figcaption>24 px</figcaption></figure><figure class="mark-cell" data-size="32"><span style="--mark-size:32px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hachure 刻线主符号">
+<path fill="currentColor" transform="matrix(1 0 -.268 1 8.576 0)" d="M15.8 8H27V22L14 24.5V9.8Q14 8 15.8 8Z M38.8 8H48.2Q50 8 50 9.8V33.8Q50 37 46.8 37H27V54.2Q27 56 25.2 56H15.8Q14 56 14 54.2V30.2Q14 27 17.2 27H37V9.8Q37 8 38.8 8Z M37 42L50 39.5V54.2Q50 56 48.2 56H37Z"/>
+</svg></span><figcaption>32 px</figcaption></figure><figure class="mark-cell" data-size="64"><span style="--mark-size:64px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hachure 刻线主符号">
+<path fill="currentColor" transform="matrix(1 0 -.268 1 8.576 0)" d="M15.8 8H27V22L14 24.5V9.8Q14 8 15.8 8Z M38.8 8H48.2Q50 8 50 9.8V33.8Q50 37 46.8 37H27V54.2Q27 56 25.2 56H15.8Q14 56 14 54.2V30.2Q14 27 17.2 27H37V9.8Q37 8 38.8 8Z M37 42L50 39.5V54.2Q50 56 48.2 56H37Z"/>
+</svg></span><figcaption>64 px</figcaption></figure></div>
+      <div class="brand-surface clearspace" data-theme="light">
+        <div class="clearspace-box"><div class="clearspace-frame"><img src="../../assets/logos/cutlines/lockup-light.svg" alt="横排标识的外框与四边留白" class="theme-light">
+<img src="../../assets/logos/cutlines/lockup-dark.svg" alt="横排标识的外框与四边留白" class="theme-dark"></div></div>
+        <p>每边留白为<br>SVG 高度的 25%</p>
+      </div>
+      <div class="fixed-variants">
+        <figure><img src="../../assets/logos/cutlines/lockup-mono.svg" alt="黑色单色标识" ><figcaption>单色</figcaption></figure>
+        <figure><img src="../../assets/logos/cutlines/lockup-reverse.svg" alt="白色反白标识" ><figcaption>反白</figcaption></figure>
+      </div>
+    </section>
+    <section aria-labelledby="compact-title">
+      <h2 id="compact-title">紧凑插画</h2>
+      <div class="brand-surface compact" data-theme="light"><img src="../../assets/illustrations/workbench/workbench-compact-light.svg" alt="紧凑构图的规范页与字样卡" class="theme-light">
+<img src="../../assets/illustrations/workbench/workbench-compact-dark.svg" alt="紧凑构图的规范页与字样卡" class="theme-dark"></div>
+      <div class="brand-surface favicons" data-theme="light">
+        <h3>浏览器图标</h3>
+        <figure class="tile" style="--tile-size:16px"><img src="../../assets/logos/cutlines/favicon-light.svg" alt="16 px favicon" class="theme-light">
+<img src="../../assets/logos/cutlines/favicon-dark.svg" alt="16 px favicon" class="theme-dark"><figcaption>16 px</figcaption></figure><figure class="tile" style="--tile-size:24px"><img src="../../assets/logos/cutlines/favicon-light.svg" alt="24 px favicon" class="theme-light">
+<img src="../../assets/logos/cutlines/favicon-dark.svg" alt="24 px favicon" class="theme-dark"><figcaption>24 px</figcaption></figure><figure class="tile" style="--tile-size:32px"><img src="../../assets/logos/cutlines/favicon-light.svg" alt="32 px favicon" class="theme-light">
+<img src="../../assets/logos/cutlines/favicon-dark.svg" alt="32 px favicon" class="theme-dark"><figcaption>32 px</figcaption></figure>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const buttons = document.querySelectorAll('[data-set-theme]');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    for (const panel of document.querySelectorAll('.brand-surface')) panel.dataset.theme = button.dataset.setTheme;
+    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+  });
+}
+</script>
+</body>
+</html>
