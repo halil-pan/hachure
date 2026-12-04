@@ -10,7 +10,7 @@
       "surface": "background",
       "foreground": "#4B6277",
       "background": "#FFFFFF",
-      "ratio": 6.3393814733859495,
+      "ratio": 6.339381473386,
       "minimum": 4.5
     },
     {
@@ -20,7 +20,7 @@
       "surface": "subtle",
       "foreground": "#4B6277",
       "background": "#E9F6FF",
-      "ratio": 5.763111923793311,
+      "ratio": 5.763111923793,
       "minimum": 4.5
     },
     {
@@ -30,7 +30,7 @@
       "surface": "background",
       "foreground": "#61798F",
       "background": "#FFFFFF",
-      "ratio": 4.525998332391683,
+      "ratio": 4.525998332392,
       "minimum": 3
     },
     {
@@ -40,7 +40,7 @@
       "surface": "subtle",
       "foreground": "#61798F",
       "background": "#E9F6FF",
-      "ratio": 4.114570966580973,
+      "ratio": 4.114570966581,
       "minimum": 3
     },
     {
@@ -50,7 +50,7 @@
       "surface": "background",
       "foreground": "#A9BBCB",
       "background": "#0B1624",
-      "ratio": 9.23151641627613,
+      "ratio": 9.231516416276,
       "minimum": 4.5
     },
     {
@@ -60,7 +60,7 @@
       "surface": "subtle",
       "foreground": "#A9BBCB",
       "background": "#142E42",
-      "ratio": 7.108729065406349,
+      "ratio": 7.108729065406,
       "minimum": 4.5
     },
     {
@@ -70,7 +70,7 @@
       "surface": "background",
       "foreground": "#7C94A9",
       "background": "#0B1624",
-      "ratio": 5.773994937248792,
+      "ratio": 5.773994937249,
       "minimum": 3
     },
     {
@@ -80,7 +80,7 @@
       "surface": "subtle",
       "foreground": "#7C94A9",
       "background": "#142E42",
-      "ratio": 4.446264707016241,
+      "ratio": 4.446264707016,
       "minimum": 3
     },
     {
@@ -90,7 +90,7 @@
       "surface": "background",
       "foreground": "#555555",
       "background": "#FFFFFF",
-      "ratio": 7.455177810447525,
+      "ratio": 7.455177810448,
       "minimum": 4.5
     },
     {
@@ -100,7 +100,7 @@
       "surface": "subtle",
       "foreground": "#555555",
       "background": "#E9F6FF",
-      "ratio": 6.777478893448139,
+      "ratio": 6.777478893448,
       "minimum": 4.5
     },
     {
@@ -110,7 +110,7 @@
       "surface": "background",
       "foreground": "#777777",
       "background": "#FFFFFF",
-      "ratio": 4.478089453577214,
+      "ratio": 4.478089453577,
       "minimum": 3
     },
     {
@@ -120,7 +120,7 @@
       "surface": "subtle",
       "foreground": "#777777",
       "background": "#E9F6FF",
-      "ratio": 4.07101715428708,
+      "ratio": 4.071017154287,
       "minimum": 3
     },
     {
@@ -130,7 +130,7 @@
       "surface": "background",
       "foreground": "#BBBBBB",
       "background": "#0B1624",
-      "ratio": 9.47506380480711,
+      "ratio": 9.475063804807,
       "minimum": 4.5
     },
     {
@@ -140,7 +140,7 @@
       "surface": "subtle",
       "foreground": "#BBBBBB",
       "background": "#142E42",
-      "ratio": 7.296272727962322,
+      "ratio": 7.296272727962,
       "minimum": 4.5
     },
     {
@@ -150,7 +150,7 @@
       "surface": "background",
       "foreground": "#999999",
       "background": "#0B1624",
-      "ratio": 6.384702092077467,
+      "ratio": 6.384702092077,
       "minimum": 3
     },
     {
@@ -160,7 +160,7 @@
       "surface": "subtle",
       "foreground": "#999999",
       "background": "#142E42",
-      "ratio": 4.91653974160622,
+      "ratio": 4.916539741606,
       "minimum": 3
     }
   ]

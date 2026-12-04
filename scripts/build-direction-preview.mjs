@@ -118,7 +118,9 @@ try {
           const ratio = contrast(foreground, background);
           const minimum = role === 'textMuted' ? 4.5 : 3;
           assert.ok(ratio >= minimum, `${name}/${theme}/${role}/${surface} fails ${minimum}:1`);
-          pairs.push({ palette: name, theme, role, surface, foreground, background, ratio, minimum });
+          // Keep the evidence stable across Node versions and CPU architectures.
+          // The threshold above always uses the original, unrounded ratio.
+          pairs.push({ palette: name, theme, role, surface, foreground, background, ratio: Number(ratio.toFixed(12)), minimum });
         }
       }
     }
