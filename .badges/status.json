@@ -1,7 +1,7 @@
 {
   "build": {
-    "value": "queued",
-    "status": "neutral",
+    "value": "failing",
+    "status": "failure",
     "source": "https://github.com/halil-pan/hachure/actions/runs/47351882923"
   }
 }
