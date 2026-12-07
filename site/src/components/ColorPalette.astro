@@ -1,0 +1,169 @@
+---
+import { colors, cssVariable, roleValue, type Mode, type Role } from '../lib/brand';
+import lightExport from '../../../tokens/exports/light.tokens.json?url&no-inline';
+import darkExport from '../../../tokens/exports/dark.tokens.json?url&no-inline';
+
+const groups = [
+  {
+    name: '品牌与表面',
+    roles: {
+      primary: '主色', onPrimary: '主色上的文字', background: '页面背景',
+      foreground: '正文', subtle: '次级背景', onSubtle: '次级背景上的文字',
+      textMuted: '次要文字', border: '边界',
+    },
+  },
+  {
+    name: '操作与状态',
+    roles: {
+      primaryHover: '主操作悬停', primaryActive: '主操作按下',
+      focusRing: '键盘焦点', disabledText: '禁用文字', disabledFill: '禁用填充',
+    },
+  },
+  {
+    name: '反馈',
+    roles: {
+      success: '成功文字', successFill: '成功背景', warning: '警告文字',
+      warningFill: '警告背景', error: '错误文字', errorFill: '错误背景',
+    },
+  },
+];
+const modes = ['light', 'dark'] satisfies Mode[];
+---
+<div class="color-explorer" data-explorer>
+  <section aria-labelledby="主题色板">
+    <div class="palette-heading">
+      <div>
+        <h2 id="主题色板">主题色板</h2>
+        <p>选择主题，点击色卡复制数值。</p>
+      </div>
+      <div class="palette-controls">
+        <fieldset class="segmented" aria-label="色板主题">
+          <label><input type="radio" name="palette-theme" value="light" checked />浅色</label>
+          <label><input type="radio" name="palette-theme" value="dark" />深色</label>
+        </fieldset>
+        <fieldset class="segmented" aria-label="复制格式">
+          <label><input type="radio" name="copy-format" value="hex" checked />HEX</label>
+          <label><input type="radio" name="copy-format" value="css" />CSS</label>
+        </fieldset>
+      </div>
+    </div>
+    <noscript><p>浅色数值显示在色卡上，可选中文字手动复制。完整的明暗数值见下方导出文件。</p></noscript>
+
+    {modes.map((mode) => (
+      <div data-palette={mode} hidden={mode === 'dark'}>
+        {groups.map((group) => (
+          <section class="palette-group">
+            <h3>{group.name}</h3>
+            <ul class="swatch-grid">
+              {(Object.entries(group.roles) as [Role, string][]).map(([role, label]) => {
+                const hex = roleValue(mode, role);
+                return (
+                  <li class="swatch">
+                    <button class="swatch-button" type="button" data-label={label} data-hex={hex} data-css={`var(${cssVariable(role)})`} aria-label={`复制${label} ${hex}`}>
+                      <span class="swatch-color" style={`--swatch:${hex}`}></span>
+                      <span class="swatch-info">
+                        <span>{label}</span>
+                        <code>{hex}</code>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    ))}
+  </section>
+
+  <section class="neutral-section" aria-labelledby="蓝灰色阶">
+    <div class="section-heading">
+      <div>
+        <h2 id="蓝灰色阶">蓝灰色阶</h2>
+        <p>两套主题共用色阶，点击可复制 HEX。界面配色优先使用语义角色。</p>
+      </div>
+    </div>
+    <ul class="neutral-grid">
+      {Object.entries(colors.scales.neutral).map(([step, key]) => {
+        const hex = colors.values[key as keyof typeof colors.values];
+        return (
+          <li class="swatch">
+            <button class="swatch-button" type="button" data-label={`蓝灰 ${step}`} data-hex={hex} aria-label={`复制蓝灰 ${step} ${hex}`}>
+              <span class="swatch-color" style={`--swatch:${hex}`}></span>
+              <span class="swatch-info">
+                <span>{step}</span>
+                <code>{hex}</code>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="palette-exports">
+      <span>设计工具导出</span>
+      <a href={lightExport} download="light.tokens.json">浅色 JSON</a>
+      <a href={darkExport} download="dark.tokens.json">深色 JSON</a>
+    </div>
+  </section>
+  <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+</div>
+
+<script>
+  const explorer = document.querySelector<HTMLElement>('[data-explorer]');
+  if (explorer) {
+    const status = explorer.querySelector<HTMLElement>('[data-copy-status]')!;
+    const themeInputs = explorer.querySelectorAll<HTMLInputElement>('[name="palette-theme"]');
+    const palettes = explorer.querySelectorAll<HTMLElement>('[data-palette]');
+    let explicitPalette = false;
+    let copyCss = false;
+    let noticeTimeout: number | undefined;
+    let request = 0;
+
+    function showPalette(theme: string | undefined) {
+      const chosen = theme === 'dark' ? 'dark' : 'light';
+      themeInputs.forEach((input) => { input.checked = input.value === chosen; });
+      palettes.forEach((palette) => { palette.hidden = palette.dataset.palette !== chosen; });
+    }
+
+    const root = document.documentElement;
+    showPalette(root.dataset.theme);
+    new MutationObserver(() => {
+      if (!explicitPalette) showPalette(root.dataset.theme);
+    }).observe(root, { attributeFilter: ['data-theme'] });
+
+    explorer.addEventListener('change', (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement)) return;
+      if (input.name === 'palette-theme') {
+        explicitPalette = true;
+        showPalette(input.value);
+      } else if (input.name === 'copy-format') {
+        copyCss = input.value === 'css';
+        explorer.querySelectorAll<HTMLButtonElement>('[data-css]').forEach((button) => {
+          const value = copyCss ? button.dataset.css! : button.dataset.hex!;
+          button.querySelector('code')!.textContent = value;
+          button.setAttribute('aria-label', `复制${button.dataset.label} ${value}`);
+        });
+      }
+    });
+
+    explorer.addEventListener('click', async (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('button[data-hex]');
+      if (!button) return;
+      const value = (copyCss && button.dataset.css) || button.dataset.hex!;
+      const current = ++request;
+      let message;
+      try {
+        await navigator.clipboard.writeText(value);
+        message = '已复制 ' + value;
+      } catch {
+        message = '复制未成功，请手动复制 ' + value;
+      }
+      if (current !== request) return;
+      clearTimeout(noticeTimeout);
+      status.textContent = message;
+      noticeTimeout = window.setTimeout(() => { status.textContent = ''; }, 2800);
+    });
+  }
+</script>

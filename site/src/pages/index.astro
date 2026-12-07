@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { brandVersion, colorsPath, cssVariable, repository, roleValue, sourceRoot } from '../lib/brand';
+import workbenchLight from '../../../assets/illustrations/workbench/workbench-wide-light.svg?url';
+import workbenchDark from '../../../assets/illustrations/workbench/workbench-wide-dark.svg?url';
+import compactLight from '../../../assets/illustrations/workbench/workbench-compact-light.svg?url';
+import compactDark from '../../../assets/illustrations/workbench/workbench-compact-dark.svg?url';
+import paletteIcon from '../../../assets/icons/kubai-line/palette.svg?raw';
+import typeIcon from '../../../assets/icons/kubai-line/type.svg?raw';
+import downloadIcon from '../../../assets/icons/kubai-line/download.svg?raw';
+
+const resources = [
+  { icon: paletteIcon, title: '颜色规范', detail: '浏览明暗色板，复制色值与 CSS 变量。', href: colorsPath, local: true },
+  { icon: typeIcon, title: '字体与排版', detail: '查看 Hampe Sans、Hampe Mono 与排版层级。', href: sourceRoot + '/guidelines/typography.md' },
+  { icon: downloadIcon, title: '品牌素材', detail: '获取刻线 Logo、功能图标和工作台插画。', href: repository + '/tree/main/assets' },
+];
+const preview = [
+  { role: 'primary', name: '主色' },
+  { role: 'subtle', name: '次级背景' },
+  { role: 'background', name: '页面背景' },
+  { role: 'foreground', name: '正文' },
+  { role: 'border', name: '边界' },
+] as const;
+---
+<BaseLayout title="Hachure · 视觉规范" description="开源项目与开发者工具的共享视觉规范。">
+  <main id="main-content" class="shell home" tabindex="-1">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Hachure 视觉规范 <span class="version">v{brandVersion}</span></p>
+        <h1 id="home-title">为开源作品建立<br />一致的视觉语言</h1>
+        <p class="hero-intro">为开源项目和开发者工具提供可直接使用的颜色、字体与品牌素材。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href={colorsPath}>阅读颜色规范</a>
+          <a class="button button-secondary" href={repository + '/tree/main/assets'}>浏览品牌素材</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <picture class="theme-light">
+          <source srcset={compactLight} media="(max-width: 44rem)" width="452" height="302" />
+          <img src={workbenchLight} alt="由色板、字样和刻线组成的规范工作台" width="720" height="416" />
+        </picture>
+        <picture class="theme-dark">
+          <source srcset={compactDark} media="(max-width: 44rem)" width="452" height="302" />
+          <img src={workbenchDark} alt="由色板、字样和刻线组成的规范工作台" width="720" height="416" />
+        </picture>
+      </div>
+    </section>
+
+    <section class="home-palette" aria-labelledby="home-palette-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="home-palette-title">Halio 海蓝</h2>
+          <p>同一组语义角色，适配明暗两套主题。</p>
+        </div>
+        <a href={colorsPath + '#主题色板'}>查看完整色板</a>
+      </div>
+      <ul class="home-swatches" aria-label="基础配色预览">
+        {preview.map(({ role, name }) => (
+          <li>
+            <div class="home-swatch" style={`background:var(${cssVariable(role)})`}></div>
+            <div class="home-swatch-label">
+              <span>{name}</span>
+              <code class="theme-light">{roleValue('light', role)}</code>
+              <code class="theme-dark">{roleValue('dark', role)}</code>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <nav class="home-resources" aria-label="规范资源">
+      {resources.map(({ icon, title, detail, href, local }) => (
+        <a class="resource" href={href}>
+          <span class="resource-icon" aria-hidden="true" set:html={icon} />
+          <div>
+            <span class="resource-title">{title}</span>
+            {!local && <span class="resource-source">GitHub</span>}
+            <p>{detail}</p>
+          </div>
+        </a>
+      ))}
+    </nav>
+  </main>
+</BaseLayout>

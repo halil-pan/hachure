@@ -4,6 +4,9 @@ work/
 node_modules/
 site/dist/
 site/.cache/
+site/.astro/
+site/.nimbus/
+site/skills/
 .DS_Store
 assets/fonts/hampe/exports/
 assets/fonts/hampe/.import-*/

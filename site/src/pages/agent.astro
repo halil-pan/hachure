@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { brandVersion, discoveryPath, sitePath, skillIndexPath } from '../lib/brand';
+
+const archivePath = sitePath('/.well-known/agent-skills/hachure.tar.gz');
+const discoveryUrl = new URL(discoveryPath, Astro.site ?? Astro.url).href;
+const example = [
+  `从 ${discoveryUrl} 找到 Agent Skills 索引，再找到 hachure。`,
+  '下载归档并按索引校验 SHA-256。解包后读取 SKILL.md，以及它引用的品牌和颜色规范。',
+  '请列出深色主题主按钮的背景、文字、悬停和按下颜色，并说明来源。只读检查。',
+].join('\n');
+---
+<BaseLayout title="Hachure Skill · Agent 使用指南" description="通过 Nimbus 发现、下载和试用 Hachure Skill。">
+  <main id="main-content" class="shell agent-guide" tabindex="-1">
+    <header class="docs-heading">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href={sitePath('/')}>首页</a><span aria-hidden="true">/</span><span>Agent</span>
+      </nav>
+      <h1>Hachure Skill</h1>
+      <p>让编码 Agent 按同一套品牌规范使用颜色、排版和 README 规则。</p>
+      <div class="docs-meta">
+        <span class="version">v{brandVersion}</span>
+        <a class="button button-primary" href={archivePath} download="hachure.tar.gz">下载 Skill</a>
+        <a class="button button-secondary" href={skillIndexPath}>查看 Skill 索引</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="try-skill">
+      <h2 id="try-skill">让 Agent 试一次</h2>
+      <p>把这段话发给能访问本机预览的编码 Agent。它会从发现清单拿到下载地址和校验值，再读取包里的规范。</p>
+      <pre class="skill-example"><code id="agent-example">{example}</code></pre>
+      <div class="copy-actions">
+        <button class="button button-secondary" type="button" data-example-copy hidden>复制示例</button>
+        <span id="example-status" role="status"></span>
+      </div>
+      <p><a href={discoveryPath}>查看 Agent 发现清单</a></p>
+    </section>
+
+    <section aria-labelledby="load-skill">
+      <h2 id="load-skill">在 Codex 里反复使用</h2>
+      <p>下载后解压，将包含 <code>SKILL.md</code> 的整个目录放到目标仓库的 <code>.agents/skills/hachure/</code>。保留 <code>references/</code>、<code>assets/</code> 和 <code>scripts/</code> 的目录结构。</p>
+      <p>打开目标仓库的新会话，然后输入 <code>$hachure 请检查当前项目的 README，列出建议，只读检查。</code></p>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-example-copy]');
+  const example = document.querySelector('#agent-example')?.textContent;
+  const status = document.querySelector('#example-status');
+  if (button && example && status && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(example);
+        status.textContent = '已复制示例';
+      } catch {
+        status.textContent = '请选中上方文字手动复制';
+      }
+    });
+  }
+</script>
+
+<style>
+  .agent-guide { max-width: 52rem; padding-top: var(--hachure-spacing-8); }
+  section { margin-top: var(--hachure-spacing-8); }
+  section p { margin-top: var(--hachure-spacing-3); }
+  .skill-example {
+    margin: var(--hachure-spacing-4) 0 var(--hachure-spacing-3);
+    padding: var(--hachure-spacing-4);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--canvas);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  section code { overflow-wrap: anywhere; }
+  .copy-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; }
+  #example-status { color: var(--muted); font: var(--hachure-type-label); }
+</style>

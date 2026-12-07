@@ -113,8 +113,9 @@ check('Skill entry', () => {
 
 function files(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    if (['.git', 'node_modules', 'work', 'plans', 'dist', '.cache'].includes(entry.name)) return [];
+    if (['.git', 'node_modules', 'work', 'plans', 'dist', '.cache', '.astro', '.nimbus'].includes(entry.name)) return [];
     const file = path.join(directory, entry.name);
+    if (file === path.join(root, 'site/skills')) return [];
     return entry.isDirectory() ? files(file) : entry.isFile() ? [file] : [];
   });
 }
