@@ -11,22 +11,22 @@ const { values } = parseArgs({
   },
 });
 const root = new URL('../', import.meta.url);
+const base = (process.env.HACHURE_SITE_BASE ?? '').replace(/\/+$/, '');
+const skillPath = base + '/.well-known/agent-skills/';
 const { server } = await preview({
   root: fileURLToPath(root),
   server: { host: values.host, port: Number(values.port) },
 });
 
 // Astro's static preview does not read Nimbus's generated _headers file.
-const contentTypes = new Map([
-  ['llms.txt', 'text/plain; charset=utf-8'],
-  ['index.md', 'text/markdown; charset=utf-8'],
-]);
 const documentHeaders = new Map();
 for (const file of readdirSync(new URL('dist/', root), { recursive: true })) {
-  const contentType = contentTypes.get(basename(file));
+  const name = basename(file);
+  const contentType = name.endsWith('.txt') ? 'text/plain; charset=utf-8'
+    : name === 'index.md' ? 'text/markdown; charset=utf-8' : undefined;
   if (contentType) {
     const pathname = file.split(sep).map(encodeURIComponent).join('/');
-    documentHeaders.set(`/${pathname}`, contentType);
+    documentHeaders.set(`${base}/${pathname}`, contentType);
   }
 }
 
@@ -35,10 +35,10 @@ server.prependListener('request', (request, response) => {
   const contentType = documentHeaders.get(pathname);
   if (contentType) response.setHeader('Content-Type', contentType);
 
-  if (pathname === '/.well-known/agent-skills/index.json' || pathname === '/.well-known/agent-skills/hachure.tar.gz') {
+  if (pathname === skillPath + 'index.json' || pathname === skillPath + 'hachure.tar.gz') {
     response.setHeader('Access-Control-Allow-Origin', '*');
   }
-  if (pathname !== '/.well-known/agent-skills/hachure.tar.gz') return;
+  if (pathname !== skillPath + 'hachure.tar.gz') return;
 
   // Vite serves .gz as HTTP compression by default. The Skill index hashes the archive itself.
   response.setHeader('Content-Type', 'application/gzip');

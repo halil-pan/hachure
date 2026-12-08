@@ -2,7 +2,7 @@
 import { getPageLanguage } from '@cloudflare/nimbus-docs/runtime';
 import '../../../tokens/exports/hachure.css';
 import '../styles/site.css';
-import { brandVersion, colorsPath, discoveryPath, repository, sitePath } from '../lib/brand';
+import { brandVersion, discoveryPath, repository, sitePath } from '../lib/brand';
 import logoLight from '../../../assets/logos/cutlines/lockup-light.svg?url';
 import logoDark from '../../../assets/logos/cutlines/lockup-dark.svg?url';
 import faviconLight from '../../../assets/logos/cutlines/favicon-light.svg?url';
@@ -17,9 +17,20 @@ interface Props {
 const { title, description, markdownUrl } = Astro.props;
 const { lang } = await getPageLanguage();
 const homePath = sitePath('/');
-const isHome = Astro.url.pathname === homePath;
-const isColors = Astro.url.pathname.replace(/\/$/, '') === colorsPath.slice(0, -1);
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const isHome = currentPath === homePath.slice(0, -1);
 const alternateMarkdown = markdownUrl ?? (isHome ? sitePath('/index.md') : undefined);
+const navigation = [
+  { label: '首页', href: homePath },
+  { label: '规范', href: sitePath('/guidelines/overview/'), prefix: sitePath('/guidelines/') },
+  { label: '字体样张', href: sitePath('/fonts/') },
+  { label: '素材下载', href: sitePath('/assets/') },
+  { label: '使用说明', href: sitePath('/docs/getting-started/') },
+  { label: '安装 Skill', href: sitePath('/agent/') },
+].map(({ label, href, prefix }) => ({
+  label, href,
+  current: currentPath === href.slice(0, -1) ? 'page' : prefix && currentPath.startsWith(prefix) ? 'true' : undefined,
+} as const));
 ---
 <!doctype html>
 <html lang={lang}>
@@ -33,6 +44,7 @@ const alternateMarkdown = markdownUrl ?? (isHome ? sitePath('/index.md') : undef
     {alternateMarkdown && <link rel="alternate" href={alternateMarkdown} type="text/markdown" />}
     <link rel="icon" href={faviconLight} data-light={faviconLight} data-dark={faviconDark} />
     <link rel="stylesheet" href={sitePath('/brand/fonts.css')} />
+    <slot name="head" />
     <script is:inline>
       (() => {
         const root = document.documentElement;
@@ -70,10 +82,15 @@ const alternateMarkdown = markdownUrl ?? (isHome ? sitePath('/index.md') : undef
           <img class="theme-light" src={logoLight} alt="" width="123" height="32" />
           <img class="theme-dark" src={logoDark} alt="" width="123" height="32" />
         </a>
-        <nav class="top-nav" aria-label="主导航">
-          <a href={homePath} aria-current={isHome ? 'page' : undefined}>首页</a>
-          <a href={colorsPath} aria-current={isColors ? 'page' : undefined}>颜色规范</a>
+        <nav class="top-nav desktop-nav" aria-label="主导航">
+          {navigation.map(({ label, href, current }) => <a href={href} aria-current={current}>{label}</a>)}
         </nav>
+        <details class="menu">
+          <summary>菜单</summary>
+          <nav class="top-nav" aria-label="主导航">
+            {navigation.map(({ label, href, current }) => <a href={href} aria-current={current}>{label}</a>)}
+          </nav>
+        </details>
         <div class="top-actions">
           <a class="repository-link" href={repository}>GitHub</a>
           <button type="button" class="theme-toggle" data-site-theme aria-label="深色模式" aria-pressed="false">
@@ -95,3 +112,12 @@ const alternateMarkdown = markdownUrl ?? (isHome ? sitePath('/index.md') : undef
     </footer>
   </body>
 </html>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>

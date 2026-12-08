@@ -1,0 +1,16 @@
+---
+import { guidelineGroups } from '../lib/documents.mjs';
+import { sitePath } from '../lib/brand';
+
+const { current } = Astro.props;
+---
+<nav aria-label="规范章节">
+  {guidelineGroups.map(({ label, items }) => (
+    <div class="sidebar-group">
+      <p>{label}</p>
+      {items.map(([slug, name]) => (
+        <a href={sitePath('/' + slug + '/')} aria-current={slug === current ? 'page' : undefined}>{name}</a>
+      ))}
+    </div>
+  ))}
+</nav>

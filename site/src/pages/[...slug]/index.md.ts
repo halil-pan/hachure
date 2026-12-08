@@ -1,14 +1,16 @@
 import { markdownRoute } from '@cloudflare/nimbus-docs/agent-endpoints';
-import { colorsDataPath, sourceRoot } from '../../lib/brand';
+import { documentLink } from '../../lib/documents.mjs';
 
 export const prerender = true;
 export const { GET, getStaticPaths } = markdownRoute({
   body(text, { params }) {
-    if (params.slug !== 'guidelines/colors') return text;
-
     // Nimbus adds a page title before the source, which already starts with that heading.
+    const source = params.slug + '.md';
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     return text.replace(/^(# [^\r\n]+)\r?\n\r?\n\1(?=\r?\n)/m, '$1')
-      .replace('](../tokens/colors.json)', `](${colorsDataPath})`)
-      .replace('](layout.md)', `](${sourceRoot}/guidelines/layout.md)`);
+      .replace(/\]\(([^\s)]+)\)/g, (link, href) => {
+        const target = documentLink(href, source, base, true);
+        return target === href ? link : `](${target})`;
+      });
   },
 });

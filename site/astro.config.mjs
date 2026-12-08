@@ -1,33 +1,42 @@
 import { fileURLToPath } from 'node:url';
+import { relative } from 'node:path';
 import { defineConfig } from 'astro/config';
 import nimbus, { defineConfig as defineNimbusConfig } from '@cloudflare/nimbus-docs';
 import { tableScroll } from '@cloudflare/nimbus-docs/markdown';
 import { stageAgentSkill } from './scripts/stage-agent-skill.mjs';
 import { scopeProjectDiscovery } from './scripts/project-discovery.mjs';
+import { documentLink, documents, guidelineGroups } from './src/lib/documents.mjs';
 
 const repository = 'https://github.com/halil-pan/hachure';
-const colorsSource = repository + '/blob/main/guidelines/colors.md';
+const root = fileURLToPath(new URL('../', import.meta.url));
 const base = (process.env.HACHURE_SITE_BASE ?? '').replace(/\/+$/, '');
 
-const sourceLinks = {
-  name: 'hachure:source-links',
-  element: {
-    filter: ['a'],
-    visit(node) {
-      const href = node.properties?.href;
-      if (typeof href !== 'string' || !/^(?:\.\.?\/|[\w-]+\.md(?:#|$))/.test(href)) return;
-      return { ...node, properties: { ...node.properties, href: new URL(href, colorsSource).href } };
+const sourceLinks = ({ fileURL }) => {
+  if (fileURL?.protocol !== 'file:') return;
+  const source = relative(root, fileURLToPath(fileURL)).replaceAll('\\', '/');
+  if (!source.endsWith('.md') || !Object.hasOwn(documents, source.slice(0, -3))) return;
+
+  return {
+    name: 'hachure:source-links',
+    element: {
+      filter: ['a'],
+      visit(node) {
+        const href = node.properties?.href;
+        if (typeof href !== 'string') return;
+        const target = documentLink(href, source, base);
+        if (target !== href) return { ...node, properties: { ...node.properties, href: target } };
+      },
     },
-  },
+  };
 };
 
 export default defineConfig({
   output: 'static',
   base: base || '/',
   trailingSlash: 'ignore',
-  redirects: { '/guidelines/': base + '/guidelines/colors/' },
+  redirects: { '/guidelines/': base + '/guidelines/overview/' },
   vite: {
-    server: { fs: { allow: [fileURLToPath(new URL('../', import.meta.url))] } },
+    server: { fs: { allow: [root] } },
   },
   integrations: [
     {
@@ -45,7 +54,10 @@ export default defineConfig({
       locale: 'zh-CN',
       github: repository,
       search: false,
-      sidebar: { items: [{ label: '视觉规范', items: ['guidelines/colors'] }] },
+      sidebar: { items: [
+        ...guidelineGroups.map(({ label, items }) => ({ label, items: items.map(([slug]) => slug) })),
+        'docs/getting-started',
+      ] },
     }), {
       validateMdx: false,
       markdown: { hastPlugins: [sourceLinks, tableScroll()] },

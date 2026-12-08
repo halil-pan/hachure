@@ -1,16 +1,18 @@
 import { fileURLToPath } from 'node:url';
 import { defineCollection } from 'astro:content';
 import { docsCollection, titleFromFile } from '@cloudflare/nimbus-docs/content';
+import { documents } from './lib/documents.mjs';
 
-const colorDoc = docsCollection({ base: '../../..', pattern: 'guidelines/colors.md' });
+const pattern = `{${Object.keys(documents).map((slug) => slug + '.md').join(',')}}`;
+const docs = docsCollection({ base: '../../..', pattern });
 
 export const collections = {
   docs: defineCollection({
-    schema: colorDoc.schema,
+    schema: docs.schema,
     loader: {
-      ...colorDoc.loader,
+      ...docs.loader,
       load(context) {
-        return colorDoc.loader.load({
+        return docs.loader.load({
           ...context,
           parseData(props) {
             const file = props.filePath && fileURLToPath(new URL(props.filePath, context.config.root));

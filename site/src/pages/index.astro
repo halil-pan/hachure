@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { brandVersion, colorsPath, cssVariable, repository, roleValue, sourceRoot } from '../lib/brand';
+import { brandVersion, colorsPath, cssVariable, roleValue, sitePath } from '../lib/brand';
 import workbenchLight from '../../../assets/illustrations/workbench/workbench-wide-light.svg?url';
 import workbenchDark from '../../../assets/illustrations/workbench/workbench-wide-dark.svg?url';
 import compactLight from '../../../assets/illustrations/workbench/workbench-compact-light.svg?url';
@@ -10,9 +10,9 @@ import typeIcon from '../../../assets/icons/kubai-line/type.svg?raw';
 import downloadIcon from '../../../assets/icons/kubai-line/download.svg?raw';
 
 const resources = [
-  { icon: paletteIcon, title: '颜色规范', detail: '浏览明暗色板，复制色值与 CSS 变量。', href: colorsPath, local: true },
-  { icon: typeIcon, title: '字体与排版', detail: '查看 Hampe Sans、Hampe Mono 与排版层级。', href: sourceRoot + '/guidelines/typography.md' },
-  { icon: downloadIcon, title: '品牌素材', detail: '获取刻线 Logo、功能图标和工作台插画。', href: repository + '/tree/main/assets' },
+  { icon: paletteIcon, title: '颜色规范', detail: '浏览明暗色板，复制色值与 CSS 变量。', href: colorsPath },
+  { icon: typeIcon, title: '字体样张', detail: '输入同一段文字，对照 Hampe Sans 与 Hampe Mono。', href: sitePath('/fonts/') },
+  { icon: downloadIcon, title: '品牌素材', detail: '获取刻线 Logo、功能图标和工作台插画。', href: sitePath('/assets/') },
 ];
 const preview = [
   { role: 'primary', name: '主色' },
@@ -30,8 +30,8 @@ const preview = [
         <h1 id="home-title">为开源作品建立<br />一致的视觉语言</h1>
         <p class="hero-intro">为开源项目和开发者工具提供可直接使用的颜色、字体与品牌素材。</p>
         <div class="hero-actions">
-          <a class="button button-primary" href={colorsPath}>阅读颜色规范</a>
-          <a class="button button-secondary" href={repository + '/tree/main/assets'}>浏览品牌素材</a>
+          <a class="button button-primary" href={sitePath('/guidelines/overview/')}>阅读视觉规范</a>
+          <a class="button button-secondary" href={sitePath('/assets/')}>浏览品牌素材</a>
         </div>
       </div>
       <div class="hero-art">
@@ -69,12 +69,11 @@ const preview = [
     </section>
 
     <nav class="home-resources" aria-label="规范资源">
-      {resources.map(({ icon, title, detail, href, local }) => (
+      {resources.map(({ icon, title, detail, href }) => (
         <a class="resource" href={href}>
           <span class="resource-icon" aria-hidden="true" set:html={icon} />
           <div>
             <span class="resource-title">{title}</span>
-            {!local && <span class="resource-source">GitHub</span>}
             <p>{detail}</p>
           </div>
         </a>

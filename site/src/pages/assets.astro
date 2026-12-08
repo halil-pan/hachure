@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { roleValue, sitePath, sourceRoot } from '../lib/brand';
+import { assetArchive, assetPath, hampe, visualAssets } from '../lib/visual-assets';
+
+const groups = [
+  { id: 'logos', title: '刻线 Logo', license: 'hachure-license.txt', source: '/assets/logos/README.md' },
+  { id: 'illustrations', title: '规范工作台插画', license: 'hachure-license.txt', source: '/assets/illustrations/README.md' },
+  { id: 'icons', title: 'Kubai Line 图标', license: 'kubai-line-license.txt', source: '/assets/icons/kubai-line/README.md' },
+];
+const labels: Record<string, string> = {
+  'lockup-light.svg': '横排 · 浅色',
+  'lockup-dark.svg': '横排 · 深色',
+  'lockup-mono.svg': '横排 · 单色',
+  'lockup-reverse.svg': '横排 · 反白',
+  'mark.svg': '独立标识',
+  'mark-small.svg': '小尺寸标识',
+  'favicon-light.svg': '标签页 · 浅色',
+  'favicon-dark.svg': '标签页 · 深色',
+  'workbench-wide-light.svg': '宽幅 · 浅色',
+  'workbench-wide-dark.svg': '宽幅 · 深色',
+  'workbench-compact-light.svg': '紧凑 · 浅色',
+  'workbench-compact-dark.svg': '紧凑 · 深色',
+  'file-text.svg': '文档',
+  'type.svg': '字体',
+  'download.svg': '下载',
+  'palette.svg': '色板',
+  'settings.svg': '设置',
+  'search.svg': '搜索',
+};
+const order = Object.keys(labels);
+const rank = (file: string) => Object.hasOwn(labels, file) ? order.indexOf(file) : order.length;
+const releaseSize = (hampe.source.bytes / 1_000_000).toFixed(1);
+---
+<BaseLayout title="素材下载 · Hachure" description="预览和下载刻线 Logo、规范工作台插画、Kubai Line 图标及 Hampe 字体。">
+  <main id="main-content" class="shell feature-page" tabindex="-1"
+    style={`--asset-light:${roleValue('light', 'background')};--asset-dark:${roleValue('dark', 'background')}`}>
+    <header class="docs-heading feature-heading">
+      <div>
+        <h1>素材下载</h1>
+        <p>刻线 Logo、工作台插画、功能图标和 Hampe 字体。</p>
+      </div>
+      <div class="asset-heading-actions">
+        <a class="button button-primary" href={assetPath(assetArchive)} download>下载 SVG 素材包</a>
+        <span>ZIP · 含原始 MIT 许可</span>
+      </div>
+    </header>
+    <nav class="asset-jump" aria-label="素材类别">
+      {groups.map(({ id, title }) => <a href={'#' + id}>{title}</a>)}
+      <a href="#fonts">Hampe 字体</a>
+    </nav>
+
+    {groups.map(({ id, title, license, source }) => (
+      <section class="asset-section" id={id} aria-labelledby={id + '-title'}>
+        <div class="asset-section-heading">
+          <h2 id={id + '-title'}>{title}</h2>
+          <div class="feature-links">
+            <a href={assetPath(license)}>MIT 许可</a>
+            <a href={sourceRoot + source}>来源与用法</a>
+          </div>
+        </div>
+        <ul class:list={['asset-grid', 'asset-grid-' + id]}>
+          {visualAssets.filter(({ group }) => group === id).sort((a, b) => rank(a.file) - rank(b.file)).map(({ file, svg, url }) => {
+            const label = labels[file] ?? file;
+            const dark = /-(?:dark|reverse)\.svg$/.test(file);
+            return (
+              <li class="asset-card">
+                <div class:list={['asset-preview', { 'asset-preview-dark': dark }]} aria-hidden="true">
+                  {id === 'icons' ? <span set:html={svg} /> : <img src={url} alt="" loading="lazy" />}
+                </div>
+                <div class="asset-card-info">
+                  <div><strong>{label}</strong><span class="asset-file">{file}</span></div>
+                  <a href={url} download aria-label={`下载 ${title} ${label} SVG`}>SVG <span aria-hidden="true">↓</span></a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+
+    <section class="asset-section" id="fonts" aria-labelledby="asset-font-title">
+      <div class="asset-section-heading">
+        <h2 id="asset-font-title">Hampe 字体</h2>
+        <div class="feature-links">
+          <a href={assetPath('hampe-license.txt')}>OFL 1.1 与上游许可</a>
+          <a href={hampe.source.release}>发布说明</a>
+        </div>
+      </div>
+      <div class="asset-font">
+        <div class="asset-font-sample" aria-hidden="true"><span>Aa</span><span>Aa</span></div>
+        <div class="asset-font-details">
+          <h3>Hampe Sans / Hampe Mono</h3>
+          <p>v{hampe.version} · 每款 400 / 500 / 700 · TTF / WOFF2</p>
+          <div class="feature-links">
+            <a class="button button-primary" href={hampe.source.url}>下载完整字体 · {releaseSize} MB</a>
+            <a class="button button-secondary" href={sitePath('/fonts/')}>试用样张</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .asset-heading-actions { display: grid; gap: .35rem; justify-items: start; }
+  .asset-heading-actions span, .asset-file { color: var(--muted); font: var(--hachure-type-label); }
+  .asset-jump { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: .45rem 0; border-bottom: 1px solid var(--edge); }
+  .asset-jump a, .asset-card-info a { display: inline-flex; align-items: center; min-height: var(--hachure-target-control-min); }
+  .asset-jump a { font: var(--hachure-type-label); }
+  .asset-section { margin-top: var(--hachure-spacing-8); }
+  .asset-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--hachure-spacing-4);
+    margin-top: var(--hachure-spacing-3);
+    padding: 0;
+    list-style: none;
+  }
+  .asset-card, .asset-font {
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--canvas);
+  }
+  .asset-preview {
+    display: grid;
+    place-items: center;
+    height: 8.25rem;
+    padding: 1rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--hachure-color-background);
+  }
+  .asset-grid-logos .asset-preview, .asset-grid-illustrations .asset-preview {
+    background: var(--asset-light);
+  }
+  .asset-grid-logos .asset-preview-dark, .asset-grid-illustrations .asset-preview-dark {
+    background: var(--asset-dark);
+  }
+  .asset-preview img { max-width: 100%; max-height: 100%; }
+  .asset-grid-logos img { width: min(100%, 9.5rem); object-fit: contain; }
+  .asset-grid-logos img[src*="/mark"], .asset-grid-logos img[src*="/favicon"] { width: 2.75rem; }
+  .asset-grid-illustrations .asset-preview { width: 100%; height: auto; aspect-ratio: 16 / 10; padding: .65rem; }
+  .asset-grid-illustrations img { width: 100%; object-fit: contain; }
+  .asset-grid-icons { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .asset-grid-icons .asset-preview { height: 5rem; color: var(--primary); }
+  .asset-grid-icons .asset-preview :global(svg) { width: 2rem; height: 2rem; }
+  .asset-card-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 .5rem;
+    padding: .5rem .75rem;
+    border-top: 1px solid var(--edge);
+    font: var(--hachure-type-label);
+  }
+  .asset-file { display: block; overflow-wrap: anywhere; font: var(--hachure-type-code); font-size: .75rem; }
+  .asset-card-info a { flex-shrink: 0; gap: .3em; }
+  .asset-font { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: var(--hachure-spacing-3); padding: 1.25rem; }
+  .asset-font-sample {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .5rem .85rem;
+    border-radius: var(--hachure-radius-control);
+    color: var(--hachure-color-on-subtle);
+    background: var(--panel);
+    font: var(--hachure-type-display);
+  }
+  .asset-font-sample span:last-child { font-family: var(--hachure-font-monospace); }
+  .asset-font-details h3 { font: var(--hachure-type-section-title); }
+  .asset-font-details p { margin-block: .35rem .6rem; color: var(--muted); }
+  @media (max-width: 64rem) {
+    .asset-grid-icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 50rem) {
+    .asset-grid, .asset-grid-icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 31rem) {
+    .asset-jump { gap: 0 1rem; }
+  }
+</style>

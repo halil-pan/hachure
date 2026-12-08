@@ -1,8 +1,10 @@
 ---
-import { getDocsPage, getDocsStaticPaths, getSidebar, getTOC, stripBase } from '@cloudflare/nimbus-docs/runtime';
+import { getDocsPage, getDocsStaticPaths, getTOC } from '@cloudflare/nimbus-docs/runtime';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ColorPalette from '../components/ColorPalette.astro';
-import { brandVersion, colors, sitePath, sourceRoot } from '../lib/brand';
+import GuidelineNav from '../components/GuidelineNav.astro';
+import { brand, brandVersion, sitePath, sourceRoot } from '../lib/brand';
+import { documents } from '../lib/documents.mjs';
 
 export const getStaticPaths = getDocsStaticPaths;
 const page = await getDocsPage(Astro);
@@ -10,65 +12,66 @@ if (page instanceof Response) return page;
 
 const { entry, Content, headings, markdownUrl } = page;
 const markdownPath = markdownUrl && sitePath(markdownUrl);
+const doc = documents[entry.id];
+const isGuideline = entry.id.startsWith('guidelines/');
+const isColors = entry.id === 'guidelines/colors';
 const toc = [
-  { slug: '主题色板', text: '主题色板' },
-  { slug: '蓝灰色阶', text: '蓝灰色阶' },
-  { slug: '使用方式', text: '使用方式' },
+  ...(isColors ? [
+    { slug: '主题色板', text: '主题色板' },
+    { slug: '蓝灰色阶', text: '蓝灰色阶' },
+    { slug: '使用方式', text: '使用方式' },
+  ] : []),
   ...getTOC(headings),
 ];
-const sidebar = await getSidebar(stripBase(Astro.url.pathname, import.meta.env.BASE_URL), { collection: entry.collection });
-const status = colors.status === 'confirmed' ? '已确认' : '待定';
-const source = sourceRoot + '/guidelines/colors.md';
+const statuses = doc.visual.map((name) => brand.visual[name as keyof typeof brand.visual].status);
+const confirmed = statuses.length > 0 && statuses.every((status) => status === 'confirmed');
+const status = confirmed ? '已确认' : statuses.includes('confirmed') ? '部分已确认' : '待定';
 ---
-<BaseLayout title={`${entry.data.title}规范 · Hachure`} description="Halio 海蓝与蓝灰色阶。查看浅色和深色主题，复制 HEX 和 CSS 变量。" markdownUrl={markdownPath}>
-  <div class="shell docs-layout">
-    <aside class="docs-sidebar">
-      <nav aria-label="规范章节">
-        {sidebar.map((item) => item.type === 'group' && (
-          <div class="sidebar-group">
-            <p>{item.label}</p>
-            {item.children.map((link) => link.type === 'link' && (
-              <a href={sitePath(link.href)} aria-current={link.isCurrent ? 'page' : undefined}>{link.label}</a>
-            ))}
-          </div>
-        ))}
-        <a class="docs-source" href={sourceRoot + '/guidelines/overview.md'}>规范概览 <span>GitHub</span></a>
-      </nav>
-    </aside>
+<BaseLayout title={`${entry.data.title} · Hachure`} description={doc.description ?? entry.data.title} markdownUrl={markdownPath}>
+  <div class:list={['shell', 'docs-layout', { 'guide-layout': !isGuideline }]}>
+    {isGuideline && <aside class="docs-sidebar"><GuidelineNav current={entry.id} /></aside>}
     <main id="main-content" class="docs-main" tabindex="-1">
       <header class="docs-heading">
         <nav class="breadcrumbs" aria-label="面包屑">
-          <a href={sitePath('/')}>首页</a><span aria-hidden="true">/</span><span>视觉规范</span>
+          <a href={sitePath('/')}>首页</a><span aria-hidden="true">/</span>
+          {isGuideline ? <a href={sitePath('/guidelines/overview/')}>视觉规范</a> : <span>使用说明</span>}
         </nav>
-        <h1>{entry.data.title}</h1>
-        <p>从品牌主色到交互与反馈，查看每个角色在明暗主题下的取值。</p>
+        <h1 lang={doc.lang}>{entry.data.title}</h1>
+        {doc.description && <p>{doc.description}</p>}
         <div class="docs-meta">
-          <span class="confirmation">{status}</span>
+          {statuses.length > 0 && <span class:list={['confirmation', { pending: !confirmed }]}>{status}</span>}
           <span class="version">v{brandVersion}</span>
+          {entry.id === 'guidelines/typography' && <a href={sitePath('/fonts/')}>试用字体样张</a>}
+          {['guidelines/logo', 'guidelines/imagery'].includes(entry.id) && <a href={sitePath('/assets/')}>下载素材</a>}
+          {!isGuideline && <a href={sitePath('/agent/')}>安装 Skill</a>}
           {markdownPath && <a href={markdownPath}>Agent Markdown</a>}
-          <a href={source}>查看源文件</a>
+          <a href={sourceRoot + '/' + entry.id + '.md'}>查看源文件</a>
         </div>
       </header>
 
-      <details class="mobile-toc">
+      {isGuideline && <details class="mobile-toc mobile-docs-nav">
+        <summary>规范章节</summary>
+        <GuidelineNav current={entry.id} />
+      </details>}
+      {toc.length > 0 && <details class="mobile-toc">
         <summary>本页目录</summary>
         <nav aria-label="本页目录">
           {toc.map(({ slug, text }) => <a href={'#' + slug}>{text}</a>)}
         </nav>
-      </details>
+      </details>}
 
-      <ColorPalette />
+      {isColors && <ColorPalette />}
 
-      <article class="prose" aria-labelledby="使用方式">
-        <h2 id="使用方式">使用方式</h2>
+      <article class="prose" lang={doc.lang} aria-label={isColors ? '使用方式' : '规范正文'}>
+        {isColors && <h2 id="使用方式">使用方式</h2>}
         <Content />
       </article>
     </main>
-    <aside class="docs-toc">
+    {toc.length > 0 && <aside class="docs-toc">
       <nav aria-label="本页目录">
         <p>本页目录</p>
         {toc.map(({ slug, text }) => <a href={'#' + slug}>{text}</a>)}
       </nav>
-    </aside>
+    </aside>}
   </div>
 </BaseLayout>

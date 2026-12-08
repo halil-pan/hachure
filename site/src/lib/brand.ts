@@ -1,7 +1,7 @@
 import brand from '../../../brand.json';
 import colors from '../../../tokens/colors.json';
 
-export { colors };
+export { brand, colors };
 export const brandVersion = brand.brandVersion;
 export const sitePath = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
 export const colorsPath = sitePath('/guidelines/colors/');

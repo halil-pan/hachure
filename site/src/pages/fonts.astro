@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import typography from '../../../tokens/typography.json';
+import { roleValue, sitePath, type Role } from '../lib/brand';
+import { assetPath, hampe } from '../lib/visual-assets';
+
+const presets = [
+  { id: 'mixed', label: '中英混排', lang: 'zh-CN', text: '清晰表达，轻松阅读。\nClear type. Focused work.' },
+  { id: 'chinese', label: '简体中文', lang: 'zh-CN', text: '记录一点灵感。\n把注意力留给内容。' },
+  { id: 'english', label: 'English', lang: 'en', text: 'The quick brown fox jumps over the lazy dog.\n0123456789 · ¥1,280.50' },
+  { id: 'code', label: '代码与符号', lang: 'en', text: 'const ready = count !== 0 && count >= 12;\n// -> => === != <= >= 0O 1lI' },
+];
+const families = [
+  { name: typography.values.body, role: '标题与正文', stack: '--hachure-font-body' },
+  { name: typography.values.monospace, role: '代码与技术数值', stack: '--hachure-font-monospace' },
+];
+const previewRoles = { bg: 'background', ink: 'foreground', muted: 'textMuted', border: 'border' } satisfies Record<string, Role>;
+const previewColors = (['light', 'dark'] as const).flatMap((mode) =>
+  Object.entries(previewRoles).map(([name, role]) => `--preview-${mode}-${name}:${roleValue(mode, role)}`),
+).join(';');
+---
+<BaseLayout title="字体样张 · Hachure" description="实时对照 Hampe Sans 和 Hampe Mono，切换字号、字重、语言与背景。">
+  <link slot="head" rel="stylesheet" href={assetPath('specimen-fonts.css')} />
+  <main id="main-content" class="shell feature-page" tabindex="-1">
+    <header class="docs-heading feature-heading">
+      <div>
+        <h1>字体样张</h1>
+        <p>用同一段文字，对照 Hampe Sans 和 Hampe Mono。</p>
+      </div>
+      <div class="feature-links">
+        <a href={sitePath('/guidelines/typography/')}>排版规范</a>
+        <a href={sitePath('/assets/#fonts')}>字体下载与许可</a>
+      </div>
+    </header>
+
+    <div class="specimen" data-font-specimen data-presets={JSON.stringify(presets)}>
+      <fieldset class="specimen-controls" hidden>
+        <legend class="visually-hidden">样张设置</legend>
+        <label class="sample-size" for="sample-size">
+          <span>字号 <output for="sample-size" id="sample-size-value">36 px</output></span>
+          <input type="range" id="sample-size" min="14" max="72" step="1" value="36" aria-valuetext="36 像素" />
+        </label>
+        <label for="sample-weight">字重
+          <select id="sample-weight">
+            <option value="400">400 · 常规</option>
+            <option value="500">500 · 中等</option>
+            <option value="700">700 · 粗体</option>
+          </select>
+        </label>
+        <label for="sample-preset">语言与内容
+          <select id="sample-preset">
+            {presets.map(({ id, label }) => <option value={id}>{label}</option>)}
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+        <label for="sample-theme">样张背景
+          <select id="sample-theme">
+            <option value="">跟随网站</option>
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select>
+        </label>
+        <label class="sample-ligatures" for="sample-ligatures">
+          <input type="checkbox" id="sample-ligatures" checked /> 代码连字
+        </label>
+        <label class="sample-editor" for="sample-text">试写文字
+          <textarea id="sample-text" rows="2" maxlength="500" spellcheck="false">{presets[0].text}</textarea>
+        </label>
+      </fieldset>
+
+      <div class="specimen-grid" data-preview-stage style={previewColors}>
+        {families.map(({ name, role, stack }) => (
+          <section class="sample-card" aria-label={name}>
+            <header>
+              <h2>{name}</h2>
+              <span>{role}</span>
+            </header>
+            <p data-sample lang="zh-CN" style={`--sample-family:"${name} Specimen",var(${stack})`}>{presets[0].text}</p>
+          </section>
+        ))}
+      </div>
+      <div class="specimen-foot">
+        <p id="sample-font-status" role="status"></p>
+        <p>网页使用 <a href={hampe.source.release}>Hampe v{hampe.version}</a> 的官方样张子集，缺字由系统字体显示。</p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const specimen = document.querySelector<HTMLElement>('[data-font-specimen]')!;
+  const controls = specimen.querySelector<HTMLFieldSetElement>('fieldset')!;
+  const stage = specimen.querySelector<HTMLElement>('[data-preview-stage]')!;
+  const size = document.querySelector<HTMLInputElement>('#sample-size')!;
+  const sizeValue = document.querySelector<HTMLOutputElement>('#sample-size-value')!;
+  const weight = document.querySelector<HTMLSelectElement>('#sample-weight')!;
+  const preset = document.querySelector<HTMLSelectElement>('#sample-preset')!;
+  const theme = document.querySelector<HTMLSelectElement>('#sample-theme')!;
+  const ligatures = document.querySelector<HTMLInputElement>('#sample-ligatures')!;
+  const editor = document.querySelector<HTMLTextAreaElement>('#sample-text')!;
+  const status = document.querySelector<HTMLElement>('#sample-font-status')!;
+  const samples = [...stage.querySelectorAll<HTMLElement>('[data-sample]')];
+  const presets: { id: string; lang: string; text: string }[] = JSON.parse(specimen.dataset.presets!);
+  let customText = editor.value;
+
+  function updatePreview() {
+    const lang = presets.find(({ id }) => id === preset.value)?.lang ?? 'zh-CN';
+    for (const sample of samples) {
+      sample.textContent = editor.value;
+      sample.lang = lang;
+    }
+    sizeValue.value = size.value + ' px';
+    size.setAttribute('aria-valuetext', size.value + ' 像素');
+    stage.style.setProperty('--sample-size', String(size.valueAsNumber / 16) + 'rem');
+    stage.style.setProperty('--sample-weight', weight.value);
+    stage.style.setProperty('--sample-ligatures', ligatures.checked ? 'normal' : 'none');
+    if (theme.value) stage.dataset.mode = theme.value;
+    else delete stage.dataset.mode;
+  }
+
+  async function checkFonts() {
+    const currentWeight = weight.value;
+    status.textContent = '正在加载样张字体…';
+    const loaded = await Promise.allSettled(samples.map((sample) => {
+      const family = sample.style.getPropertyValue('--sample-family').split(',')[0];
+      return document.fonts.load(`${currentWeight} 1rem ${family}`, 'Aa');
+    }));
+    if (currentWeight !== weight.value) return;
+
+    const count = loaded.filter((result) => result.status === 'fulfilled' && result.value.length > 0).length;
+    status.textContent = count === samples.length
+      ? '两款 Hampe 字体已加载'
+      : count === 0 ? 'Hampe 加载失败，当前使用系统字体' : '部分 Hampe 字体加载失败，缺失的样张使用系统字体';
+  }
+
+  controls.hidden = false;
+  editor.addEventListener('input', () => {
+    customText = editor.value;
+    preset.value = 'custom';
+  });
+  preset.addEventListener('change', () => {
+    editor.value = presets.find(({ id }) => id === preset.value)?.text ?? customText;
+    updatePreview();
+  });
+  controls.addEventListener('input', updatePreview);
+  weight.addEventListener('change', checkFonts);
+  updatePreview();
+  checkFonts();
+</script>
+
+<style>
+  .specimen { margin-top: var(--hachure-spacing-6); }
+  .specimen-controls {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1.3fr) repeat(3, minmax(8.5rem, 1fr)) auto;
+    column-gap: var(--hachure-spacing-4);
+    row-gap: var(--hachure-spacing-4);
+    min-width: 0;
+    margin: 0 0 var(--hachure-spacing-4);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--canvas);
+  }
+  .specimen-controls label { display: grid; gap: .35rem; font: var(--hachure-type-label); }
+  .specimen-controls select, .specimen-controls textarea {
+    width: 100%;
+    min-height: var(--hachure-target-control-min);
+    padding: .45rem .65rem;
+    border: 1px solid var(--hachure-color-border);
+    border-radius: var(--hachure-radius-control);
+    color: var(--ink);
+    background: var(--page);
+    font: inherit;
+  }
+  .sample-size span { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .sample-size output { font: var(--hachure-type-code); color: var(--muted); }
+  input[type="range"], input[type="checkbox"] { accent-color: var(--primary); }
+  input[type="range"] { width: 100%; min-height: var(--hachure-target-control-min); margin: 0; cursor: pointer; }
+  .specimen-controls .sample-ligatures {
+    display: flex;
+    align-items: center;
+    align-self: end;
+    min-height: var(--hachure-target-control-min);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sample-ligatures input { width: 1rem; height: 1rem; }
+  .sample-editor { grid-column: 1 / -1; }
+  .specimen-controls textarea { min-height: 4.75rem; resize: vertical; font: var(--hachure-type-body); }
+  .specimen-grid {
+    --preview-bg: var(--page);
+    --preview-ink: var(--ink);
+    --preview-muted: var(--muted);
+    --preview-border: var(--hachure-color-border);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hachure-spacing-4);
+  }
+  .specimen-grid[data-mode="light"] {
+    --preview-bg: var(--preview-light-bg);
+    --preview-ink: var(--preview-light-ink);
+    --preview-muted: var(--preview-light-muted);
+    --preview-border: var(--preview-light-border);
+  }
+  .specimen-grid[data-mode="dark"] {
+    --preview-bg: var(--preview-dark-bg);
+    --preview-ink: var(--preview-dark-ink);
+    --preview-muted: var(--preview-dark-muted);
+    --preview-border: var(--preview-dark-border);
+  }
+  .sample-card {
+    min-height: 14rem;
+    padding: clamp(1.15rem, 3vw, 2.25rem);
+    border: 1px solid color-mix(in srgb, var(--preview-border) 35%, var(--preview-bg));
+    border-radius: var(--radius);
+    color: var(--preview-ink);
+    background: var(--preview-bg);
+  }
+  .sample-card header { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: space-between; align-items: baseline; }
+  .sample-card header span { color: var(--preview-muted); font: var(--hachure-type-label); }
+  .sample-card p {
+    min-height: 2.6em;
+    margin-top: clamp(1.15rem, 3.5vw, 2.25rem);
+    font: var(--sample-weight, 400) var(--sample-size, 2.25rem)/1.3 var(--sample-family);
+    font-synthesis: none;
+    font-variant-ligatures: var(--sample-ligatures, normal);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .specimen-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    margin-top: var(--hachure-spacing-3);
+    color: var(--muted);
+    font: var(--hachure-type-label);
+  }
+  #sample-font-status:empty { display: none; }
+  @media (max-width: 56rem) {
+    .specimen-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 40rem) {
+    .specimen-grid { grid-template-columns: 1fr; gap: var(--hachure-spacing-3); }
+    .sample-card { min-height: 0; }
+  }
+</style>
