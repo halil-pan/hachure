@@ -11,7 +11,9 @@
 
 Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说明，并通过网站与 Agent Skill 帮助人和 AI 使用同一套规则。
 
-当前规范版本为 **0.8.0**。在 Halio 海蓝主题、Hampe 字体、Kubai Line 功能图标、刻线 Logo 和「规范工作台」插画的基础上，确认交互与反馈色、排版层级和网页布局数值。独立网站进入下一阶段。
+当前规范版本为 **0.8.0**。在 Halio 海蓝主题、Hampe 字体、Kubai Line 功能图标、刻线 Logo 和「规范工作台」插画的基础上，确认交互与反馈色、排版层级和网页布局数值。
+
+**独立网站首版已上线**。可在线阅读颜色规范、切换明暗色板并复制色值，也可以发现和下载 Hachure Skill。[独立网站](https://halil-pan.github.io/hachure/) · [颜色规范](https://halil-pan.github.io/hachure/guidelines/colors/) · [Agent 使用指南](https://halil-pan.github.io/hachure/agent/)
 
 ## 从这里开始
 
@@ -35,7 +37,7 @@ Hachure 集中维护品牌视觉规范、设计数值、相关素材和使用说
 | `guidelines/` | 视觉规则与不同场景的应用规范，正文只在这里维护 |
 | `tokens/` | 可供程序读取的具体数值；待定值暂不进入 `values` |
 | `assets/` | Logo、字体、图标和插画等视觉素材 |
-| `site/` | 独立网站的代码位置，目前为占位说明 |
+| [`site/`](site/README.md) | Nimbus／Astro 站点源码、预览命令与 GitHub Pages 部署说明 |
 | `skills/hachure/` | 可以独立安装的 Skill、参考资料、脚本和模板 |
 | `docs/` | 使用、贡献、发布说明及完善计划 |
 | `scripts/` / `tests/` | 生成 Skill、检查内容一致性及行为测试 |

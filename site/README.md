@@ -1,6 +1,6 @@
 # Hachure 独立网站
 
-Issue #5 的本地预览由 Nimbus Docs 0.20.2 和 Astro 构建。需要 Node.js 22.23.4 或更新版本。
+首版已发布到 [GitHub Pages](https://halil-pan.github.io/hachure/)。网站由 Nimbus Docs 0.20.2 和 Astro 构建，需要 Node.js 22.23.4 或更新版本。后续网站功能见 [Issue #5](https://github.com/halil-pan/hachure/issues/5)。
 
 在仓库根目录运行以下命令。
 
@@ -15,7 +15,7 @@ npm --prefix site run preview -- --port 4321
 
 网站构建生成 `site/dist/` 及 Nimbus 的 Agent 发现清单与归档。修改页面时也可用 `npm --prefix site run dev` 实时预览，验证 Agent 发现和下载时使用上面的构建预览。
 
-规范正文直接从 `guidelines/colors.md` 加载。色板读 `tokens/colors.json`，主题样式复用 `tokens/exports/hachure.css`。Logo、插画和图标来自 `assets/`。预览使用原版 Hampe 固定样张中的 ASCII 字形，中文按正式回退链显示。字体文件和许可由构建生成。字体样张页、素材下载页和正式部署属于后续阶段。
+规范正文直接从 `guidelines/colors.md` 加载。色板读 `tokens/colors.json`，主题样式复用 `tokens/exports/hachure.css`。Logo、插画和图标来自 `assets/`。首版使用原版 Hampe 固定样张中的 ASCII 字形，中文按正式回退链显示。字体文件和许可由构建生成。独立字体样张与素材下载页待补齐。
 
 ## Agent 阅读入口
 
