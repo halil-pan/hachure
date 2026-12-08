@@ -31,3 +31,5 @@ Nimbus 从同一份规范正文生成 [Agent 文档索引](http://127.0.0.1:4321
 ## GitHub Pages
 
 推送 `main` 后，部署工作流使用 GitHub Pages 返回的站点域名和子路径构建，再上传 `site/dist/`，包括 `.well-known/`。线上 Agent 可从 [文档索引](https://halil-pan.github.io/hachure/llms.txt)或[仓库站点的发现清单](https://halil-pan.github.io/hachure/.well-known/ard.json)进入 Skill 索引。
+
+带 `/hachure/` 子路径的本地预览、发布验收和回退步骤见[发布说明](../docs/releasing.md)。

@@ -9,7 +9,7 @@
 | 已确认的具体数值 | `tokens/` |
 | 正式素材及其许可 | `assets/` |
 | Skill 的操作步骤、配方与登记信息 | `skills/hachure/` 中的非生成文件 |
-| 网站实现 | `site/`，当前仅有占位 |
+| 网站实现 | `site/`，预览与发布步骤见[发布说明](releasing.md) |
 
 生成的 `skills/hachure/references/brand.json`、`references/guidelines/`、`references/tokens/`、`references/manifest.json` 及 Skill 内的 `LICENSE` 由构建脚本维护。它们是安装包内容，随源文件一同进入版本管理，但只修改来源文件。
 
@@ -39,7 +39,7 @@
 
 规范正文描述用途、限制与示例；可被程序读取的数值只在 `tokens/` 维护。占位页明确写出状态和缺失项，不能把示例值写成已确认的品牌选择。
 
-字体和素材保留名称、来源、版本与许可说明。网站以后从来源生成内容；当前尚无独立网站构建或验收，本地字体样张另有浏览器记录。
+字体和素材保留名称、来源、版本与许可说明。独立网站读取仓库中的规范、数值与正式素材，本地字体样张另有浏览器记录。
 
 Hampe 素材的清单和原始许可在 `assets/fonts/hampe/`；取得完整字体运行 `npm run fetch:fonts`，只读校验运行 `npm run check:fonts`。修改字体 token 或样张模板后运行 `npm run build:fonts`；普通 `npm run check` 离线检查清单、许可与生成文件，不要求下载大字体。字体脚本和行为测试需要 Python 3.10+ 标准库，默认不会安装系统字体。大文件存储规则见[素材目录](../assets/README.md)。
 
