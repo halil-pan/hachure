@@ -24,6 +24,46 @@
       "readmes": ["README.md"],
       "website": null,
       "exceptions": []
+    },
+    {
+      "id": "marathon-calcutor-miniapp",
+      "name": "马拉松配速计算器",
+      "repository": "https://github.com/halil-pan/marathon-calcutor-miniapp",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
+    },
+    {
+      "id": "marathon-calendar-miniapp",
+      "name": "马拉松赛事日历",
+      "repository": "https://github.com/halil-pan/marathon-calendar-miniapp",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
+    },
+    {
+      "id": "marathon-supplies-miniapp",
+      "name": "马拉松补给",
+      "repository": "https://github.com/halil-pan/marathon-supplies-miniapp",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
+    },
+    {
+      "id": "marathon-training-miniapp",
+      "name": "马拉松训练计划",
+      "repository": "https://github.com/halil-pan/marathon-training-miniapp",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
+    },
+    {
+      "id": "running-of-the-day",
+      "name": "今日跑步",
+      "repository": "https://github.com/halil-pan/running-of-the-day",
+      "readmes": ["README.md"],
+      "website": null,
+      "exceptions": []
     }
   ]
 }
